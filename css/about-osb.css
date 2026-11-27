@@ -73,7 +73,7 @@
 .abt-hero__headline {
   margin: 0 0 var(--space-md);
   color: var(--color-white);
-  font-size: var(--fs-display-sm);
+  font-size: var(--fs-display);
   font-weight: var(--fw-bold);
   letter-spacing: -0.02em;
 }
@@ -191,67 +191,6 @@
   .abt-hero__actions .btn {
     width: 100%;
   }
-}
-
-/* ---------- Vision and mission ---------- */
-.vm-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-lg);
-}
-
-.vm-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-white);
-  box-shadow: var(--shadow-md);
-  transition:
-    transform var(--transition-base) var(--ease-out),
-    box-shadow var(--transition-base) var(--ease-out);
-}
-
-.vm-card:hover {
-  transform: translateY(var(--lift));
-  box-shadow: var(--shadow-hover);
-}
-
-.vm-card__image {
-  position: relative;
-  height: 220px;
-  overflow: hidden;
-  background: var(--color-primary-mid);
-}
-
-.vm-card__image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--transition-slow) var(--ease-out);
-}
-
-.vm-card:hover .vm-card__image img {
-  transform: scale(1.05);
-}
-
-.vm-card__body {
-  padding: 1.75rem 1.75rem var(--space-ml);
-}
-
-.vm-card__body h3 {
-  margin: 0 0 0.6rem;
-  color: var(--color-primary);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-}
-
-.vm-card__body p {
-  margin: 0;
-  color: var(--color-ink);
-  font-weight: var(--fw-medium);
 }
 
 /* ---------- Who we are + programs ---------- */
@@ -411,10 +350,6 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
-  .vm-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .who-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-xl);
@@ -426,10 +361,6 @@
 }
 
 @media (max-width: 768px) {
-  .vm-card__image {
-    height: 180px;
-  }
-
   .programs-box {
     padding: var(--space-md);
   }

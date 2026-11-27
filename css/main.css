@@ -29,7 +29,8 @@
   /* ---- Colour ---- */
   --color-primary: #840132;
   --color-primary-dark: #5f0126;
-  --color-primary-mid: #f0e0e6;          /* solid light tint of the primary */
+  --color-primary-mid: #f0e0e6;
+  /* solid light tint of the primary */
 
   --color-white: #fff;
   --color-black: #111;
@@ -46,28 +47,45 @@
   --font-body: "Roboto", sans-serif;
 
   /* Type scale (rem). Every text size on the site maps to one of these. */
-  --fs-3xs: 0.7rem;    /* micro labels, tags, timeline months   */
-  --fs-2xs: 0.75rem;   /* eyebrows, uppercase labels            */
-  --fs-xs: 0.8rem;     /* captions, small meta                  */
-  --fs-sm: 0.85rem;    /* nav links, card meta                  */
-  --fs-md: 0.9rem;     /* secondary copy, breadcrumbs           */
-  --fs-card: 0.95rem;  /* card copy, pills, labels              */
-  --fs-base: 1rem;     /* UI text, buttons, inputs              */
-  --fs-body: 1.05rem;  /* body paragraphs                       */
-  --fs-lg: 1.15rem;    /* lead paragraphs                       */
-  --fs-xl: 1.2rem;     /* h3, small headings                    */
-  --fs-2xl: 1.25rem;   /* card titles                           */
-  --fs-3xl: 1.35rem;   /* large card titles                     */
-  --fs-4xl: 1.5rem;    /* sub-section titles                    */
-  --fs-5xl: 1.8rem;    /* directory group headings              */
-  --fs-6xl: 2rem;      /* figures in lists                      */
+  --fs-3xs: 0.7rem;
+  /* micro labels, tags, timeline months   */
+  --fs-2xs: 0.75rem;
+  /* eyebrows, uppercase labels            */
+  --fs-xs: 0.8rem;
+  /* captions, small meta                  */
+  --fs-sm: 0.85rem;
+  /* nav links, card meta                  */
+  --fs-md: 0.9rem;
+  /* secondary copy, breadcrumbs           */
+  --fs-card: 0.95rem;
+  /* card copy, pills, labels              */
+  --fs-base: 1rem;
+  /* UI text, buttons, inputs              */
+  --fs-body: 1.05rem;
+  /* body paragraphs                       */
+  --fs-lg: 1.15rem;
+  /* lead paragraphs                       */
+  --fs-xl: 1.2rem;
+  /* h3, small headings                    */
+  --fs-2xl: 1.25rem;
+  /* card titles                           */
+  --fs-3xl: 1.35rem;
+  /* large card titles                     */
+  --fs-4xl: 1.5rem;
+  /* sub-section titles                    */
+  --fs-5xl: 1.8rem;
+  /* directory group headings              */
+  --fs-6xl: 2rem;
+  /* figures in lists                      */
 
   /* Fluid display sizes */
-  --fs-display: clamp(2.4rem, 5vw, 3.5rem);        /* inner hero h1      */
-  --fs-display-sm: clamp(2rem, 3.4vw, 3.25rem);    /* landing hero h1    */
-  --fs-h2: clamp(2rem, 3.5vw, 2.8rem);             /* section titles     */
+  --fs-display: clamp(2rem, 3.4vw, 3.25rem);
+  /*  h1    */
+  --fs-h2: clamp(2rem, 3.5vw, 2.8rem);
+  /* section titles     */
   --fs-h2-mobile: clamp(1.6rem, 5.5vw, 2rem);
-  --fs-title: clamp(1.5rem, 2.6vw, 2rem);          /* CTA band / lead    */
+  --fs-title: clamp(1.5rem, 2.6vw, 2rem);
+  /* CTA band / lead    */
   --fs-title-lg: clamp(1.6rem, 2.8vw, 2.2rem);
 
   --fw-regular: 400;
@@ -82,8 +100,10 @@
   --lh-relaxed: 1.6;
   --lh-loose: 1.75;
 
-  --tracking-label: 0.1em;    /* uppercase labels */
-  --tracking-wide: 0.14em;    /* uppercase headings */
+  --tracking-label: 0.1em;
+  /* uppercase labels */
+  --tracking-wide: 0.14em;
+  /* uppercase headings */
 
   /* ---- Layout ---- */
   --container-max-width: 1280px;
@@ -91,7 +111,8 @@
   --header-offset: 140px;
   --section-space: 4.5rem;
 
-  --measure-sm: 640px;   /* readable line lengths */
+  --measure-sm: 640px;
+  /* readable line lengths */
   --measure-md: 720px;
   --measure-lg: 760px;
   --measure-xl: 820px;
@@ -104,8 +125,10 @@
   --space-md: 1.5rem;
   --space-ml: 2rem;
   --space-lg: 2.5rem;
-  --space-xl: 4rem;     /* tightened on phones */
-  --space-2xl: 5.5rem;  /* tightened on phones */
+  --space-xl: 4rem;
+  /* tightened on phones */
+  --space-2xl: 5.5rem;
+  /* tightened on phones */
 
   /* ---- Shape ---- */
   --radius-sm: 0.5rem;
@@ -126,11 +149,16 @@
 
   /* ---- Motion ---- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 0.2s;   /* colour, opacity, small nudges */
-  --transition-base: 0.3s;   /* lifts, shadows, rotations     */
-  --transition-slow: 0.8s;   /* image zoom on hover           */
-  --duration-enter: 0.7s;    /* entrance animations           */
-  --lift: -4px;              /* standard card hover lift      */
+  --transition-fast: 0.2s;
+  /* colour, opacity, small nudges */
+  --transition-base: 0.3s;
+  /* lifts, shadows, rotations     */
+  --transition-slow: 0.8s;
+  /* image zoom on hover           */
+  --duration-enter: 0.7s;
+  /* entrance animations           */
+  --lift: -4px;
+  /* standard card hover lift      */
 }
 
 /* ==========================================================
@@ -151,9 +179,10 @@ html {
 
 body {
   overflow-x: hidden;
-  padding-top: var(--nav-offset, 90px); /* clears the fixed header */
+  padding-top: var(--nav-offset, 90px);
+  /* clears the fixed header */
   background: var(--color-white);
-  color: var(--color-ink);
+  color: var(--color-text-muted);
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-tight);
@@ -167,7 +196,7 @@ body.menu-open {
 }
 
 p {
-  font-size: var(--fs-body);
+  font-size: var(--fs-base) !important;
 }
 
 h3 {
@@ -311,9 +340,17 @@ section {
   animation: fade-up var(--duration-enter) var(--ease-out) var(--reveal-delay, 0s) backwards;
 }
 
-.reveal-delay-1 { --reveal-delay: 0.1s; }
-.reveal-delay-2 { --reveal-delay: 0.2s; }
-.reveal-delay-3 { --reveal-delay: 0.3s; }
+.reveal-delay-1 {
+  --reveal-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+  --reveal-delay: 0.2s;
+}
+
+.reveal-delay-3 {
+  --reveal-delay: 0.3s;
+}
 
 /* ==========================================================
    05  Typography components
@@ -353,10 +390,9 @@ section {
   --stack-space: 1.4rem;
 }
 
-.prose p {
-}
+.prose p {}
 
-.prose p + p {
+.prose p+p {
   margin-top: var(--stack-space);
 }
 
@@ -483,229 +519,6 @@ section {
   object-fit: contain;
 }
 
-/* ==========================================================
-   08  Navigation
-   Fixed burgundy header. From 1170px up the logo sits on its
-   own row with the menu below; under 1170px the menu moves
-   into a full-screen overlay opened by the burger button.
-   ========================================================== */
-.nav-main-header {
-  position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
-  z-index: 1000;
-  padding: 10px 0;
-  border-bottom: 2px solid transparent; /* keeps the original header height */
-  background: var(--color-primary);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.nav-main-container {
-  display: flex;
-  min-height: var(--nav-height, 70px);
-  max-width: var(--container-max-width);
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  margin: 0 auto;
-  padding: 0 var(--space-sm);
-}
-
-.nav-logo {
-  display: block;
-  flex: 0 0 auto;
-}
-
-.nav-logo img {
-  width: auto;
-  height: 70px;
-}
-
-/* ---- Desktop menu ---- */
-.nav-osb-links {
-  display: flex;
-  min-width: 0;
-  flex: 1 1 auto;
-  justify-content: flex-end;
-}
-
-.osb-nav {
-  display: flex;
-  width: 100%;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.2rem;
-  list-style: none;
-}
-
-.osb-nav-item {
-  position: relative;
-  flex: 0 0 auto;
-}
-
-.osb-nav-item > a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 0.4rem;
-  color: var(--color-white);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition: color var(--transition-fast) var(--ease-out);
-}
-
-.osb-nav-item > a:hover {
-  color: rgba(255, 255, 255, 0.8);
-}
-
-/* Current page (or parent of the current subpage) */
-.osb-nav-item > a.is-active,
-.osb-nav-item > a.has-active-child {
-  color: var(--color-white);
-  font-weight: var(--fw-black);
-  text-decoration: underline;
-  text-underline-offset: 6px;
-}
-
-@media (min-width: 1170px) {
-  .nav-main-container {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0;
-  }
-
-  .nav-logo {
-    display: flex;
-    width: 100%;
-    justify-content: left;
-    padding-bottom: var(--space-xs);
-  }
-
-  .nav-osb-links {
-    width: 100%;
-    flex: 0 0 100%;
-  }
-
-  .osb-nav {
-    justify-content: right;
-  }
-
-  .osb-nav-item > a {
-    padding: 0.65rem 0.35rem;
-    font-size: var(--fs-xs);
-  }
-}
-
-/* ---- Desktop submenu (JS toggles .submenu-open) ---- */
-.osb-nav-item.has-submenu > a::after {
-  display: inline-block;
-  width: 0;
-  height: 0;
-  margin-left: 6px;
-  border-top: 5px solid currentColor;
-  border-right: 4px solid transparent;
-  border-left: 4px solid transparent;
-  vertical-align: middle;
-  content: "";
-  transition: transform var(--transition-fast) var(--ease-out);
-}
-
-.osb-nav-item.submenu-open > a::after {
-  transform: rotate(180deg);
-}
-
-.osb-submenu {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  z-index: 1000;
-  display: none;
-  min-width: 220px;
-  border-top: 2px solid var(--color-primary);
-  background: var(--color-white);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  list-style: none;
-}
-
-.osb-nav-item.submenu-open > .osb-submenu {
-  display: block;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .osb-nav-item.has-submenu:hover > .osb-submenu {
-    display: block;
-  }
-
-  .osb-nav-item.has-submenu:hover > a::after {
-    transform: rotate(180deg);
-  }
-}
-
-.osb-submenu a {
-  display: block;
-  padding: var(--space-xs);
-  color: var(--color-black);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.3px;
-  transition:
-    color var(--transition-fast) var(--ease-out),
-    background-color var(--transition-fast) var(--ease-out);
-}
-
-.osb-submenu a:hover {
-  color: var(--color-primary);
-  background: rgba(0, 0, 0, 0.05);
-}
-
-.osb-submenu a:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: -2px;
-  color: var(--color-primary);
-}
-
-.osb-submenu a.is-active {
-  color: var(--color-primary);
-  background: rgba(132, 1, 50, 0.06);
-}
-
-/* ---- Burger button ---- */
-.mobile-burger-inline {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-xs);
-  border: none;
-  background: none;
-  cursor: pointer;
-  line-height: 0;
-}
-
-@media (max-width: 1170px) {
-  .nav-main-container {
-    flex-wrap: nowrap;
-    justify-content: space-between;
-  }
-
-  .nav-logo img {
-    height: 60px;
-  }
-
-  .nav-osb-links {
-    display: none;
-  }
-
-  .mobile-burger-inline {
-    display: flex;
-    margin-left: auto;
-  }
-}
-
 /* ---- Mobile overlay ---- */
 .mobile-overlay {
   position: fixed;
@@ -779,7 +592,7 @@ section {
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.mobile-nav-row > .mobile-nav-link {
+.mobile-nav-row>.mobile-nav-link {
   flex: 1 1 auto;
   border-bottom: 0;
 }
@@ -803,7 +616,7 @@ section {
   transition: transform var(--transition-fast) var(--ease-out);
 }
 
-.has-submenu.open > .mobile-nav-row > .submenu-arrow svg {
+.has-submenu.open>.mobile-nav-row>.submenu-arrow svg {
   transform: rotate(180deg);
 }
 
@@ -813,7 +626,7 @@ section {
   list-style: none;
 }
 
-.has-submenu.open > .mobile-submenu {
+.has-submenu.open>.mobile-submenu {
   display: block;
 }
 
@@ -1317,5 +1130,75 @@ a:focus-visible {
 
   .reveal {
     opacity: 1;
+  }
+}
+
+
+
+/* ---------- Vision and mission ---------- */
+.vm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.vm-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform var(--transition-base) var(--ease-out),
+    box-shadow var(--transition-base) var(--ease-out);
+}
+
+.vm-card:hover {
+  transform: translateY(var(--lift));
+  box-shadow: var(--shadow-hover);
+}
+
+.vm-card__image {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: var(--color-primary-mid);
+}
+
+.vm-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow) var(--ease-out);
+}
+
+.vm-card:hover .vm-card__image img {
+  transform: scale(1.05);
+}
+
+.vm-card__body {
+  padding: 1.75rem 1.75rem var(--space-ml);
+}
+
+.vm-card__body h3 {
+  margin: 0 0 0.6rem;
+  color: var(--color-primary);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+
+  .vm-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .vm-card__image {
+    height: 180px;
   }
 }

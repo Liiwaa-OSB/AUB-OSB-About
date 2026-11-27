@@ -17,6 +17,7 @@
 
     <!-- Styles: shared, then this page -->
     <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/menu.css" />
     <link rel="stylesheet" href="css/about-osb.css" />
 
     <!-- Scripts -->
@@ -47,8 +48,13 @@
                             <li><a href="administration.html" id="administration-link">Administration</a></li>
                         </ul>
                     </li>
-                    <li class="osb-nav-item"><a href="history.html" id="history-link">Our History</a></li>
-                    <li class="osb-nav-item"><a href="olayan-legacy.html" id="olayan-link">Suliman S. Olayan</a></li>
+                    <li class="osb-nav-item has-submenu">
+                        <a href="history.html" id="history-link" aria-haspopup="true"
+                            aria-expanded="false">Our History</a>
+                        <ul class="osb-submenu">
+                            <li><a href="olayan-legacy.html" id="olayan-link">Suliman S. Olayan</a></li>
+                        </ul>
+                    </li>
                     <li class="osb-nav-item"><a href="global-recognitions.html" id="recognitions-link">Accreditations
                             &amp; Rankings</a></li>
                     <li class="osb-nav-item"><a href="strategic-plan.html" id="strategic-planning-link">Strategic
@@ -104,9 +110,23 @@
                                     id="mobile-administration-link">Administration</a></li>
                         </ul>
                     </li>
-                    <li><a class="mobile-nav-link" href="history.html" id="mobile-history-link">Our History</a></li>
-                    <li><a class="mobile-nav-link" href="olayan-legacy.html" id="mobile-olayan-link">Suliman S.
-                            Olayan</a></li>
+                    <li class="has-submenu">
+                        <div class="mobile-nav-row">
+                            <a class="mobile-nav-link" href="history.html" id="mobile-history-link">Our History</a>
+                            <button class="submenu-arrow" type="button"
+                                aria-label="Toggle Our History submenu" aria-expanded="false"
+                                aria-controls="mobile-history-submenu">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                                    aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                        <ul class="mobile-submenu" id="mobile-history-submenu">
+                            <li><a class="mobile-nav-link" href="olayan-legacy.html" id="mobile-olayan-link">Suliman S.
+                                    Olayan</a></li>
+                        </ul>
+                    </li>
                     <li><a class="mobile-nav-link" href="global-recognitions.html"
                             id="mobile-recognitions-link">Accreditations &amp; Rankings</a></li>
                     <li><a class="mobile-nav-link" href="strategic-plan.html"
@@ -356,7 +376,8 @@
     <!-- ===== STICKY ACTION BUTTONS ===== -->
     <div class="sticky-cta">
         <!-- TODO LINK: brochure file -->
-        <a class="sticky-cta__btn" href="#" aria-label="Download Brochure" data-link-status="todo">
+        <a class="sticky-cta__btn" href="https://www.aub.edu.lb/osb/about/Documents/OSB-General-Web.pdf"
+            download="OSB-General-Web.pdf" aria-label="Download Brochure" target="_blank">
             <svg class="sticky-cta__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path
                     d="M7 5.222V0h2v5.193l1.107-1.107L11.52 5.5 7.986 9.036 4.45 5.5l1.414-1.414L7 5.222zM16 11v5H0v-5h2v3h12v-3h2z">

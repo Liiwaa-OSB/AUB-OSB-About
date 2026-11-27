@@ -3,7 +3,7 @@
    1. Fixed header offset
    2. Mobile menu overlay
    3. Active navigation item
-   4. Submenus (mobile accordion + desktop keyboard/click)
+   4. Submenus (mobile accordion + desktop mouse/touch/keyboard)
    5. Scroll reveal
    6. Placeholder links + ?todo-links review mode
    7. Tabs ([data-tabs])
@@ -146,11 +146,16 @@
     parent?.querySelector(":scope > .mobile-nav-row > .submenu-arrow")?.setAttribute("aria-expanded", "true");
   }
 
-  // Desktop: first click/Enter opens the submenu, second follows the link
+  // Desktop: mouse and keyboard (Enter) follow the link on the first click.
+  // Hover opens the submenu. Touch: first tap opens, second tap follows.
+  const desktopSubmenus = [];
+
   document.querySelectorAll(".nav-osb-links .has-submenu > a").forEach((trigger) => {
     const parent = trigger.parentElement;
     const submenu = parent.querySelector(".osb-submenu");
     if (!submenu) return;
+
+    let lastPointerType = "";
 
     const setOpen = (open) => {
       trigger.setAttribute("aria-expanded", String(open));
@@ -159,17 +164,41 @@
 
     trigger.setAttribute("aria-haspopup", "true");
     setOpen(false);
+    desktopSubmenus.push({ parent, close: () => setOpen(false) });
+
+    // Mouse only: keeps aria-expanded in sync with the CSS hover rule
+    parent.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") setOpen(true);
+    });
+    parent.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse") setOpen(false);
+    });
+
+    // Remember how the click was produced (empty = keyboard)
+    trigger.addEventListener("pointerdown", (e) => {
+      lastPointerType = e.pointerType;
+    });
 
     trigger.addEventListener("click", (event) => {
+      const type = lastPointerType;
+      lastPointerType = "";
+
       const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
       if (modified) return;
 
-      if (trigger.getAttribute("aria-expanded") !== "true") {
+      // Touch only: first tap opens the submenu instead of navigating
+      if (type === "touch" && trigger.getAttribute("aria-expanded") !== "true") {
+        event.preventDefault();
+        setOpen(true);
+      }
+    });
+
+    // Keyboard: ArrowDown opens the submenu and focuses the first item
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
         event.preventDefault();
         setOpen(true);
         submenu.querySelector("a")?.focus();
-      } else {
-        setOpen(false);
       }
     });
 
@@ -182,6 +211,14 @@
         setOpen(false);
         trigger.focus();
       }
+    });
+  });
+
+  // Touch: tapping outside an open submenu closes it
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "touch") return;
+    desktopSubmenus.forEach((item) => {
+      if (!item.parent.contains(e.target)) item.close();
     });
   });
 

@@ -153,7 +153,7 @@
   markActive(".osb-submenu li a");
   markActive(".mobile-nav-link");
 
-    /* Auto-open mobile submenu if one of its children is the current page */
+  /* Auto-open mobile submenu if one of its children is the current page */
   const currentSubmenuLink = document.querySelector(
     ".mobile-submenu .mobile-nav-link.is-active"
   );
@@ -187,8 +187,10 @@
     });
 
   /* ============================================= */
-  /* DESKTOP SUBMENU — keyboard & click            */
+  /* DESKTOP SUBMENU — mouse, touch & keyboard     */
   /* ============================================= */
+
+  const desktopSubmenus = [];
 
   document
     .querySelectorAll(".nav-osb-links .has-submenu > a")
@@ -197,10 +199,40 @@
       const submenu = parent.querySelector(".osb-submenu");
       if (!submenu) return;
 
+      let lastPointerType = "";
+
       trigger.setAttribute("aria-haspopup", "true");
       trigger.setAttribute("aria-expanded", "false");
 
+      function openSub() {
+        trigger.setAttribute("aria-expanded", "true");
+        parent.classList.add("submenu-open");
+      }
+
+      function closeSub() {
+        trigger.setAttribute("aria-expanded", "false");
+        parent.classList.remove("submenu-open");
+      }
+
+      desktopSubmenus.push({ parent: parent, close: closeSub });
+
+      /* Mouse only: keeps aria-expanded in sync with the CSS hover rule */
+      parent.addEventListener("pointerenter", function (e) {
+        if (e.pointerType === "mouse") openSub();
+      });
+      parent.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "mouse") closeSub();
+      });
+
+      /* Remember how the click was produced (empty = keyboard) */
+      trigger.addEventListener("pointerdown", function (e) {
+        lastPointerType = e.pointerType;
+      });
+
       trigger.addEventListener("click", function (event) {
+        const type = lastPointerType;
+        lastPointerType = "";
+
         const isModified =
           event.metaKey ||
           event.ctrlKey ||
@@ -210,31 +242,47 @@
         if (isModified) return;
 
         const expanded = trigger.getAttribute("aria-expanded") === "true";
-        if (!expanded) {
+
+        /* Touch only: first tap opens, second tap navigates.
+           Mouse and keyboard (Enter) go straight to the page. */
+        if (type === "touch" && !expanded) {
           event.preventDefault();
-          trigger.setAttribute("aria-expanded", "true");
-          parent.classList.add("submenu-open");
+          openSub();
+        }
+      });
+
+      /* Keyboard: ArrowDown opens the submenu and focuses the first item */
+      trigger.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          openSub();
           const firstItem = submenu.querySelector("a");
           if (firstItem) firstItem.focus();
-        } else {
-          trigger.setAttribute("aria-expanded", "false");
-          parent.classList.remove("submenu-open");
         }
       });
 
       parent.addEventListener("focusout", function (event) {
-        if (!parent.contains(event.relatedTarget)) {
-          trigger.setAttribute("aria-expanded", "false");
-          parent.classList.remove("submenu-open");
-        }
+        if (!parent.contains(event.relatedTarget)) closeSub();
       });
 
       parent.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
-          trigger.setAttribute("aria-expanded", "false");
-          parent.classList.remove("submenu-open");
+          closeSub();
           trigger.focus();
         }
       });
     });
+
+  /* Touch: tapping anywhere outside an open submenu closes it */
+  document.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "touch") return;
+    desktopSubmenus.forEach(function (item) {
+      if (!item.parent.contains(e.target)) item.close();
+    });
+  });
 })();
+
+window.addEventListener('click', e => {
+  const a = e.target.closest('.has-submenu > a');
+  if (a) console.log('pointerType:', e.pointerType, '| prevented:', e.defaultPrevented);
+});
