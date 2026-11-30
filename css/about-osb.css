@@ -264,6 +264,10 @@
     transform var(--transition-base) var(--ease-out);
 }
 
+.program-tile--wide {
+  grid-column: 1 / -1;
+}
+
 .program-tile:hover {
   color: var(--color-primary);
   border-color: var(--color-primary);
