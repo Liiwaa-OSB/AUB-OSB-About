@@ -1,7 +1,8 @@
 /* ==========================================================
-   Accreditations & Rankings (global-recognitions.html)
-   The "See where our programs stand" band uses the shared
-   .cta-band--muted component from main.css.
+   Global Recognition & Partnerships (global-recognitions.html)
+   Hero, at a glance, accreditation rows, journey
+   timeline, labels, audience cards, commitment band, networks,
+   recognitions. Bands reuse .cta-band from main.css.
    ========================================================== */
 
 /* ---------- Hero ---------- */
@@ -17,6 +18,7 @@
 .gr-hero__actions {
   --cluster-gap: var(--space-md);
 
+  min-height: 120px; /* badges are positioned at the right edge */
   margin-top: var(--space-md);
 }
 
@@ -32,84 +34,111 @@
   height: 120px;
 }
 
-/* ---------- Highlights: one strip, three big numbers ---------- */
-.gr-highlights__strip {
+/* ==========================================================
+   At a glance (below the hero)
+   ========================================================== */
+.gr-highlights {
+  padding-block: var(--space-xl) var(--space-lg);
+  background: var(--color-white);
+}
+
+.gr-highlights__title {
+  /* visually hidden, kept for screen readers */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.gr-highlights__list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid var(--section-border);
-  border-radius: var(--radius-lg);
-  background: var(--section-border);
-  box-shadow: var(--shadow-md);
+  list-style: none;
 }
 
 .gr-highlight {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: var(--space-lg) 2.25rem;
-  background: var(--color-white);
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-lg);
+  border-left: 1px solid var(--section-border);
+}
+
+.gr-highlight:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.gr-highlight:last-child {
+  padding-right: 0;
 }
 
 .gr-highlight__value {
+  display: flex;
+  align-items: center;
+  height: 4.5rem;
   color: var(--color-primary);
-  font-size: clamp(4rem, 6.5vw, 5.5rem); /* decorative figure */
+  font-size: 4rem;
   font-weight: var(--fw-black);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-.gr-highlight__scope {
-  width: 100%;
-  margin: var(--space-sm) 0 var(--space-md);
-  padding-bottom: var(--space-sm);
-  border-bottom: 1px solid var(--section-border);
-  font-size: var(--fs-2xs);
+.gr-highlight__of {
+  margin-left: 0.08em;
+  color: var(--color-text-muted);
+  font-size: 0.5em;
   font-weight: var(--fw-bold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
-.gr-highlight__program {
-  margin-bottom: 0.4rem;
-  font-size: var(--fs-4xl);
+.gr-highlight__logo {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.gr-highlight__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.gr-highlight__text strong {
+  color: var(--color-ink);
+  font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
 }
 
 .gr-highlight__source {
-  margin-bottom: var(--space-sm);
   color: var(--color-text-muted);
-  font-size: var(--fs-card);
+  font-size: var(--fs-md);
 }
 
-/* ---------- About the school ---------- */
-.gr-about {
-  padding-block: var(--space-2xl);
-}
+@media (max-width: 860px) {
+  .gr-highlights__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
 
-.gr-about__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-2xl);
-  align-items: start;
-}
+  .gr-highlight,
+  .gr-highlight:first-child,
+  .gr-highlight:last-child {
+    padding: var(--space-md) 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--section-border);
+  }
 
-.gr-about__lead-col .eyebrow {
-  display: block;
-  margin-bottom: var(--space-sm);
-  color: var(--color-primary);
-}
-
-.gr-about__lead {
-  margin: 0;
-  color: var(--color-ink);
-  font-size: var(--fs-title);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.015em;
-}
-
-.gr-about__body-col p {
-  color: var(--color-text-muted);
+  .gr-highlight:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
 }
 
 /* ---------- School accreditations: horizontal rows ---------- */
@@ -176,7 +205,306 @@
   font-size: var(--fs-card);
 }
 
-/* ---------- Excellence labels: 2 x 2 grid ---------- */
+.gr-acc-row__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  margin: 0 0 var(--space-ms);
+}
+
+.gr-acc-row__facts dt {
+  color: var(--color-text-muted);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.gr-acc-row__facts dd {
+  margin: 0.15rem 0 0;
+  color: var(--color-ink);
+  font-weight: var(--fw-bold);
+}
+
+
+/* ---------- The Journey: horizontal timeline ---------- */
+.gr-journey {
+  background: var(--color-white);
+}
+
+.gr-timeline {
+  --dot-gap: 0.75rem;
+  --line: var(--color-border-strong);
+
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gr-timeline__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--dot-gap);
+  text-align: center;
+}
+
+.gr-timeline__year {
+  margin-bottom: var(--space-sm);
+  color: var(--color-ink);
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-black);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.gr-timeline__item--earned .gr-timeline__year {
+  color: var(--color-primary);
+}
+
+.gr-timeline__item--future .gr-timeline__year {
+  color: var(--color-text-muted);
+  font-size: var(--fs-xl);
+  line-height: 1.5;
+  margin-bottom: 0.85rem;;
+}
+
+/* Marker = the dot plus the line running through it */
+.gr-timeline__marker {
+  position: relative;
+  display: flex;
+  width: calc(100% + var(--dot-gap) * 2);
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+}
+
+.gr-timeline__marker::before {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: var(--line);
+  content: "";
+  transform: translateY(-50%);
+}
+
+.gr-timeline__item:first-child .gr-timeline__marker::before {
+  left: 50%;
+}
+
+.gr-timeline__item:last-child .gr-timeline__marker::before {
+  right: 50%;
+}
+
+.gr-timeline__dot {
+  position: relative;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  border: 4px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: 0 0 0 5px var(--color-white);
+}
+
+.gr-timeline__item--earned .gr-timeline__dot {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: var(--color-primary);
+}
+
+.gr-timeline__item--future .gr-timeline__dot {
+  border: 2px dashed var(--color-text-muted);
+  background: var(--color-white);
+}
+
+.gr-timeline__text {
+  max-width: 16ch;
+  margin-top: var(--space-sm);
+  color: var(--color-text-muted);
+  font-size: var(--fs-card);
+  line-height: var(--lh-base);
+}
+
+.gr-timeline__item--earned .gr-timeline__text {
+  color: var(--color-ink);
+  font-weight: var(--fw-semibold);
+}
+
+/* Key */
+.gr-timeline__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  margin-top: var(--space-lg);
+  color: var(--color-text-muted);
+  font-size: var(--fs-md);
+  list-style: none;
+}
+
+.gr-timeline__key li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.gr-timeline__swatch {
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+.gr-timeline__swatch--earned {
+  background: var(--color-primary);
+}
+
+/* ---------- Why it matters: audience cards ---------- */
+.gr-audience__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.gr-audience-card {
+  padding: var(--space-ml) var(--space-md);
+  border: 1px solid var(--section-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+}
+
+.gr-audience-card__num {
+  display: block;
+  margin-bottom: var(--space-sm);
+  color: var(--color-primary);
+  font-size: var(--fs-6xl);
+  font-weight: var(--fw-black);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.gr-audience-card h3 {
+  margin-bottom: var(--space-xs);
+  color: var(--color-ink);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+}
+
+.gr-audience-card p {
+  color: var(--color-text-muted);
+  line-height: var(--lh-relaxed);
+}
+
+/* ---------- Not a finish line: brand band ---------- */
+.gr-commitment {
+  padding-block: var(--space-2xl);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+}
+
+.gr-commitment__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gr-commitment__eyebrow {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.gr-commitment__title {
+  color: var(--color-white);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+  line-height: var(--lh-tight);
+}
+
+.gr-commitment__text {
+  max-width: var(--measure-xl);
+  margin: var(--space-sm) 0 var(--space-md);
+  color: rgba(255, 255, 255, 0.88);
+  line-height: var(--lh-relaxed);
+}
+
+/* ---------- Recognitions ---------- */
+.gr-recognition__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.gr-recognition-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-ml);
+  border: 1px solid var(--section-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform var(--transition-base) var(--ease-out),
+    box-shadow var(--transition-base) var(--ease-out);
+}
+
+.gr-recognition-card:hover {
+  transform: translateY(var(--lift));
+  box-shadow: var(--shadow-hover);
+}
+
+.gr-recognition-card__year {
+  color: var(--color-primary);
+  font-size: var(--fs-6xl);
+  font-weight: var(--fw-black);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.gr-recognition-card__org {
+  margin: var(--space-sm) 0 0.35rem;
+  color: var(--color-text-muted);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.gr-recognition-card__title {
+  margin: 0 0 var(--space-xs);
+  color: var(--color-ink);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-bold);
+}
+
+.gr-recognition-card__text {
+  flex: 1; /* pushes the link to the bottom */
+  margin: 0 0 var(--space-ms);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Rankings and subfooter bands ---------- */
+.cta-band .eyebrow {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--color-primary);
+}
+
+.cta-band__actions {
+  flex-wrap: wrap;
+}
+
+/* ---------- Labels and program accreditations ---------- */
 .gr-program-labels {
   padding-block: var(--space-xl) var(--space-2xl);
 }
@@ -228,12 +556,35 @@
   margin-bottom: 0.85rem;
   padding: 0.2rem 0.6rem;
   color: var(--color-primary);
-  border-radius: var(--radius-pill);
-  background: var(--color-primary-mid);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  line-height: var(--lh-base);
   font-size: var(--fs-3xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+/* Single wide card (BSIS) */
+.gr-label-card--wide {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+}
+
+.gr-label-card--wide .gr-label-card__logo {
+  flex: 0 0 240px;
+  width: 240px;
+  height: 160px;
+  margin-bottom: 0;
+}
+
+.gr-label-card--wide .gr-label-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .gr-label-card__title {
@@ -250,7 +601,7 @@
   font-size: var(--fs-card);
 }
 
-/* ---------- Networks ---------- */
+/* ---------- Memberships ---------- */
 .gr-network__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -308,17 +659,18 @@
   font-size: var(--fs-md);
 }
 
+.gr-network__more {
+  margin-top: var(--space-md);
+}
+
 /* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .gr-audience__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1024px) {
-  .gr-highlights__strip {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .gr-about__layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-lg);
-  }
-
   .gr-network__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -328,16 +680,95 @@
   .gr-hero__actions {
     flex-direction: column;
     align-items: flex-start;
+    min-height: 0;
   }
 
   .gr-hero__badges {
     position: static;
+    flex-wrap: wrap;
     margin-top: var(--space-md);
   }
 
   .gr-hero__badges li {
-    height: 100px;
+    height: 90px;
   }
+}
+
+/* Timeline turns vertical: dots down the left edge */
+@media (max-width: 860px) {
+  .gr-timeline {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--space-md);
+  }
+
+  .gr-timeline__item {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: var(--space-md);
+    align-items: start;
+    padding: 0 0 var(--space-md);
+    text-align: left;
+  }
+
+  .gr-timeline__item:last-child {
+    padding-bottom: 0;
+  }
+
+  .gr-timeline__year {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .gr-timeline__item--future .gr-timeline__year {
+    line-height: 1.1;
+  }
+
+  .gr-timeline__marker {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 28px;
+    height: auto;
+    align-self: stretch;
+    align-items: flex-start;
+  }
+
+  .gr-timeline__marker::before {
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    height: auto;
+    transform: translateX(-50%);
+  }
+
+  .gr-timeline__item:first-child .gr-timeline__marker::before {
+    top: 14px;
+    left: 50%;
+  }
+
+  .gr-timeline__item:last-child .gr-timeline__marker::before {
+    right: auto;
+    bottom: auto;
+    height: 14px;
+  }
+
+  .gr-timeline__dot {
+    margin-top: 0;
+  }
+
+  .gr-timeline__item:not(.gr-timeline__item--earned) .gr-timeline__dot {
+    margin-top: 5px;
+  }
+
+  .gr-timeline__text {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: none;
+    margin-top: 0.35rem;
+  }
+
 }
 
 @media (max-width: 768px) {
@@ -356,17 +787,29 @@
     border-bottom: 1px solid var(--section-border);
   }
 
-  .gr-label-grid {
+  .gr-label-grid,
+  .gr-recognition__grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gr-label-card--wide {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-ml);
+  }
+
+  .gr-label-card--wide .gr-label-card__logo {
+    flex: none;
+    width: 100%;
+    height: 100px;
   }
 }
 
 @media (max-width: 640px) {
-  .gr-network__grid {
+  .gr-network__grid,
+  .gr-audience__grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .gr-highlight {
-    padding: 1.75rem var(--space-md);
-  }
 }
