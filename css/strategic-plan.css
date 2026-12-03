@@ -5,7 +5,8 @@
 
 .sp-purpose,
 .sp-imperatives,
-.sp-sdgs {
+.sp-sdgs,
+.sp-themes {
   padding-block: var(--space-2xl);
 }
 
@@ -23,6 +24,11 @@
   padding-left: var(--space-md);
   color: var(--color-ink);
   border-left: 4px solid var(--color-primary);
+}
+
+/* ---------- Hero Download Button ---------- */
+.sp-hero__actions {
+  margin-top: var(--space-md);
 }
 
 /* ---------- Strategic imperatives: flip cards ---------- */
@@ -75,7 +81,6 @@
 .sp-card__face {
   position: relative;
   display: flex;
-  min-height: 420px;
   flex-direction: column;
   grid-area: 1 / 1;
   overflow: hidden;
@@ -136,13 +141,25 @@
 
 .sp-card__list {
   list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
 }
 
 .sp-card__list li {
-  padding: 0.6rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0;
+  border-top: none;
   font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
+}
+
+.sp-card__list li:not(:last-child)::after {
+  content: "•";
+  margin-left: 0.5rem;
+  opacity: 0.6;
 }
 
 /* ---------- Sustainable Development Goals ---------- */
@@ -171,6 +188,89 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* ---------- Strategic Themes ---------- */
+.sp-themes__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.sp-theme-card {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  padding: var(--space-lg) var(--space-md);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform var(--transition-base) var(--ease-out),
+    box-shadow var(--transition-base) var(--ease-out);
+}
+
+.sp-theme-card:hover {
+  transform: translateY(var(--lift));
+  box-shadow: var(--shadow-hover);
+}
+
+.sp-theme-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.sp-theme-card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.sp-theme-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-md);
+  color: var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-surface-muted);
+}
+
+.sp-theme-card__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.sp-theme-card h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+}
+
+/* Outro block */
+.sp-themes__outro {
+  max-width: var(--measure-md);
+  margin: 0 auto;
+  text-align: center;
+  padding: var(--space-xl) 0;
+}
+
+.sp-themes__outro-title {
+  margin-bottom: var(--space-sm);
+  color: var(--color-primary);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+}
+
+.sp-themes__outro-text {
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-muted);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-relaxed);
 }
 
 /* ==========================================================
@@ -207,26 +307,45 @@
   .sp-sdg:nth-child(4) {
     grid-column: 2 / span 2;
   }
+
+  /* Strategic Themes: 2 columns, last card centred */
+  .sp-themes__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sp-theme-card,
+  .sp-theme-card:nth-child(4),
+  .sp-theme-card:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .sp-theme-card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--space-md)) / 2);
+  }
 }
 
 @media (max-width: 768px) {
   .sp-purpose,
   .sp-imperatives,
-  .sp-sdgs {
+  .sp-sdgs,
+  .sp-themes {
     padding-block: var(--space-xl);
   }
 
-  .sp-grid {
+  .sp-grid,
+  .sp-themes__grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .sp-card:last-child {
+  .sp-card:last-child,
+  .sp-theme-card:last-child {
     grid-column: auto;
     width: 100%;
   }
 
   .sp-card__face {
-    min-height: 380px;
     padding: var(--space-md);
   }
 }

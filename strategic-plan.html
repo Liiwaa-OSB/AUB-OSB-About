@@ -22,25 +22,12 @@
     <link rel="stylesheet" href="css/leaders-values.css" />
 
     <!-- No-JS fallback: show both faces of the flip cards -->
-
     <noscript>
         <style>
-            .sp-card__inner {
-                display: block;
-            }
-
-            .sp-card__face {
-                min-height: 0;
-            }
-
-            .sp-card__front {
-                min-height: 300px;
-            }
-
-            .sp-card__back {
-                transform: none;
-                margin-top: 0.75rem;
-            }
+            .sp-card__inner { display: block; }
+            .sp-card__face { min-height: 0; }
+            .sp-card__front { min-height: 300px; }
+            .sp-card__back { transform: none; margin-top: 0.75rem; }
         </style>
     </noscript>
 
@@ -52,7 +39,7 @@
 <body class="page-strategic-plan">
     <a class="skip-link" href="#main">Skip to main content</a>
 
-    <!-- ===== HEADER (identical on every page; active link is set by js/main.js) ===== -->
+    <!-- ===== HEADER ===== -->
     <header class="nav-main-header">
         <div class="nav-main-container">
             <div class="nav-logo">
@@ -199,6 +186,9 @@
                 </nav>
                 <div class="inner-hero__content">
                     <h1>Our Strategic Plan</h1>
+                    <div class="sp-hero__actions">
+                        <a class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">Download Plan</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -231,9 +221,7 @@
             </div>
         </section>
 
-        <!-- ===== LEADERS (interactive values) =====
-        Paste inside <main>, e.g. right after the existing #values section.
-        Needs: leaders.css pasted into css/strategic-plan.css. The script is inline below, no extra JS file needed. -->
+        <!-- ===== LEADERS (interactive values) ===== -->
         <section class="sp-leaders" id="leaders" aria-labelledby="leaders-title" data-leaders>
             <div class="container">
                 <div class="section-header reveal">
@@ -241,7 +229,6 @@
                     <p>Select a letter to see the value behind it.</p>
                 </div>
 
-                <!-- Letters: one tab per value -->
                 <div class="sp-leaders__letters reveal" role="tablist" aria-label="L.E.A.D.E.R.S values">
                     <button class="sp-leaders__tab" type="button" role="tab" id="leaders-tab-1"
                         aria-controls="leaders-panel-1" aria-selected="true"
@@ -266,7 +253,6 @@
                         aria-label="S: Sustainability">S</button>
                 </div>
 
-                <!-- Detail card: one panel per value (all shown if JavaScript is off) -->
                 <div class="sp-leaders__stage reveal">
                     <div class="sp-leaders__panels" aria-live="polite">
                         <article class="sp-leaders__panel" role="tabpanel" id="leaders-panel-1"
@@ -373,7 +359,7 @@
                         aria-label="Creating Captivating Learning Journeys. Focus areas on the back of the card.">
                         <div class="sp-card__inner">
                             <div class="sp-card__face sp-card__front">
-                                <img class="sp-card__image" src="images/AUB-OSB-Learning.jpg"
+                                <img class="sp-card__image" src="images/AUB-OSB-Learning.png"
                                     alt="Students collaborating in a modern classroom" loading="lazy"
                                     onerror="this.remove()">
                                 <h3 class="sp-card__title">Creating Captivating Learning Journeys</h3>
@@ -396,7 +382,7 @@
                         aria-label="Expanding Our Global Footprint. Focus areas on the back of the card.">
                         <div class="sp-card__inner">
                             <div class="sp-card__face sp-card__front">
-                                <img class="sp-card__image" src="images/AUB-OSB-Global.jpg"
+                                <img class="sp-card__image" src="images/AUB-OSB-Global.png"
                                     alt="Global map and connectivity" loading="lazy" onerror="this.remove()">
                                 <h3 class="sp-card__title">Expanding Our Global Footprint</h3>
                             </div>
@@ -418,7 +404,7 @@
                         aria-label="Pioneering Transformational Research. Focus areas on the back of the card.">
                         <div class="sp-card__inner">
                             <div class="sp-card__face sp-card__front">
-                                <img class="sp-card__image" src="images/AUB-OSB-Research.jpg"
+                                <img class="sp-card__image" src="images/AUB-OSB-Research.png"
                                     alt="Research and data analysis" loading="lazy" onerror="this.remove()">
                                 <h3 class="sp-card__title">Pioneering Transformational Research</h3>
                             </div>
@@ -440,7 +426,7 @@
                         aria-label="Elevating Stakeholder Engagement. Focus areas on the back of the card.">
                         <div class="sp-card__inner">
                             <div class="sp-card__face sp-card__front">
-                                <img class="sp-card__image" src="images/AUB-OSB-Stakeholders.jpg"
+                                <img class="sp-card__image" src="images/AUB-OSB-Stakeholders.png"
                                     alt="Business professionals networking" loading="lazy" onerror="this.remove()">
                                 <h3 class="sp-card__title">Elevating Stakeholder Engagement</h3>
                             </div>
@@ -461,7 +447,7 @@
                         aria-label="Cultivating a Vibrant Culture. Focus areas on the back of the card.">
                         <div class="sp-card__inner">
                             <div class="sp-card__face sp-card__front">
-                                <img class="sp-card__image" src="images/AUB-OSB-Culture.jpg"
+                                <img class="sp-card__image" src="images/AUB-OSB-Culture.png"
                                     alt="Diverse team working together" loading="lazy" onerror="this.remove()">
                                 <h3 class="sp-card__title">Cultivating a Vibrant Culture</h3>
                             </div>
@@ -514,6 +500,83 @@
                             alt="SDG 16: Peace, Justice and Strong Institutions" loading="lazy">
                     </li>
                 </ul>
+            </div>
+        </section>
+
+        <!-- STRATEGIC THEMES -->
+        <section class="sp-themes" aria-labelledby="themes-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 id="themes-title">Strategic Themes</h2>
+                </div>
+                
+                <div class="sp-themes__grid reveal">
+                    <!-- Theme 1: AI -->
+                    <article class="sp-theme-card">
+                        <div class="sp-theme-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3>Harnessing AI and Data Analytics in Business Education and Research</h3>
+                    </article>
+
+                    <!-- Theme 2: Innovation -->
+                    <article class="sp-theme-card">
+                        <div class="sp-theme-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <h3>Advancing Innovation &amp; Entrepreneurship</h3>
+                    </article>
+
+                    <!-- Theme 3: Peace & Justice -->
+                    <article class="sp-theme-card">
+                        <div class="sp-theme-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="M12 8v8"></path>
+                                <path d="M8 12h8"></path>
+                            </svg>
+                        </div>
+                        <h3>Championing Peace, Justice, and Conflict Resolution in Our Context</h3>
+                    </article>
+
+                    <!-- Theme 4: Sustainability -->
+                    <article class="sp-theme-card">
+                        <div class="sp-theme-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"></path>
+                                <path d="M12 2v20"></path>
+                                <path d="M2 12h20"></path>
+                            </svg>
+                        </div>
+                        <h3>Fostering Sustainability in Business and Societal Impact and Progress</h3>
+                    </article>
+
+                    <!-- Theme 5: Family Business -->
+                    <article class="sp-theme-card">
+                        <div class="sp-theme-card__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3>Elevating Family Business in Lebanon and the Region</h3>
+                    </article>
+                </div>
+
+                <div class="sp-themes__outro reveal">
+                    <h3 class="sp-themes__outro-title">A beacon of educational leadership</h3>
+                    <p class="sp-themes__outro-text">We're shaping the future and empowering generations to thrive in the modern world.</p>
+                    <a class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Download Plan</a>
+                </div>
             </div>
         </section>
     </main>
