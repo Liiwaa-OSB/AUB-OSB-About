@@ -5,33 +5,84 @@
    recognitions. Bands reuse .cta-band from main.css.
    ========================================================== */
 
-/* ---------- Hero ---------- */
-.inner-hero__content .gr-kicker {
-  margin-bottom: var(--space-sm);
-  color: var(--color-white);
-  font-size: var(--fs-2xl);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
+/* ---------- Hero: inner-page + accreditation logos panel ---------- */
+.inner-hero--with-logos {
+  min-height: 520px;
+  /* main.css already sets .inner-hero { align-items: flex-end } —
+     do NOT override, so content sits at the bottom like history.html */
+  padding-block: var(--space-xl);
 }
 
-.gr-hero__actions {
-  --cluster-gap: var(--space-md);
-
-  min-height: 120px; /* badges are positioned at the right edge */
-  margin-top: var(--space-md);
+/* Grid: left column fills remaining width, right column hugs the logo panel.
+   Items align to the bottom edge so both columns sit on the same baseline. */
+.inner-hero--with-logos .inner-hero__container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem;
+  align-items: end;
 }
 
-.gr-hero__badges {
-  position: absolute;
-  right: 0;
+.inner-hero--with-logos .inner-breadcrumb {
+  margin-bottom: var(--space-ml);
+}
+
+/* Right column: translucent panel that fits the logos + a small padding rim */
+.inner-hero__logo-panel {
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 70px -35px rgba(0, 0, 0, 0.6);
+
+  animation: fade-up var(--duration-enter) var(--ease-out) 0.5s backwards;
+}
+
+.inner-hero__badges {
   display: flex;
-  gap: var(--space-xs);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
   list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.gr-hero__badges li {
-  height: 120px;
+.inner-hero__badges li {
+  display: flex;
+  align-items: center;
+}
+
+/* Logos keep their own aspect; no stretching, panel shrinks to fit */
+.inner-hero__badges .logo-ph {
+  display: block;
+  height: 80px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Staggered entrance for the left column */
+.inner-hero--with-logos .inner-breadcrumb,
+.inner-hero--with-logos .inner-hero__content {
+  animation: fade-up var(--duration-enter) var(--ease-out) var(--hero-delay, 0s) backwards;
+}
+
+.inner-hero--with-logos .inner-breadcrumb { --hero-delay: 0.15s; }
+.inner-hero--with-logos .inner-hero__content { --hero-delay: 0.3s; }
+
+/* ---------- Global Recognition & Partnerships intro band ---------- */
+.gr-intro .section-header {
+  margin-bottom: var(--space-md);
+}
+
+.gr-intro__body p {
+  color: var(--color-text-muted);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-relaxed);
 }
 
 /* ==========================================================
@@ -665,6 +716,30 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
+  /* Hero: single column, still bottom-anchored by main.css */
+  .inner-hero--with-logos {
+    min-height: auto;
+    padding-block: clamp(4rem, 9vw, 6rem) clamp(3rem, 7vw, 4.5rem);
+  }
+
+  .inner-hero--with-logos .inner-hero__container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 5vw, 2.75rem);
+  }
+
+  .inner-hero--with-logos .inner-hero__content {
+    max-width: 100%;
+  }
+
+  .inner-hero__logo-panel {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .gr-audience__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .gr-audience__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -812,4 +887,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+}
+
+@media (max-width: 560px) {
+  .inner-hero__badges {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

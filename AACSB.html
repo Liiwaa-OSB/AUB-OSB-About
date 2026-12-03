@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AACSB Accreditation | AUB Suliman S. Olayan School of Business</title>
+    <meta name="description" content="In 2009, the Suliman S. Olayan School of Business became the first business school in Lebanon, and the 100th outside the United States, to earn AACSB accreditation." />
+    <link rel="icon" href="images/logos/favicon.ico" type="image/x-icon" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" />
+
+    <!-- Styles: shared, then this page -->
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/menu.css" />
+    <link rel="stylesheet" href="css/aacsb.css" />
+
+    <!-- Scripts -->
+    <script defer src="js/main.js"></script>
+</head>
+
+<body class="page-aacsb">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- ===== HEADER (identical on every page; active link is set by js/main.js) ===== -->
+    <header class="nav-main-header">
+        <div class="nav-main-container">
+            <div class="nav-logo">
+                <a href="https://www.aub.edu.lb/osb/Pages/default.aspx">
+                    <img src="images/logos/AUB+OSB-Merged-Logo-white.png" alt="AUB OSB Logo" />
+                </a>
+            </div>
+
+            <nav class="nav-osb-links" aria-label="Main navigation">
+                <ul class="osb-nav">
+                    <li class="osb-nav-item"><a href="about-osb.html" id="about-osb-link">Overview</a></li>
+                    <li class="osb-nav-item has-submenu">
+                        <a href="governance.html" id="governance-link" aria-haspopup="true"
+                            aria-expanded="false">Leadership &amp; Governance</a>
+                        <ul class="osb-submenu">
+                            <li><a href="meet-the-dean.html" id="meet-dean-link">Dean's Welcome</a></li>
+                            <li><a href="faculty.html" id="faculty-link">Faculty</a></li>
+                            <li><a href="administration.html" id="administration-link">Administration</a></li>
+                        </ul>
+                    </li>
+                    <li class="osb-nav-item has-submenu">
+                        <a href="history.html" id="history-link" aria-haspopup="true" aria-expanded="false">Our
+                            History</a>
+                        <ul class="osb-submenu">
+                            <li><a href="olayan-legacy.html" id="olayan-link">Suliman S. Olayan</a></li>
+                        </ul>
+                    </li>
+                    <li class="osb-nav-item has-submenu">
+                        <a href="global-recognitions.html" id="history-link" aria-haspopup="true" aria-expanded="false">
+                            Accreditations                            &amp; Rankings
+                        </a>
+                        <ul class="osb-submenu">
+                            <li><a href="rankings.html" id="olayan-link">Programs Rankings</a></li>
+                        </ul>
+                    </li>
+                    <li class="osb-nav-item"><a href="strategic-plan.html" id="strategic-planning-link">Strategic
+                            Plan</a></li>
+                    <li class="osb-nav-item"><a href="work-at-osb.html" id="work-link">Work at OSB</a></li>
+                </ul>
+            </nav>
+
+            <button class="mobile-burger-inline" id="mobileBurgerBtn" type="button" aria-label="Open menu"
+                aria-controls="mobileOverlay" aria-expanded="false">
+                <svg fill="none" height="28" width="28" viewBox="0 0 24 24" stroke="white" stroke-width="2"
+                    aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== MOBILE MENU OVERLAY ===== -->
+    <div class="mobile-overlay" id="mobileOverlay" role="dialog" aria-modal="true" aria-label="Main menu"
+        aria-hidden="true" inert>
+        <div class="mobile-overlay-content">
+            <button class="mobile-close" id="closeOverlayBtn" type="button" aria-label="Close menu">
+                <svg fill="none" height="28" width="28" viewBox="0 0 24 24" stroke="white" stroke-width="2"
+                    aria-hidden="true">
+                    <line x1="5" y1="5" x2="19" y2="19"></line>
+                    <line x1="19" y1="5" x2="5" y2="19"></line>
+                </svg>
+            </button>
+            <nav aria-label="Mobile navigation">
+                <ul class="mobile-nav">
+                    <li><a class="mobile-nav-link" href="about-osb.html" id="mobile-about-osb-link">Overview</a></li>
+                    <li class="has-submenu">
+                        <div class="mobile-nav-row">
+                            <a class="mobile-nav-link" href="governance.html" id="mobile-governance-link">Leadership
+                                &amp; Governance</a>
+                            <button class="submenu-arrow" type="button"
+                                aria-label="Toggle Leadership &amp; Governance submenu" aria-expanded="false"
+                                aria-controls="mobile-governance-submenu">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                                    aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                        <ul class="mobile-submenu" id="mobile-governance-submenu">
+                            <li><a class="mobile-nav-link" href="meet-the-dean.html" id="mobile-meet-dean-link">Dean's
+                                    Welcome</a></li>
+                            <li><a class="mobile-nav-link" href="faculty.html" id="mobile-faculty-link">Faculty</a></li>
+                            <li><a class="mobile-nav-link" href="administration.html"
+                                    id="mobile-administration-link">Administration</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-submenu">
+                        <div class="mobile-nav-row">
+                            <a class="mobile-nav-link" href="history.html" id="mobile-history-link">Our History</a>
+                            <button class="submenu-arrow" type="button" aria-label="Toggle Our History submenu"
+                                aria-expanded="false" aria-controls="mobile-history-submenu">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                                    aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                        <ul class="mobile-submenu" id="mobile-history-submenu">
+                            <li><a class="mobile-nav-link" href="olayan-legacy.html" id="mobile-olayan-link">Suliman S.
+                                    Olayan</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-submenu">
+                        <div class="mobile-nav-row">
+                            <a class="mobile-nav-link" href="global-recognitions.html" id="mobile-recognitions-link">
+                                Accreditations &amp; Rankings
+                            </a>
+                            <button class="submenu-arrow" type="button" aria-label="Toggle Our History submenu"
+                                aria-expanded="false" aria-controls="mobile-history-submenu">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                                    aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                        <ul class="mobile-submenu" id="mobile-history-submenu">
+                            <li><a class="mobile-nav-link" href="rankings.html" id="mobile-olayan-link">
+                                Programs Rankings
+                            </a></li>
+                        </ul>
+                    </li>
+                    <li><a class="mobile-nav-link" href="strategic-plan.html"
+                            id="mobile-strategic-planning-link">Strategic Plan</a></li>
+                    <li><a class="mobile-nav-link" href="work-at-osb.html" id="mobile-work-link">Work at OSB</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <main id="main">
+        <!-- HERO: inner-page style + AACSB logo panel -->
+        <section class="inner-hero inner-hero--with-logos theme-dark">
+            <div class="inner-hero__background" aria-hidden="true">
+                <img class="inner-hero__image" src="images/AUB-OSB-Inner-View-banner.jpg" alt=""
+                    onerror="this.remove()" />
+            </div>
+
+            <div class="container inner-hero__container">
+                <!-- LEFT: breadcrumb + title -->
+                <div>
+                    <nav aria-label="Breadcrumb" class="inner-breadcrumb">
+                        <a href="global-recognitions.html">Accreditations &amp; Rankings</a>
+                        <span aria-hidden="true">›</span>
+                        <span aria-current="page">AACSB</span>
+                    </nav>
+                    <div class="inner-hero__content">
+                        <h1>First in Lebanon. Held for Seventeen Years.</h1>
+                    </div>
+                </div>
+
+                <!-- RIGHT: AACSB logo panel -->
+                <aside class="inner-hero__logo-panel" aria-label="Accreditation held">
+                    <ul class="inner-hero__badges">
+                        <li>
+                            <img class="logo-ph" src="images/logos/external/logo-aacsb-white.png"
+                                alt="AACSB Accredited" width="240" height="120" loading="lazy" />
+                        </li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <!-- AACSB ACCREDITATION — standalone intro below hero -->
+        <section class="ac-intro" id="aacsb-accreditation">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">AACSB Accreditation</span>
+                    <h2>What This Accreditation Represents</h2>
+                </div>
+                <div class="ac-intro__body reveal reveal-delay-1">
+                    <p>In 2009, the Suliman S. Olayan School of Business became the first business school in Lebanon,
+                        and the 100th outside the United States, to earn AACSB accreditation. It has been reaffirmed
+                        three times since, through some of the hardest years Lebanon has faced, and now covers business
+                        education at AUB in Beirut and Paphos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT AACSB IS + AT A GLANCE -->
+        <section class="ac-explained section--muted" id="aacsb-explained">
+            <div class="container ac-explained__layout">
+                <div class="reveal">
+                    <div class="section-header">
+                        <span class="eyebrow">What AACSB Is</span>
+                        <h2>What AACSB Accreditation Means</h2>
+                    </div>
+                    <div class="ac-explained__body">
+                        <p>AACSB accreditation is an internationally recognized, independent assessment of
+                            business-school quality. It examines how a school manages its resources, supports student
+                            learning, advances research, and contributes to business and society.</p>
+                        <p>Accredited schools demonstrate a continuing commitment to educational excellence,
+                            responsible leadership, and measurable improvement. The current AACSB Global Standards for
+                            Business Education organize these expectations around strategic management, learner
+                            success, and pathways to impact.</p>
+                    </div>
+                    <!-- TODO LINK: confirm AACSB standards URL -->
+                    <a class="btn btn-primary"
+                        href="https://www.aacsb.edu/educators/accreditation/business-accreditation/aacsb-business-accreditation-standards"
+                        target="_blank" rel="noopener noreferrer">Read the AACSB Global Standards →</a>
+                </div>
+
+                <aside class="ac-glance reveal reveal-delay-1" aria-labelledby="glance-title">
+                    <h3 class="ac-glance__title" id="glance-title">At a Glance</h3>
+                    <dl class="ac-glance__list">
+                        <div><dt>First earned</dt><dd>2009</dd></div>
+                        <div><dt>Reaffirmed</dt><dd>2014 · 2019 · 2025</dd></div>
+                        <div><dt>Most recent peer review visit</dt><dd>November 2024</dd></div>
+                        <div><dt>Scope</dt><dd>Beirut and Paphos</dd></div>
+                    </dl>
+                </aside>
+            </div>
+        </section>
+
+        <!-- THE NINE STANDARDS -->
+        <section class="ac-standards-section" id="nine-standards">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">The Standards, and How OSB Meets Them</span>
+                    <h2>Three Areas. Nine Global Standards.</h2>
+                </div>
+                <div class="ac-area__grid">
+                    <article class="ac-area reveal" data-accordion-group>
+                        <span class="ac-area__num">I</span>
+                        <h3 class="ac-area__title">Strategic Management</h3>
+                        <p class="ac-area__desc">Is the school well run? It must set a clear direction, align its operations to it, and sustain the resources to deliver its mission.</p>
+                        <div class="ac-standards">
+                        <details class="ac-standard">
+                            <summary>
+                                <span class="ac-standard__head">
+                                    <span class="ac-standard__label">Standard 1</span>
+                                    <span class="ac-standard__title">Strategic Planning</span>
+                                </span>
+                                <span class="ac-standard__icon" aria-hidden="true">+</span>
+                            </summary>
+                            <p>Strategic planning at school level, informed by stakeholders and aligned with AUB’s strategic direction.</p>
+                        </details>
+                        <details class="ac-standard">
+                            <summary>
+                                <span class="ac-standard__head">
+                                    <span class="ac-standard__label">Standard 2</span>
+                                    <span class="ac-standard__title">Physical, Digital, and Financial Resources</span>
+                                </span>
+                                <span class="ac-standard__icon" aria-hidden="true">+</span>
+                            </summary>
+                            <p>Learning facilities, digital infrastructure and sustainable financial resources supporting different delivery modes.</p>
+                        </details>
+                        <details class="ac-standard">
+                            <summary>
+                                <span class="ac-standard__head">
+                                    <span class="ac-standard__label">Standard 3</span>
+                                    <span class="ac-standard__title">Faculty and Professional Staff Resources</span>
+                                </span>
+                                <span class="ac-standard__icon" aria-hidden="true">+</span>
+                            </summary>
+                            <p>Qualified and engaged faculty and professional staff, with purposeful deployment, development and learner support.</p>
+                        </details>
+                        </div>
+                    </article>
+                    <article class="ac-area reveal reveal-delay-1" data-accordion-group>
+                        <span class="ac-area__num">II</span>
+                        <h3 class="ac-area__title">Learner Success</h3>
+                        <p class="ac-area__desc">Do students succeed? The curriculum must be current, learning must be measured, and learners must be supported from admission to graduation and beyond.</p>
+                        <div class="ac-standards">
+                        <details class="ac-standard">
+                            <summary>
+                                <span class="ac-standard__head">
+                                    <span class="ac-standard__label">Standard 4</span>
+                                    <span class="ac-standard__title">Curriculum</span>
+                                </span>
+                                <span class="ac-standard__icon" aria-hidden="true">+</span>
+                            </summary>
+                            <p>Coherent, up-to-date curricula defining competencies and adapting to evolving practice and technologies.</p>
+                        </details>
+                        <details class="ac-standard">
+                            <summary>
+                                <span class="ac-standard__head">
+                                    <span class="ac-standard__label">Standard 5</span>
+                                    <span class="ac-standard__title">Assurance of Learning</span>
+                                </span>
+                                <span class="ac-standard__icon" aria-hidden="true">+</span>
+                            </summary>
+                            <p>Measurable learning goals, assessment of achievement and documented curriculum improvement.</p>
+                        </details>
+                        <details class="ac-standard">
+                            <summary>
+                                <span class="ac-standard__head">
+                                    <span class="ac-standard__label">Standard 6</span>
+                                    <span class="ac-standard__title">Learner Progression</span>
+                                </span>
+                                <span class="ac-standard__icon" aria-hidden="true">+</span>
+                            </summary>
+                            <p>Admissions, advising, career preparation, student support and progression to completion.</p>
+                        </details>
+                        </div>
+                    </article>
+                    <article class="ac-area reveal reveal-delay-2" data-accordion-group>
+                        <span class="ac-area__num">III</span>
+                        <h3 class="ac-area__title">Pathways to Impact</h3>
+                        <p class="ac-area__desc">Does the school's work make a difference? Teaching, scholarship, and engagement are judged as one connected system of impact.</p>
+                        <div class="ac-standards">
+                        <details class="ac-standard">
+                            <summary>
+                                <span class="ac-standard__head">
+                                    <span class="ac-standard__label">Standard 7</span>
+                                    <span class="ac-standard__title">Teaching Effectiveness and Impact</span>
+                                </span>
+                                <span class="ac-standard__icon" aria-hidden="true">+</span>
+                            </summary>
+                            <p>Faculty development, rigorous teaching and evidence of effective learning across delivery modes.</p>
+                        </details>
+                        <details class="ac-standard">
+                            <summary>
+                                <span class="ac-standard__head">
+                                    <span class="ac-standard__label">Standard 8</span>
+                                    <span class="ac-standard__title">Impact of Scholarship</span>
+                                </span>
+                                <span class="ac-standard__icon" aria-hidden="true">+</span>
+                            </summary>
+                            <p>Research and intellectual contributions that inform knowledge, policy, education and practice.</p>
+                        </details>
+                        <details class="ac-standard">
+                            <summary>
+                                <span class="ac-standard__head">
+                                    <span class="ac-standard__label">Standard 9</span>
+                                    <span class="ac-standard__title">Societal Impact and Engagement</span>
+                                </span>
+                                <span class="ac-standard__icon" aria-hidden="true">+</span>
+                            </summary>
+                            <p>Mission-led engagement and measurable contributions to communities and society.</p>
+                        </details>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- AACSB AT OSB -->
+        <section class="ac-impact section--muted" id="osb-impact">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">AACSB at OSB</span>
+                    <h2>Quality With Meaningful Impact</h2>
+                    <p>At OSB, quality is reflected not only in degree programs, but also in the research,
+                        partnerships, ideas and initiatives that serve business and society across the region.</p>
+                </div>
+                <div class="ac-impact__grid">
+                    <article class="ac-impact-card reveal reveal-delay-1">
+                        <h3 class="ac-impact-card__title">Research and thought leadership</h3>
+                        <p class="ac-impact-card__text">Faculty research addresses finance, governance, leadership, business analytics, sustainability, human resources, and other challenges facing organizations and society.</p>
+                        <div class="ac-impact-card__links">
+                            <!-- TODO LINK -->
+                            <a class="text-link" href="#" data-link-status="todo" target="_blank" rel="noopener noreferrer">Explore faculty research ↗</a>
+                        </div>
+                    </article>
+                    <article class="ac-impact-card reveal reveal-delay-2">
+                        <h3 class="ac-impact-card__title">Entrepreneurship and innovation</h3>
+                        <p class="ac-impact-card__text">Through the Darwazah Center and related initiatives, OSB connects entrepreneurs with knowledge, mentoring, and practical support for new ventures.</p>
+                        <div class="ac-impact-card__links">
+                            <!-- TODO LINK -->
+                            <a class="text-link" href="#" data-link-status="todo" target="_blank" rel="noopener noreferrer">Explore entrepreneurship ↗</a>
+                        </div>
+                    </article>
+                    <article class="ac-impact-card reveal reveal-delay-3">
+                        <h3 class="ac-impact-card__title">Societal and community impact</h3>
+                        <p class="ac-impact-card__text">OSB Impacts brings research and learning into dialogue with societal needs, encouraging collaboration and knowledge sharing beyond the classroom.</p>
+                        <div class="ac-impact-card__links">
+                            <!-- TODO LINK -->
+                            <a class="text-link" href="#" data-link-status="todo" target="_blank" rel="noopener noreferrer">Explore OSB Impacts ↗</a>
+                        </div>
+                    </article>
+                    <article class="ac-impact-card reveal reveal-delay-1">
+                        <h3 class="ac-impact-card__title">Corporate and industry engagement</h3>
+                        <p class="ac-impact-card__text">Partnerships with business and industry connect academic insights with organizational challenges, skills development, and opportunities for collaboration.</p>
+                        <div class="ac-impact-card__links">
+                            <!-- TODO LINK -->
+                            <a class="text-link" href="#" data-link-status="todo" target="_blank" rel="noopener noreferrer">Explore corporate engagement ↗</a>
+                        </div>
+                    </article>
+                    <article class="ac-impact-card reveal reveal-delay-2">
+                        <h3 class="ac-impact-card__title">Executive and lifelong learning</h3>
+                        <p class="ac-impact-card__text">OSB serves learners throughout their careers through undergraduate and graduate degrees, open-enrollment executive courses, and tailored development programs for organizations.</p>
+                        <div class="ac-impact-card__links">
+                            <!-- TODO LINK -->
+                            <a class="text-link" href="#" data-link-status="todo" target="_blank" rel="noopener noreferrer">Explore Executive Education ↗</a>
+                            <a class="text-link" href="#" data-link-status="todo" target="_blank" rel="noopener noreferrer">Explore degree programs ↗</a>
+                        </div>
+                    </article>
+                    <article class="ac-impact-card reveal reveal-delay-3">
+                        <h3 class="ac-impact-card__title">Responsible and sustainable business</h3>
+                        <p class="ac-impact-card__text">OSB engages with questions of sustainability, ethics, leadership and responsible management through its teaching, research and regional initiatives.</p>
+                        <div class="ac-impact-card__links">
+                            <!-- TODO LINK -->
+                            <a class="text-link" href="#" data-link-status="todo" target="_blank" rel="noopener noreferrer">Explore the OSB SDG Dashboard ↗</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR JOURNEY -->
+        <section class="ac-journey" id="accreditation-journey">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Our Journey</span>
+                    <h2>Seventeen Years of Continuous Accreditation</h2>
+                </div>
+                <ol class="ac-timeline reveal">
+                    <li class="ac-timeline__item ac-timeline__item--earned">
+                        <span class="ac-timeline__year">2009</span>
+                        <span class="ac-timeline__marker" aria-hidden="true"><span class="ac-timeline__dot"></span></span>
+                        <p class="ac-timeline__text">AACSB earned: first in Lebanon, 100th outside the US</p>
+                    </li>
+                    <li class="ac-timeline__item ac-timeline__item--renewed">
+                        <span class="ac-timeline__year">2014</span>
+                        <span class="ac-timeline__marker" aria-hidden="true"><span class="ac-timeline__dot"></span></span>
+                        <p class="ac-timeline__text">First five-year review: reaffirmed</p>
+                    </li>
+                    <li class="ac-timeline__item ac-timeline__item--renewed">
+                        <span class="ac-timeline__year">2019</span>
+                        <span class="ac-timeline__marker" aria-hidden="true"><span class="ac-timeline__dot"></span></span>
+                        <p class="ac-timeline__text">Reaffirmed, marking ten years of accreditation</p>
+                    </li>
+                    <li class="ac-timeline__item ac-timeline__item--renewed">
+                        <span class="ac-timeline__year">Nov 2024</span>
+                        <span class="ac-timeline__marker" aria-hidden="true"><span class="ac-timeline__dot"></span></span>
+                        <p class="ac-timeline__text">Peer review visit for the fourth review</p>
+                    </li>
+                    <li class="ac-timeline__item ac-timeline__item--renewed">
+                        <span class="ac-timeline__year">2025</span>
+                        <span class="ac-timeline__marker" aria-hidden="true"><span class="ac-timeline__dot"></span></span>
+                        <p class="ac-timeline__text">Reaffirmed and extended to the Faculty of Business at AUB Mediterraneo</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- THE STANDARD HELD -->
+        <section class="ac-held theme-dark" id="reaffirmations">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">The Standard Held</span>
+                    <h2>Reaffirmed in the Hardest Years</h2>
+                    <p>OSB maintained its commitment to educational quality through exceptionally difficult
+                        circumstances, while continuing to serve students and communities across the region.</p>
+                </div>
+                <div class="ac-held__grid">
+                    <article class="ac-held-card reveal reveal-delay-1">
+                        <span class="ac-held-card__year">2019</span>
+                        <h3 class="ac-held-card__title">A decade of continuous accreditation</h3>
+                        <p>OSB received its second reaffirmation in 2019, marking ten years of AACSB accreditation. Its
+                            commitment to business education continued through the difficult years that followed.</p>
+                    </article>
+                    <article class="ac-held-card reveal reveal-delay-2">
+                        <span class="ac-held-card__year">2025</span>
+                        <h3 class="ac-held-card__title">Reaffirmed across the Mediterranean</h3>
+                        <p>Following a peer review in November 2024 amid uncertainty in Lebanon, AACSB reaffirmed OSB in
+                            2025 and extended accreditation to the Faculty of Business at AUB Mediterraneo in Paphos.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCOPE OF ACCREDITATION -->
+        <section class="ac-scope section--muted" id="campus-scope">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Scope of Accreditation</span>
+                    <h2>One Accreditation. Two Campuses.</h2>
+                    <p>Accreditation covers business education at AUB in Beirut, Lebanon, and at AUB Mediterraneo in
+                        Paphos, Cyprus.</p>
+                </div>
+                <div class="ac-scope__grid">
+                    <article class="ac-scope-card reveal reveal-delay-1">
+                        <span class="ac-scope-card__tag">Beirut, Lebanon · Since 2009</span>
+                        <h3 class="ac-scope-card__title">Suliman S. Olayan School of Business</h3>
+                        <p class="ac-scope-card__text">The BBA, MBA, Online MBA, Executive MBA, and specialized master's
+                            programs in Finance, Human Resource Management, and Business Analytics.</p>
+                    </article>
+                    <article class="ac-scope-card reveal reveal-delay-2">
+                        <span class="ac-scope-card__tag">Paphos, Cyprus · Since 2025</span>
+                        <h3 class="ac-scope-card__title">Faculty of Business, AUB Mediterraneo</h3>
+                        <p class="ac-scope-card__text">Business programs at AUB's first campus outside Lebanon, which
+                            began enrolling students in fall 2023.</p>
+                        <!-- TODO LINK: AUB Mediterraneo site -->
+                        <a class="btn btn-primary" href="#" data-link-status="todo" target="_blank"
+                            rel="noopener noreferrer">Visit AUB Mediterraneo →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR OTHER ACCREDITATION -->
+        <section class="ac-other" id="other-accreditation">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Our Other Accreditation</span>
+                    <h2>AACSB Is One of Two Crowns</h2>
+                </div>
+
+                <div class="ac-other__layout">
+                    <!-- LEFT: EQUIS card -->
+                    <article class="ac-equis reveal">
+                        <div class="ac-equis__logo">
+                            <img src="images/logos/external/logo-equis.png" alt="EQUIS" class="logo-ph" loading="lazy" />
+                        </div>
+                        <div class="ac-equis__content">
+                            <span class="ac-equis__tag">EFMD · Since 2026</span>
+                            <h3 class="ac-equis__title">EQUIS Accreditation</h3>
+                            <p class="ac-equis__text">In 2026, OSB became the first in Lebanon, and AUB Mediterraneo the
+                                first in Cyprus, to earn Europe's leading mark of excellence. Together with AACSB, it makes
+                                OSB one of fewer than 2% of business schools worldwide to hold both.</p>
+                            <a class="btn btn-primary" href="https://www.aub.edu.lb/osb/about/Pages/equis/index.html"
+                                target="_blank" rel="noopener noreferrer">Explore EQUIS at OSB →</a>
+                        </div>
+                    </article>
+
+                    <!-- RIGHT: stacked onward links -->
+                    <ul class="ac-next__grid">
+                        <li><a class="ac-next reveal reveal-delay-1" href="global-recognitions.html">
+                                <span class="ac-next__title">All Accreditations &amp; Labels →</span>
+                                <span class="ac-next__sub">AACSB, EQUIS, BSIS, and program recognition</span></a></li>
+                        <li><a class="ac-next reveal reveal-delay-2" href="rankings.html">
+                                <span class="ac-next__title">Program Rankings →</span>
+                                <span class="ac-next__sub">QS, Eduniversal, and CEO Magazine</span></a></li>
+                        <li><a class="ac-next reveal reveal-delay-3" href="strategic-plan.html">
+                                <span class="ac-next__title">OSB Strategic Plan 2029 →</span>
+                                <span class="ac-next__sub">Where the quality system goes next</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== STICKY ACTION BUTTONS ===== -->
+    <div class="sticky-cta">
+        <!-- TODO LINK: brochure file -->
+        <a class="sticky-cta__btn" href="https://www.aub.edu.lb/osb/about/Documents/OSB-General-Web.pdf" download="OSB-General-Web.pdf" aria-label="Download Brochure" target="_blank">
+            <svg class="sticky-cta__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M7 5.222V0h2v5.193l1.107-1.107L11.52 5.5 7.986 9.036 4.45 5.5l1.414-1.414L7 5.222zM16 11v5H0v-5h2v3h12v-3h2z"></path>
+            </svg>
+            <span class="sticky-cta__label">Download Brochure</span>
+        </a>
+        <!-- TODO LINK: contact page or mailto -->
+        <a class="sticky-cta__btn" href="#" aria-label="Contact Us" data-link-status="todo">
+            <svg class="sticky-cta__icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="2.8">
+                    <rect height="16" width="22" x="1" y="4"></rect>
+                    <polyline points="1 4 12 13 23 4"></polyline>
+                </g>
+            </svg>
+            <span class="sticky-cta__label">Contact Us</span>
+        </a>
+    </div>
+
+    <!-- ===== SUBFOOTER ===== -->
+    <section class="cta-band cta-band--brand theme-dark">
+        <div class="container cta-band__inner">
+            <div>
+                <h2 class="cta-band__title">Study, Partner, Hire — with Confidence</h2>
+            </div>
+            <div class="cta-band__actions">
+                <a class="btn btn-primary" href="https://www.aub.edu.lb/osb">Apply to OSB</a>
+                <a class="btn btn-outline" href="mailto:osb@aub.edu.lb?subject=Partnership%20Inquiry">Partner With
+                    Us</a>
+                <a class="btn btn-outline" href="https://www.aub.edu.lb/osb/CMS/Pages/default.aspx">Hire Our
+                    Graduates</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER (shared component, loaded remotely) ===== -->
+    <div id="footer-placeholder"></div>
+    <script src="https://liiwaa-osb.github.io/AUB-OSB-shared-components/footer-load-V.js"></script>
+
+    <!-- ===== Single-open accordion per card (Standards section) ===== -->
+    <script>
+        (function () {
+            document.querySelectorAll('[data-accordion-group]').forEach(function (group) {
+                var detailsList = group.querySelectorAll('details.ac-standard');
+                detailsList.forEach(function (current) {
+                    current.addEventListener('toggle', function () {
+                        if (!current.open) return;
+                        detailsList.forEach(function (other) {
+                            if (other !== current && other.open) {
+                                other.open = false;
+                            }
+                        });
+                    });
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

@@ -61,6 +61,8 @@
                         </a>
                         <ul class="osb-submenu">
                             <li><a href="rankings.html" id="olayan-link">Programs Rankings</a></li>
+                            <li><a href="AACSB.html" id="olayan-link">AACSB</a></li>
+                            <li><a href="Equis.html" id="olayan-link">Equis</a></li>
                         </ul>
                     </li>
                     <li class="osb-nav-item"><a href="strategic-plan.html" id="strategic-planning-link">Strategic
@@ -146,8 +148,14 @@
                             </button>
                         </div>
                         <ul class="mobile-submenu" id="mobile-history-submenu">
-                            <li><a class="mobile-nav-link" href="rankings.html" id="mobile-olayan-link">
+                            <li><a class="mobile-nav-link" href="rankings.html" id="program-ranking-link">
                                     Programs Rankings
+                                </a></li>
+                                <li><a class="mobile-nav-link" href="AACSB.html" id="AACSB-link">
+                                    AACSB
+                                </a></li>
+                                <li><a class="mobile-nav-link" href="Equis.html" id="Equis-link">
+                                    Equis
                                 </a></li>
                         </ul>
                     </li>
@@ -161,38 +169,55 @@
 
     <main id="main">
         <!-- HERO -->
-        <section class="inner-hero theme-dark">
-            <div class="inner-hero__background" aria-hidden="true">
-                <img class="inner-hero__image" src="images/AUB-OSB-Inner-View-banner.jpg" alt=""
-                    onerror="this.remove()" />
+        <!-- HERO: inner-page style + accreditation logos panel -->
+<section class="inner-hero inner-hero--with-logos theme-dark">
+    <div class="inner-hero__background" aria-hidden="true">
+        <img class="inner-hero__image" src="images/AUB-OSB-Inner-View-banner.jpg" alt=""
+            onerror="this.remove()" />
+    </div>
+
+    <div class="container inner-hero__container">
+        <!-- LEFT: breadcrumb + title -->
+        <div>
+            <nav aria-label="Breadcrumb" class="inner-breadcrumb">
+                <a href="about-osb.html">About OSB</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Accreditations &amp; Rankings</span>
+            </nav>
+            <div class="inner-hero__content">
+                <h1>Two Crowns. One Standard of Excellence.</h1>
             </div>
-            <div class="container inner-hero__container">
-                <nav aria-label="Breadcrumb" class="inner-breadcrumb">
-                    <a href="about-osb.html">About OSB</a>
-                    <span aria-hidden="true">/</span>
-                    <span aria-current="page">Accreditations &amp; Rankings</span>
-                </nav>
-                <div class="inner-hero__content">
-                    <p class="gr-kicker">Suliman S. Olayan School of Business · Global Recognition &amp; Partnerships
-                    </p>
-                    <h1>Two Crowns. One Standard of Excellence.</h1>
-                    <p>The Suliman S. Olayan School of Business holds both AACSB and EQUIS accreditation — the “Double
-                        Crown” — a distinction shared by fewer than 2% of business schools worldwide.</p>
-                    <div class="gr-hero__actions cluster">
-                        <ul class="gr-hero__badges" aria-label="Accreditations and labels held">
-                            <li><img class="logo-ph" src="images/logos/external/logo-aacsb-white.png"
-                                    alt="AACSB Accredited" width="240" height="120" loading="lazy" /></li>
-                            <li><img class="logo-ph" src="images/logos/external/logo-equis-white.png"
-                                    alt="EQUIS Accredited" width="240" height="120" loading="lazy" /></li>
-                            <!-- TODO IMAGE: confirm file name of the white BSIS logo -->
-                            <li><img class="logo-ph" src="images/logos/external/logo-bsis-white.png"
-                                    alt="BSIS Impact — EFMD Global and FNEGE" width="240" height="120" loading="lazy" />
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
+        </div>
+
+        <!-- RIGHT: accreditation logos panel -->
+        <aside class="inner-hero__logo-panel" aria-label="Accreditations held">
+            <ul class="inner-hero__badges">
+                <li>
+                    <img class="logo-ph" src="images/logos/external/logo-aacsb-white.png"
+                        alt="AACSB Accredited" width="240" height="120" loading="lazy" />
+                </li>
+                <li>
+                    <img class="logo-ph" src="images/logos/external/logo-equis-white.png"
+                        alt="EQUIS Accredited" width="240" height="120" loading="lazy" />
+                </li>
+            </ul>
+        </aside>
+    </div>
+</section>
+
+<!-- GLOBAL RECOGNITION & PARTNERSHIPS — standalone intro below hero -->
+<section class="gr-intro" id="global-recognition">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="eyebrow">Global Recognition &amp; Partnerships</span>
+            <h2>A Distinction Shared by Fewer Than 2% of Business Schools</h2>
+        </div>
+        <div class="gr-intro__body reveal reveal-delay-1">
+            <p>The Suliman S. Olayan School of Business holds both AACSB and EQUIS accreditation — the “Double
+                Crown” — a distinction shared by fewer than 2% of business schools worldwide.</p>
+        </div>
+    </div>
+</section>
 
         <!-- AT A GLANCE -->
         <section class="gr-highlights" aria-labelledby="highlights-title">
@@ -265,7 +290,7 @@
                                 </div>
                             </dl>
                             <a class="btn btn-primary"
-                                href="https://www.aub.edu.lb/articles/Pages/OSB-Reaccredited-by-AACSB.aspx"
+                                href="AACSB.html"
                                 target="_blank" rel="noopener noreferrer">Explore AACSB at OSB →</a>
                         </div>
                     </article>
@@ -296,7 +321,7 @@
                                     <dd>Beirut &amp; Paphos campuses</dd>
                                 </div>
                             </dl>
-                            <a class="btn btn-primary" href="https://www.aub.edu.lb/osb/about/Pages/equis/index.html"
+                            <a class="btn btn-primary" href="equis.html"
                                 target="_blank" rel="noopener noreferrer">Explore EQUIS at OSB →</a>
                         </div>
                     </article>
