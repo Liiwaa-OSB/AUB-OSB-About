@@ -46,6 +46,12 @@
   padding-block: var(--space-2xl);
 }
 
+h3.job-group-title {
+  margin-bottom: 1.5rem;
+  font-size: 1.75rem;
+  color: var(--color-text-muted);
+}
+
 .job-list {
   display: flex;
   flex-direction: column;
@@ -162,7 +168,8 @@
   color: var(--color-white);
   border-radius: 50%;
   background: var(--color-primary);
-  box-shadow: 0 0 0 6px var(--color-white); /* gap over the line */
+  box-shadow: 0 0 0 6px var(--color-white);
+  /* gap over the line */
   font-size: var(--fs-xl);
   font-weight: var(--fw-black);
 }
