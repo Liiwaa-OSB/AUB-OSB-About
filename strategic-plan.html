@@ -5,8 +5,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Strategic Plan | AUB Suliman S. Olayan School of Business</title>
-    <meta name="description"
-        content="Discover OSB's strategic plan: our mission, vision, values, and the five strategic imperatives guiding our future." />
+    <meta name="description" content="OSB's Strategic Plan 2024–2029: mission, vision, values, five strategic imperatives and five strategic themes." />
+    <meta name="theme-color" content="#840132" />
     <link rel="icon" href="images/logos/favicon.ico" type="image/x-icon" />
 
     <!-- Fonts -->
@@ -15,81 +15,63 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" />
 
-    <!-- Styles: shared, then this page -->
+    <!-- Styles: shared first, then this page only -->
     <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/menu.css" />
     <link rel="stylesheet" href="css/strategic-plan.css" />
-    <link rel="stylesheet" href="css/leaders-values.css" />
 
+    <!-- Lets CSS hide scroll-reveal content only when JavaScript can reveal it -->
+    <script>document.documentElement.classList.add("js");</script>
     <!-- No-JS fallback: show both faces of the flip cards -->
     <noscript>
         <style>
-            .sp-card__inner {
-                display: block;
-            }
-
-            .sp-card__face {
-                min-height: 0;
-            }
-
-            .sp-card__front {
-                min-height: 300px;
-            }
-
-            .sp-card__back {
-                transform: none;
-                margin-top: 0.75rem;
-            }
+            .flip-card__inner { display: block; }
+            .flip-card__back { margin-top: 0.75rem; transform: none; }
         </style>
     </noscript>
 
     <!-- Scripts -->
     <script defer src="js/main.js"></script>
-    <script defer src="js/leaders-values.js"></script>
 </head>
 
 <body class="page-strategic-plan">
     <a class="skip-link" href="#main">Skip to main content</a>
 
-    <!-- ===== HEADER ===== -->
+    <!-- ===== HEADER (identical on every page; js/main.js marks the active link) ===== -->
     <header class="nav-main-header">
         <div class="nav-main-container">
             <div class="nav-logo">
                 <a href="https://www.aub.edu.lb/osb/Pages/default.aspx">
-                    <img src="images/logos/AUB+OSB-Merged-Logo-white.png" alt="AUB OSB Logo" />
+                    <img src="images/logos/AUB+OSB-Merged-Logo-white.png" alt="AUB Suliman S. Olayan School of Business" />
                 </a>
             </div>
 
             <nav class="nav-osb-links" aria-label="Main navigation">
                 <ul class="osb-nav">
-                    <li class="osb-nav-item"><a href="about-osb.html" id="about-osb-link">Overview</a></li>
+                    <li class="osb-nav-item"><a href="about-osb.html">Overview</a></li>
                     <li class="osb-nav-item has-submenu">
-                        <a href="governance.html" id="governance-link" aria-haspopup="true"
-                            aria-expanded="false">Leadership &amp; Governance</a>
+                        <a href="governance.html" aria-haspopup="true" aria-expanded="false">Leadership &amp; Governance</a>
                         <ul class="osb-submenu">
-                            <li><a href="meet-the-dean.html" id="meet-dean-link">Dean's Welcome</a></li>
-                            <li><a href="faculty.html" id="faculty-link">Faculty</a></li>
-                            <li><a href="administration.html" id="administration-link">Administration</a></li>
+                            <li><a href="meet-the-dean.html">Dean's Welcome</a></li>
+                            <li><a href="faculty.html">Faculty</a></li>
+                            <li><a href="administration.html">Administration</a></li>
                         </ul>
                     </li>
                     <li class="osb-nav-item has-submenu">
-                        <a href="history.html" id="history-link" aria-haspopup="true" aria-expanded="false">Our
-                            History</a>
+                        <a href="history.html" aria-haspopup="true" aria-expanded="false">Our History</a>
                         <ul class="osb-submenu">
-                            <li><a href="olayan-legacy.html" id="olayan-link">Suliman S. Olayan</a></li>
+                            <li><a href="olayan-legacy.html">Suliman S. Olayan</a></li>
                         </ul>
                     </li>
                     <li class="osb-nav-item has-submenu">
-                        <a href="global-recognitions.html" id="history-link" aria-haspopup="true" aria-expanded="false">
-                            Accreditations &amp; Rankings
-                        </a>
+                        <a href="global-recognitions.html" aria-haspopup="true" aria-expanded="false">Accreditations &amp; Rankings</a>
                         <ul class="osb-submenu">
-                            <li><a href="rankings.html" id="olayan-link">Programs Rankings</a></li>
+                            <li><a href="aacsb.html">AACSB Accreditation</a></li>
+                            <li><a href="equis.html">EQUIS Accreditation</a></li>
+                            <li><a href="rankings.html">Program Rankings</a></li>
                         </ul>
                     </li>
-                    <li class="osb-nav-item"><a href="strategic-plan.html" id="strategic-planning-link">Strategic
-                            Plan</a></li>
-                    <li class="osb-nav-item"><a href="work-at-osb.html" id="work-link">Work at OSB</a></li>
+                    <li class="osb-nav-item"><a href="strategic-plan.html">Strategic Plan</a></li>
+                    <li class="osb-nav-item"><a href="work-at-osb.html">Work at OSB</a></li>
                 </ul>
             </nav>
 
@@ -118,115 +100,94 @@
             </button>
             <nav aria-label="Mobile navigation">
                 <ul class="mobile-nav">
-                    <li><a class="mobile-nav-link" href="about-osb.html" id="mobile-about-osb-link">Overview</a></li>
+                    <li><a class="mobile-nav-link" href="about-osb.html">Overview</a></li>
                     <li class="has-submenu">
                         <div class="mobile-nav-row">
-                            <a class="mobile-nav-link" href="governance.html" id="mobile-governance-link">Leadership
-                                &amp; Governance</a>
-                            <button class="submenu-arrow" type="button"
-                                aria-label="Toggle Leadership &amp; Governance submenu" aria-expanded="false"
-                                aria-controls="mobile-governance-submenu">
-                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                                    aria-hidden="true">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </button>
+                            <a class="mobile-nav-link" href="governance.html">Leadership &amp; Governance</a>
+                            <button class="submenu-arrow" type="button" aria-label="Toggle Leadership &amp; Governance submenu"
+                                aria-expanded="false" aria-controls="mobile-sub-governance"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         </div>
-                        <ul class="mobile-submenu" id="mobile-governance-submenu">
-                            <li><a class="mobile-nav-link" href="meet-the-dean.html" id="mobile-meet-dean-link">Dean's
-                                    Welcome</a></li>
-                            <li><a class="mobile-nav-link" href="faculty.html" id="mobile-faculty-link">Faculty</a></li>
-                            <li><a class="mobile-nav-link" href="administration.html"
-                                    id="mobile-administration-link">Administration</a></li>
+                        <ul class="mobile-submenu" id="mobile-sub-governance">
+                            <li><a class="mobile-nav-link" href="meet-the-dean.html">Dean's Welcome</a></li>
+                            <li><a class="mobile-nav-link" href="faculty.html">Faculty</a></li>
+                            <li><a class="mobile-nav-link" href="administration.html">Administration</a></li>
                         </ul>
                     </li>
                     <li class="has-submenu">
                         <div class="mobile-nav-row">
-                            <a class="mobile-nav-link" href="history.html" id="mobile-history-link">Our History</a>
+                            <a class="mobile-nav-link" href="history.html">Our History</a>
                             <button class="submenu-arrow" type="button" aria-label="Toggle Our History submenu"
-                                aria-expanded="false" aria-controls="mobile-history-submenu">
-                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                                    aria-hidden="true">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </button>
+                                aria-expanded="false" aria-controls="mobile-sub-history"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         </div>
-                        <ul class="mobile-submenu" id="mobile-history-submenu">
-                            <li><a class="mobile-nav-link" href="olayan-legacy.html" id="mobile-olayan-link">Suliman S.
-                                    Olayan</a></li>
+                        <ul class="mobile-submenu" id="mobile-sub-history">
+                            <li><a class="mobile-nav-link" href="olayan-legacy.html">Suliman S. Olayan</a></li>
                         </ul>
                     </li>
                     <li class="has-submenu">
                         <div class="mobile-nav-row">
-                            <a class="mobile-nav-link" href="global-recognitions.html" id="mobile-recognitions-link">
-                                Accreditations &amp; Rankings
-                            </a>
-                            <button class="submenu-arrow" type="button" aria-label="Toggle Our History submenu"
-                                aria-expanded="false" aria-controls="mobile-history-submenu">
-                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                                    aria-hidden="true">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </button>
+                            <a class="mobile-nav-link" href="global-recognitions.html">Accreditations &amp; Rankings</a>
+                            <button class="submenu-arrow" type="button" aria-label="Toggle Accreditations &amp; Rankings submenu"
+                                aria-expanded="false" aria-controls="mobile-sub-global-recognitions"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         </div>
-                        <ul class="mobile-submenu" id="mobile-history-submenu">
-                            <li><a class="mobile-nav-link" href="rankings.html" id="mobile-olayan-link">
-                                    Programs Rankings
-                                </a></li>
+                        <ul class="mobile-submenu" id="mobile-sub-global-recognitions">
+                            <li><a class="mobile-nav-link" href="aacsb.html">AACSB Accreditation</a></li>
+                            <li><a class="mobile-nav-link" href="equis.html">EQUIS Accreditation</a></li>
+                            <li><a class="mobile-nav-link" href="rankings.html">Program Rankings</a></li>
                         </ul>
                     </li>
-                    <li><a class="mobile-nav-link" href="strategic-plan.html"
-                            id="mobile-strategic-planning-link">Strategic Plan</a></li>
-                    <li><a class="mobile-nav-link" href="work-at-osb.html" id="mobile-work-link">Work at OSB</a></li>
+                    <li><a class="mobile-nav-link" href="strategic-plan.html">Strategic Plan</a></li>
+                    <li><a class="mobile-nav-link" href="work-at-osb.html">Work at OSB</a></li>
                 </ul>
             </nav>
         </div>
     </div>
 
     <main id="main">
-        <!-- HERO -->
+        <!-- ===== HERO ===== -->
         <section class="inner-hero theme-dark">
             <div class="inner-hero__background" aria-hidden="true">
-                <img class="inner-hero__image" src="images/AUB-OSB-Inner-View-banner.jpg" alt=""
-                    onerror="this.remove()" />
+                <img class="inner-hero__image" src="images/AUB-OSB-Inner-View-banner.jpg" alt="" onerror="this.remove()" />
             </div>
             <div class="container inner-hero__container">
-                <nav aria-label="Breadcrumb" class="inner-breadcrumb">
-                    <span>About</span>
+                <nav class="inner-breadcrumb" aria-label="Breadcrumb">
+                    <a href="about-osb.html">About OSB</a>
                     <span aria-hidden="true">/</span>
                     <span aria-current="page">Strategic Plan</span>
                 </nav>
                 <div class="inner-hero__content">
                     <h1>Our Strategic Plan</h1>
-                    <div class="sp-hero__actions">
-                        <!-- lii - change link -->
-                        <a class="btn btn-outline" href="https://issuu.com/aub-osb/docs/strategic_plan_24-29_"
-                            target="_blank">Download Plan</a>
+                    <p>The mission, values, imperatives and themes that guide OSB through 2029.</p>
+                    <div class="inner-hero__actions">
+                        <!-- CONFIRM: final link to the plan (currently Issuu) -->
+                        <a class="btn btn-outline" href="https://issuu.com/aub-osb/docs/strategic_plan_24-29_" target="_blank" rel="noopener noreferrer">Read the Plan ↗</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- VISION & MISSION -->
-        <section class="about-vm section--muted" id="vision-mission">
+        <!-- ===== MISSION & VISION (shared block: about-osb + strategic-plan) ===== -->
+        <section class="section--muted" id="mission-vision" aria-labelledby="mission-vision-title">
             <div class="container">
-                <h2 class="sr-only">Vision and mission</h2>
-                <div class="vm-grid">
-                    <article class="vm-card reveal reveal-delay-1">
-                        <div class="vm-card__image">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Our Purpose</span>
+                    <h2 id="mission-vision-title">Mission and Vision</h2>
+                </div>
+                <div class="grid grid--2">
+                    <article class="image-card image-card--statement reveal">
+                        <div class="image-card__media">
                             <img src="images/AUB-OSB-Mission.jpg" alt="Strategy meeting" loading="lazy" />
                         </div>
-                        <div class="vm-card__body">
+                        <div class="image-card__body">
                             <h3>Our Mission</h3>
                             <p>Enable world-class business research, learning, and knowledge transfer from our
                                 authoritative anchor point within the MENA region.</p>
                         </div>
                     </article>
-                    <article class="vm-card reveal">
-                        <div class="vm-card__image">
+                    <article class="image-card image-card--statement reveal reveal-delay-1">
+                        <div class="image-card__media">
                             <img src="images/AUB-OSB-Vision.jpg" alt="Team collaborating" loading="lazy" />
                         </div>
-                        <div class="vm-card__body">
+                        <div class="image-card__body">
                             <h3>Our Vision</h3>
                             <p>Transform business thinking in the MENA region.</p>
                         </div>
@@ -235,122 +196,94 @@
             </div>
         </section>
 
-        <!-- ===== LEADERS (interactive values) ===== -->
-        <section class="sp-leaders" id="leaders" aria-labelledby="leaders-title" data-leaders>
+        <!-- ===== VALUES: L.E.A.D.E.R.S (shared block; behaviour in js/main.js) ===== -->
+        <section class="values" id="values" aria-labelledby="values-title" data-values>
             <div class="container">
                 <div class="section-header reveal">
-                    <h2 id="leaders-title">Our Values</h2>
-                    <p>Select a letter to see the value behind it.</p>
+                    <span class="eyebrow">What We Stand For</span>
+                    <h2 id="values-title">Our Values</h2>
+                    <p>Seven values spell out L.E.A.D.E.R.S. Select a letter to see the value behind it.</p>
                 </div>
 
-                <div class="sp-leaders__letters reveal" role="tablist" aria-label="L.E.A.D.E.R.S values">
-                    <button class="sp-leaders__tab" type="button" role="tab" id="leaders-tab-1"
-                        aria-controls="leaders-panel-1" aria-selected="true"
-                        aria-label="L: Lifelong Learning">L</button>
-                    <button class="sp-leaders__tab" type="button" role="tab" id="leaders-tab-2"
-                        aria-controls="leaders-panel-2" aria-selected="false" tabindex="-1"
-                        aria-label="E: Empowerment">E</button>
-                    <button class="sp-leaders__tab" type="button" role="tab" id="leaders-tab-3"
-                        aria-controls="leaders-panel-3" aria-selected="false" tabindex="-1"
-                        aria-label="A: Agility">A</button>
-                    <button class="sp-leaders__tab" type="button" role="tab" id="leaders-tab-4"
-                        aria-controls="leaders-panel-4" aria-selected="false" tabindex="-1"
-                        aria-label="D: Diligence">D</button>
-                    <button class="sp-leaders__tab" type="button" role="tab" id="leaders-tab-5"
-                        aria-controls="leaders-panel-5" aria-selected="false" tabindex="-1"
-                        aria-label="E: Excellence">E</button>
-                    <button class="sp-leaders__tab" type="button" role="tab" id="leaders-tab-6"
-                        aria-controls="leaders-panel-6" aria-selected="false" tabindex="-1"
-                        aria-label="R: Respect">R</button>
-                    <button class="sp-leaders__tab" type="button" role="tab" id="leaders-tab-7"
-                        aria-controls="leaders-panel-7" aria-selected="false" tabindex="-1"
-                        aria-label="S: Sustainability">S</button>
+                <div class="values__letters reveal" role="tablist" aria-label="L.E.A.D.E.R.S values">
+                    <button class="values__tab" type="button" role="tab" id="values-tab-1" aria-controls="values-panel-1" aria-selected="true" aria-label="L: Lifelong Learning">L</button>
+                    <button class="values__tab" type="button" role="tab" id="values-tab-2" aria-controls="values-panel-2" aria-selected="false" tabindex="-1" aria-label="E: Empowerment">E</button>
+                    <button class="values__tab" type="button" role="tab" id="values-tab-3" aria-controls="values-panel-3" aria-selected="false" tabindex="-1" aria-label="A: Agility">A</button>
+                    <button class="values__tab" type="button" role="tab" id="values-tab-4" aria-controls="values-panel-4" aria-selected="false" tabindex="-1" aria-label="D: Diligence">D</button>
+                    <button class="values__tab" type="button" role="tab" id="values-tab-5" aria-controls="values-panel-5" aria-selected="false" tabindex="-1" aria-label="E: Excellence">E</button>
+                    <button class="values__tab" type="button" role="tab" id="values-tab-6" aria-controls="values-panel-6" aria-selected="false" tabindex="-1" aria-label="R: Respect">R</button>
+                    <button class="values__tab" type="button" role="tab" id="values-tab-7" aria-controls="values-panel-7" aria-selected="false" tabindex="-1" aria-label="S: Sustainability">S</button>
                 </div>
 
-                <div class="sp-leaders__stage reveal">
-                    <div class="sp-leaders__panels" aria-live="polite">
-                        <article class="sp-leaders__panel" role="tabpanel" id="leaders-panel-1"
-                            aria-labelledby="leaders-tab-1">
-                            <span class="sp-leaders__tile" aria-hidden="true">L</span>
-                            <div class="sp-leaders__body">
-                                <p class="sp-leaders__count">01 / 07</p>
-                                <h3 class="sp-leaders__title">Lifelong Learning</h3>
-                                <p class="sp-leaders__text">We stay curious and keep growing, in the classroom and
-                                    beyond it.</p>
+                <!-- One panel per value (all listed if JavaScript is off) -->
+                <div class="values__stage reveal">
+                    <div class="values__panels" aria-live="polite">
+                        <article class="values__panel" role="tabpanel" id="values-panel-1" aria-labelledby="values-tab-1">
+                            <span class="values__tile" aria-hidden="true">L</span>
+                            <div>
+                                <p class="values__count">01 / 07</p>
+                                <h3 class="values__title">Lifelong Learning</h3>
+                                <p class="values__text">We stay curious and keep growing, in the classroom and beyond it.</p>
                             </div>
                         </article>
-                        <article class="sp-leaders__panel" role="tabpanel" id="leaders-panel-2"
-                            aria-labelledby="leaders-tab-2">
-                            <span class="sp-leaders__tile" aria-hidden="true">E</span>
-                            <div class="sp-leaders__body">
-                                <p class="sp-leaders__count">02 / 07</p>
-                                <h3 class="sp-leaders__title">Empowerment</h3>
-                                <p class="sp-leaders__text">We give students, faculty and staff the tools and trust to
-                                    lead.</p>
+                        <article class="values__panel" role="tabpanel" id="values-panel-2" aria-labelledby="values-tab-2">
+                            <span class="values__tile" aria-hidden="true">E</span>
+                            <div>
+                                <p class="values__count">02 / 07</p>
+                                <h3 class="values__title">Empowerment</h3>
+                                <p class="values__text">We give students, faculty and staff the tools and trust to lead.</p>
                             </div>
                         </article>
-                        <article class="sp-leaders__panel" role="tabpanel" id="leaders-panel-3"
-                            aria-labelledby="leaders-tab-3">
-                            <span class="sp-leaders__tile" aria-hidden="true">A</span>
-                            <div class="sp-leaders__body">
-                                <p class="sp-leaders__count">03 / 07</p>
-                                <h3 class="sp-leaders__title">Agility</h3>
-                                <p class="sp-leaders__text">We adapt quickly to a changing world and turn change into
-                                    opportunity.</p>
+                        <article class="values__panel" role="tabpanel" id="values-panel-3" aria-labelledby="values-tab-3">
+                            <span class="values__tile" aria-hidden="true">A</span>
+                            <div>
+                                <p class="values__count">03 / 07</p>
+                                <h3 class="values__title">Agility</h3>
+                                <p class="values__text">We adapt quickly to a changing world and turn change into opportunity.</p>
                             </div>
                         </article>
-                        <article class="sp-leaders__panel" role="tabpanel" id="leaders-panel-4"
-                            aria-labelledby="leaders-tab-4">
-                            <span class="sp-leaders__tile" aria-hidden="true">D</span>
-                            <div class="sp-leaders__body">
-                                <p class="sp-leaders__count">04 / 07</p>
-                                <h3 class="sp-leaders__title">Diligence</h3>
-                                <p class="sp-leaders__text">We bring care, discipline and follow-through to everything
-                                    we do.</p>
+                        <article class="values__panel" role="tabpanel" id="values-panel-4" aria-labelledby="values-tab-4">
+                            <span class="values__tile" aria-hidden="true">D</span>
+                            <div>
+                                <p class="values__count">04 / 07</p>
+                                <h3 class="values__title">Diligence</h3>
+                                <p class="values__text">We bring care, discipline and follow-through to everything we do.</p>
                             </div>
                         </article>
-                        <article class="sp-leaders__panel" role="tabpanel" id="leaders-panel-5"
-                            aria-labelledby="leaders-tab-5">
-                            <span class="sp-leaders__tile" aria-hidden="true">E</span>
-                            <div class="sp-leaders__body">
-                                <p class="sp-leaders__count">05 / 07</p>
-                                <h3 class="sp-leaders__title">Excellence</h3>
-                                <p class="sp-leaders__text">We hold ourselves to the highest standards in teaching,
-                                    research and service.</p>
+                        <article class="values__panel" role="tabpanel" id="values-panel-5" aria-labelledby="values-tab-5">
+                            <span class="values__tile" aria-hidden="true">E</span>
+                            <div>
+                                <p class="values__count">05 / 07</p>
+                                <h3 class="values__title">Excellence</h3>
+                                <p class="values__text">We hold ourselves to the highest standards in teaching, research and service.</p>
                             </div>
                         </article>
-                        <article class="sp-leaders__panel" role="tabpanel" id="leaders-panel-6"
-                            aria-labelledby="leaders-tab-6">
-                            <span class="sp-leaders__tile" aria-hidden="true">R</span>
-                            <div class="sp-leaders__body">
-                                <p class="sp-leaders__count">06 / 07</p>
-                                <h3 class="sp-leaders__title">Respect</h3>
-                                <p class="sp-leaders__text">We value every voice and treat one another with dignity.</p>
+                        <article class="values__panel" role="tabpanel" id="values-panel-6" aria-labelledby="values-tab-6">
+                            <span class="values__tile" aria-hidden="true">R</span>
+                            <div>
+                                <p class="values__count">06 / 07</p>
+                                <h3 class="values__title">Respect</h3>
+                                <p class="values__text">We value every voice and treat one another with dignity.</p>
                             </div>
                         </article>
-                        <article class="sp-leaders__panel" role="tabpanel" id="leaders-panel-7"
-                            aria-labelledby="leaders-tab-7">
-                            <span class="sp-leaders__tile" aria-hidden="true">S</span>
-                            <div class="sp-leaders__body">
-                                <p class="sp-leaders__count">07 / 07</p>
-                                <h3 class="sp-leaders__title">Sustainability</h3>
-                                <p class="sp-leaders__text">We build lasting value for our people, our community and the
-                                    planet.</p>
+                        <article class="values__panel" role="tabpanel" id="values-panel-7" aria-labelledby="values-tab-7">
+                            <span class="values__tile" aria-hidden="true">S</span>
+                            <div>
+                                <p class="values__count">07 / 07</p>
+                                <h3 class="values__title">Sustainability</h3>
+                                <p class="values__text">We build lasting value for our people, our community and the planet.</p>
                             </div>
                         </article>
                     </div>
 
-                    <div class="sp-leaders__controls">
-                        <button class="sp-leaders__arrow" type="button" data-leaders-prev aria-label="Previous value">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <div class="values__controls">
+                        <button class="values__arrow" type="button" data-values-prev aria-label="Previous value">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="15 5 8 12 15 19"></polyline>
                             </svg>
                         </button>
-                        <button class="sp-leaders__arrow sp-leaders__arrow--next" type="button" data-leaders-next
-                            aria-label="Next value">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <button class="values__arrow values__arrow--next" type="button" data-values-next aria-label="Next value">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="9 5 16 12 9 19"></polyline>
                             </svg>
                         </button>
@@ -359,29 +292,30 @@
             </div>
         </section>
 
-        <!-- STRATEGIC IMPERATIVES -->
-        <section class="sp-imperatives" aria-labelledby="imperatives-title">
+        <!-- ===== STRATEGIC IMPERATIVES ===== -->
+        <section class="section--muted" id="imperatives" aria-labelledby="imperatives-title">
             <div class="container">
                 <div class="section-header reveal">
+                    <span class="eyebrow">Our Priorities</span>
                     <h2 id="imperatives-title">Strategic Imperatives</h2>
-                    <p>Five priorities guide our work. Hover over a card, or tap it on a touch screen, to see its focus
-                        areas.</p>
+                    <p>Five priorities guide our work. Hover over a card, or tap it on a touch screen, to see its
+                        focus areas.</p>
                 </div>
 
-                <div class="sp-grid reveal">
-                    <article class="sp-card" tabindex="0"
+                <div class="grid--3-2 reveal">
+                    <article class="flip-card" tabindex="0"
                         aria-label="Creating Captivating Learning Journeys. Focus areas on the back of the card.">
-                        <div class="sp-card__inner">
-                            <div class="sp-card__face sp-card__front">
-                                <img class="sp-card__image" src="images/AUB-OSB-Learning.png"
+                        <div class="flip-card__inner">
+                            <div class="flip-card__face flip-card__front">
+                                <img class="flip-card__image" src="images/AUB-OSB-Learning.png"
                                     alt="Students collaborating in a modern classroom" loading="lazy"
                                     onerror="this.remove()">
-                                <h3 class="sp-card__title">Creating Captivating Learning Journeys</h3>
+                                <h3>Creating Captivating Learning Journeys</h3>
                             </div>
-                            <div class="sp-card__face sp-card__back">
-                                <p class="sp-card__lead">Transforming student learning into a comprehensive educational
+                            <div class="flip-card__face flip-card__back">
+                                <p>Transforming student learning into a comprehensive educational
                                     journey</p>
-                                <ul class="sp-card__list">
+                                <ul class="flip-card__list">
                                     <li>Teaching Innovation</li>
                                     <li>Advising and Mentoring</li>
                                     <li>Curriculum and Program Development</li>
@@ -392,18 +326,18 @@
                             </div>
                         </div>
                     </article>
-                    <article class="sp-card" tabindex="0"
+                    <article class="flip-card" tabindex="0"
                         aria-label="Expanding Our Global Footprint. Focus areas on the back of the card.">
-                        <div class="sp-card__inner">
-                            <div class="sp-card__face sp-card__front">
-                                <img class="sp-card__image" src="images/AUB-OSB-Global.png"
+                        <div class="flip-card__inner">
+                            <div class="flip-card__face flip-card__front">
+                                <img class="flip-card__image" src="images/AUB-OSB-Global.png"
                                     alt="Global map and connectivity" loading="lazy" onerror="this.remove()">
-                                <h3 class="sp-card__title">Expanding Our Global Footprint</h3>
+                                <h3>Expanding Our Global Footprint</h3>
                             </div>
-                            <div class="sp-card__face sp-card__back">
-                                <p class="sp-card__lead">Fostering global connectivity and international partnerships
+                            <div class="flip-card__face flip-card__back">
+                                <p>Fostering global connectivity and international partnerships
                                 </p>
-                                <ul class="sp-card__list">
+                                <ul class="flip-card__list">
                                     <li>Global Partnerships</li>
                                     <li>Global Recruitment</li>
                                     <li>Student Exchange</li>
@@ -414,18 +348,18 @@
                             </div>
                         </div>
                     </article>
-                    <article class="sp-card" tabindex="0"
+                    <article class="flip-card" tabindex="0"
                         aria-label="Pioneering Transformational Research. Focus areas on the back of the card.">
-                        <div class="sp-card__inner">
-                            <div class="sp-card__face sp-card__front">
-                                <img class="sp-card__image" src="images/AUB-OSB-Research.png"
+                        <div class="flip-card__inner">
+                            <div class="flip-card__face flip-card__front">
+                                <img class="flip-card__image" src="images/AUB-OSB-Research.png"
                                     alt="Research and data analysis" loading="lazy" onerror="this.remove()">
-                                <h3 class="sp-card__title">Pioneering Transformational Research</h3>
+                                <h3>Pioneering Transformational Research</h3>
                             </div>
-                            <div class="sp-card__face sp-card__back">
-                                <p class="sp-card__lead">Elevating research impact and establishing centers of
+                            <div class="flip-card__face flip-card__back">
+                                <p>Elevating research impact and establishing centers of
                                     distinction</p>
-                                <ul class="sp-card__list">
+                                <ul class="flip-card__list">
                                     <li>Resources and Support</li>
                                     <li>Research Visibility</li>
                                     <li>Synergy With Education and Executive Education</li>
@@ -436,17 +370,17 @@
                             </div>
                         </div>
                     </article>
-                    <article class="sp-card" tabindex="0"
+                    <article class="flip-card" tabindex="0"
                         aria-label="Elevating Stakeholder Engagement. Focus areas on the back of the card.">
-                        <div class="sp-card__inner">
-                            <div class="sp-card__face sp-card__front">
-                                <img class="sp-card__image" src="images/AUB-OSB-Stakeholders.png"
+                        <div class="flip-card__inner">
+                            <div class="flip-card__face flip-card__front">
+                                <img class="flip-card__image" src="images/AUB-OSB-Stakeholders.png"
                                     alt="Business professionals networking" loading="lazy" onerror="this.remove()">
-                                <h3 class="sp-card__title">Elevating Stakeholder Engagement</h3>
+                                <h3>Elevating Stakeholder Engagement</h3>
                             </div>
-                            <div class="sp-card__face sp-card__back">
-                                <p class="sp-card__lead">Engaging effectively with stakeholders</p>
-                                <ul class="sp-card__list">
+                            <div class="flip-card__face flip-card__back">
+                                <p>Engaging effectively with stakeholders</p>
+                                <ul class="flip-card__list">
                                     <li>Executive Education</li>
                                     <li>Alumni Relations</li>
                                     <li>Industry Ties &amp; Associations</li>
@@ -457,17 +391,17 @@
                             </div>
                         </div>
                     </article>
-                    <article class="sp-card" tabindex="0"
+                    <article class="flip-card" tabindex="0"
                         aria-label="Cultivating a Vibrant Culture. Focus areas on the back of the card.">
-                        <div class="sp-card__inner">
-                            <div class="sp-card__face sp-card__front">
-                                <img class="sp-card__image" src="images/AUB-OSB-Culture.png"
+                        <div class="flip-card__inner">
+                            <div class="flip-card__face flip-card__front">
+                                <img class="flip-card__image" src="images/AUB-OSB-Culture.png"
                                     alt="Diverse team working together" loading="lazy" onerror="this.remove()">
-                                <h3 class="sp-card__title">Cultivating a Vibrant Culture</h3>
+                                <h3>Cultivating a Vibrant Culture</h3>
                             </div>
-                            <div class="sp-card__face sp-card__back">
-                                <p class="sp-card__lead">Nurturing an enriching institutional culture</p>
-                                <ul class="sp-card__list">
+                            <div class="flip-card__face flip-card__back">
+                                <p>Nurturing an enriching institutional culture</p>
+                                <ul class="flip-card__list">
                                     <li>Student Centric Culture</li>
                                     <li>Psychologically Safe Culture</li>
                                     <li>Faculty &amp; Staff Development</li>
@@ -482,52 +416,54 @@
             </div>
         </section>
 
-        <!-- SUSTAINABLE DEVELOPMENT GOALS -->
-        <section class="sp-sdgs section--muted" aria-labelledby="sdg-title">
+        <!-- ===== SUSTAINABLE DEVELOPMENT GOALS ===== -->
+        <section id="sdgs" aria-labelledby="sdg-title">
             <div class="container">
                 <div class="section-header reveal">
+                    <span class="eyebrow">Sustainable Development Goals</span>
                     <h2 id="sdg-title">Building Sustainable Value</h2>
                     <p>We recognize the vital importance of specific SDGs that resonate strongly with our institutional
                         values and strategic objectives. Our school's focus areas include SDGs 5, 8, 9, 12, and 16,
                         which we aim to integrate into our teaching, research, impact initiatives, and operational
                         practices.</p>
                 </div>
-                <ul class="sp-sdg-grid reveal" aria-label="Focus SDGs: 5, 8, 9, 12 and 16">
-                    <li class="sp-sdg">
-                        <img class="sp-sdg__image" src="images/logos/external/SDG_GenderEquality.png"
+                <ul class="sdg-grid reveal" aria-label="Focus SDGs: 5, 8, 9, 12 and 16">
+                    <li class="sdg">
+                        <img src="images/logos/external/SDG_GenderEquality.png"
                             alt="SDG 5: Gender Equality" loading="lazy">
                     </li>
-                    <li class="sp-sdg">
-                        <img class="sp-sdg__image" src="images/logos/external/SDG_DecentWork.png"
+                    <li class="sdg">
+                        <img src="images/logos/external/SDG_DecentWork.png"
                             alt="SDG 8: Decent Work and Economic Growth" loading="lazy">
                     </li>
-                    <li class="sp-sdg">
-                        <img class="sp-sdg__image" src="images/logos/external/SDG_Industry.png"
+                    <li class="sdg">
+                        <img src="images/logos/external/SDG_Industry.png"
                             alt="SDG 9: Industry, Innovation and Infrastructure" loading="lazy">
                     </li>
-                    <li class="sp-sdg">
-                        <img class="sp-sdg__image" src="images/logos/external/SDG_ResponsibleConsumption.png"
+                    <li class="sdg">
+                        <img src="images/logos/external/SDG_ResponsibleConsumption.png"
                             alt="SDG 12: Responsible Consumption and Production" loading="lazy">
                     </li>
-                    <li class="sp-sdg">
-                        <img class="sp-sdg__image" src="images/logos/external/SDG_PeaceJusticeInstitutions.png"
+                    <li class="sdg">
+                        <img src="images/logos/external/SDG_PeaceJusticeInstitutions.png"
                             alt="SDG 16: Peace, Justice and Strong Institutions" loading="lazy">
                     </li>
                 </ul>
             </div>
         </section>
 
-        <!-- STRATEGIC THEMES -->
-        <section class="sp-themes" aria-labelledby="themes-title">
+        <!-- ===== STRATEGIC THEMES ===== -->
+        <section class="section--muted" id="themes" aria-labelledby="themes-title">
             <div class="container">
                 <div class="section-header reveal">
+                    <span class="eyebrow">Cross-Cutting Focus</span>
                     <h2 id="themes-title">Strategic Themes</h2>
+                    <p>Five themes run through our teaching, research and engagement.</p>
                 </div>
 
-                <div class="sp-themes__grid reveal">
-                    <!-- Theme 1: AI -->
-                    <article class="sp-theme-card">
-                        <div class="sp-theme-card__icon">
+                <div class="grid--3-2 reveal">
+                    <article class="card card--hover card--compact">
+                        <span class="icon-badge" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                                 stroke-linecap="round" stroke-linejoin="round">
                                 <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
@@ -535,50 +471,42 @@
                                 <line x1="6" y1="6" x2="6.01" y2="6"></line>
                                 <line x1="6" y1="18" x2="6.01" y2="18"></line>
                             </svg>
-                        </div>
+                        </span>
                         <h3>Harnessing AI and Data Analytics in Business Education and Research</h3>
                     </article>
-
-                    <!-- Theme 2: Innovation -->
-                    <article class="sp-theme-card">
-                        <div class="sp-theme-card__icon">
+                    <article class="card card--hover card--compact">
+                        <span class="icon-badge" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                                 stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
                             </svg>
-                        </div>
+                        </span>
                         <h3>Advancing Innovation &amp; Entrepreneurship</h3>
                     </article>
-
-                    <!-- Theme 3: Peace & Justice -->
-                    <article class="sp-theme-card">
-                        <div class="sp-theme-card__icon">
+                    <article class="card card--hover card--compact">
+                        <span class="icon-badge" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                                 stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                                 <path d="M12 8v8"></path>
                                 <path d="M8 12h8"></path>
                             </svg>
-                        </div>
+                        </span>
                         <h3>Championing Peace, Justice, and Conflict Resolution in Our Context</h3>
                     </article>
-
-                    <!-- Theme 4: Sustainability -->
-                    <article class="sp-theme-card">
-                        <div class="sp-theme-card__icon">
+                    <article class="card card--hover card--compact">
+                        <span class="icon-badge" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                                 stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"></path>
                                 <path d="M12 2v20"></path>
                                 <path d="M2 12h20"></path>
                             </svg>
-                        </div>
+                        </span>
                         <h3>Fostering Sustainability in Business and Societal Impact and Progress</h3>
                     </article>
-
-                    <!-- Theme 5: Family Business -->
-                    <article class="sp-theme-card">
-                        <div class="sp-theme-card__icon">
+                    <article class="card card--hover card--compact">
+                        <span class="icon-badge" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                                 stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -586,18 +514,18 @@
                                 <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
                                 <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                             </svg>
-                        </div>
+                        </span>
                         <h3>Elevating Family Business in Lebanon and the Region</h3>
                     </article>
                 </div>
 
-                <div class="sp-themes__outro reveal">
-                    <h3 class="sp-themes__outro-title">A beacon of educational leadership</h3>
-                    <p class="sp-themes__outro-text">We're shaping the future and empowering generations to thrive in
-                        the modern world.</p>
-                    <!-- lii - change link -->
-                    <a class="btn btn-primary" href="https://issuu.com/aub-osb/docs/strategic_plan_24-29_"
-                        target="_blank">Download Plan</a>
+                <div class="section-header section-header--center section-header--after reveal">
+                    <span class="eyebrow">Looking Ahead</span>
+                    <h2>A Beacon of Educational Leadership</h2>
+                    <p>We're shaping the future and empowering generations to thrive in the modern world.</p>
+                </div>
+                <div class="section-actions section-actions--center reveal">
+                    <a class="btn btn-primary" href="https://issuu.com/aub-osb/docs/strategic_plan_24-29_" target="_blank" rel="noopener noreferrer">Read the Plan ↗</a>
                 </div>
             </div>
         </section>
@@ -605,8 +533,8 @@
 
     <!-- ===== STICKY ACTION BUTTONS ===== -->
     <div class="sticky-cta">
-        <a class="sticky-cta__btn" href="https://www.aub.edu.lb/osb/about/Documents/OSB-General-Web.pdf"
-            download="OSB-General-Web.pdf" aria-label="Download Brochure" target="_blank">
+        <a class="sticky-cta__btn" href="https://www.aub.edu.lb/osb/about/Documents/OSB-General-Web.pdf" target="_blank"
+            rel="noopener noreferrer" aria-label="Download brochure (PDF)">
             <svg class="sticky-cta__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path
                     d="M7 5.222V0h2v5.193l1.107-1.107L11.52 5.5 7.986 9.036 4.45 5.5l1.414-1.414L7 5.222zM16 11v5H0v-5h2v3h12v-3h2z">
@@ -614,10 +542,10 @@
             </svg>
             <span class="sticky-cta__label">Download Brochure</span>
         </a>
-        <!-- TODO LINK: contact page or mailto -->
-        <a class="sticky-cta__btn" href="#" aria-label="Contact Us" data-link-status="todo">
+        <!-- CONFIRM: general contact address (taken from the "Partner With Us" button) -->
+        <a class="sticky-cta__btn" href="mailto:osb@aub.edu.lb" aria-label="Contact us by email">
             <svg class="sticky-cta__icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <g fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="2.8">
+                <g fill="none" stroke="currentColor" stroke-width="2.8">
                     <rect height="16" width="22" x="1" y="4"></rect>
                     <polyline points="1 4 12 13 23 4"></polyline>
                 </g>
@@ -626,20 +554,20 @@
         </a>
     </div>
 
-    <!-- ===== READY TO JOIN CTA ===== -->
-    <section class="cta-band cta-band--brand">
+    <!-- ===== CLOSING CTA BAND ===== -->
+    <section class="cta-band cta-band--brand theme-dark">
         <div class="container cta-band__inner">
             <div>
-                <h2 class="cta-band__title">Ready to join OSB?</h2>
+                <h2 class="cta-band__title">Ready to Join OSB?</h2>
                 <p class="cta-band__copy">Explore our programs or talk to admissions.</p>
             </div>
             <div class="cta-band__actions">
-                <a class="btn btn-outline" href="https://www.aub.edu.lb/osb/Pages/default.aspx">Explore programs</a>
+                <a class="btn btn-outline" href="https://www.aub.edu.lb/osb/Pages/default.aspx" target="_blank" rel="noopener noreferrer">Explore Programs ↗</a>
             </div>
         </div>
     </section>
 
-    <!-- ===== FOOTER (shared component, loaded remotely) ===== -->
+    <!-- ===== FOOTER (shared component, loaded from GitHub Pages) ===== -->
     <div id="footer-placeholder"></div>
     <script src="https://liiwaa-osb.github.io/AUB-OSB-shared-components/footer-load-V.js"></script>
 </body>

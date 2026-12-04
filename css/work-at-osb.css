@@ -1,62 +1,53 @@
 /* ==========================================================
-   Work at OSB (work-at-osb.html)
+   Work at OSB (work-at-osb.html) — page-only styles.
    ========================================================== */
 
 /* ---------- Why work here: 4 joined columns ---------- */
-.work-features {
-  padding-block: var(--space-xl);
-  background: var(--color-white);
-}
-
-.work-features__grid {
+.features {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
   overflow: hidden;
-  border: 1px solid var(--section-border);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: var(--section-border);
+  background: var(--color-border);
   box-shadow: var(--shadow-md);
 }
 
-.work-feature {
+.feature {
   padding: var(--space-ml) 1.75rem;
   background: var(--color-surface-muted);
   transition: background-color var(--transition-fast);
 }
 
-.work-feature:hover {
+.feature:hover {
   background: var(--color-white);
 }
 
-.work-feature h3 {
-  margin: 0 0 0.6rem;
+.feature h3 {
+  margin-bottom: 0.6rem;
   color: var(--color-primary);
-  font-weight: var(--fw-bold);
+  font-size: var(--fs-h4);
 }
 
-.work-feature p {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: var(--fs-card);
+.feature p {
+  font-size: var(--fs-md);
 }
 
 /* ---------- Open positions ---------- */
-.work-openings {
-  padding-block: var(--space-2xl);
+.job-group + .job-group {
+  margin-top: var(--space-xl);
 }
 
-h3.job-group-title {
-  margin-bottom: 1.5rem;
-  font-size: 1.75rem;
-  color: var(--color-text-muted);
+.job-group > h3 {
+  margin-bottom: var(--space-md);
+  font-size: var(--fs-subtitle);
 }
 
 .job-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  margin-bottom: var(--space-xl);
 }
 
 .job-card {
@@ -78,40 +69,31 @@ h3.job-group-title {
   box-shadow: var(--shadow-hover);
 }
 
-.job-card__tag {
-  display: inline-block;
+.job-card .label {
   margin-bottom: var(--space-sm);
-  color: var(--color-primary);
-  font-size: var(--fs-2xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
-.job-card__title {
-  margin: 0;
-  color: var(--color-ink);
-  font-weight: var(--fw-bold);
+.job-card h4 {
+  font-size: var(--fs-h3);
 }
 
 .job-card__footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-sm);
   margin-top: var(--space-md);
   padding-top: var(--space-md);
   border-top: 1px solid var(--color-border-subtle);
 }
 
 .job-card__meta {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: var(--fs-card);
+  font-size: var(--fs-md);
 }
 
 .job-card__action {
+  flex: 0 0 auto;
   color: var(--color-primary);
-  font-size: var(--fs-card);
   font-weight: var(--fw-semibold);
   transition: transform var(--transition-fast) var(--ease-out);
 }
@@ -121,44 +103,35 @@ h3.job-group-title {
 }
 
 .work-browse-all {
-  color: var(--color-ink);
+  margin-top: var(--space-lg);
 }
 
 /* ---------- How to apply ---------- */
-.work-apply {
-  padding-block: var(--space-2xl);
-  background: var(--color-white);
-}
-
-.step-list {
+.steps {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
-  margin-top: var(--space-lg);
-  list-style: none;
 }
 
-/* Vertical line behind the step numbers */
-.step-list::before {
+/* Vertical line behind the numbers */
+.steps::before {
   position: absolute;
   top: 12px;
   bottom: 12px;
   left: 20px;
-  z-index: 0;
   width: 2px;
   background: var(--color-border-subtle);
   content: "";
 }
 
-.step-item {
+.step {
   position: relative;
-  z-index: 1;
   display: flex;
   gap: var(--space-md);
 }
 
-.step-number {
+.step__number {
   display: flex;
   width: 42px;
   height: 42px;
@@ -169,29 +142,19 @@ h3.job-group-title {
   border-radius: 50%;
   background: var(--color-primary);
   box-shadow: 0 0 0 6px var(--color-white);
-  /* gap over the line */
-  font-size: var(--fs-xl);
+  font-size: var(--fs-h4);
   font-weight: var(--fw-black);
 }
 
-.step-content h3 {
-  margin: 0 0 0.4rem;
-  color: var(--color-ink);
-  font-weight: var(--fw-bold);
-}
-
-.step-content p {
-  margin: 0;
-  color: var(--color-text-muted);
+.step h3 {
+  margin-bottom: 0.4rem;
+  font-size: var(--fs-h4);
 }
 
 /* ---------- Contact card ---------- */
-.work-contact {
-  position: sticky;
-  top: calc(var(--space-xl) + 20px);
-}
-
 .contact-card {
+  position: sticky;
+  top: calc(var(--nav-offset, 90px) + var(--space-md));
   padding: var(--space-lg);
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
@@ -199,67 +162,55 @@ h3.job-group-title {
 }
 
 .contact-card h3 {
-  margin: 0 0 0.85rem;
-  color: var(--color-ink);
-  font-weight: var(--fw-bold);
+  margin-bottom: 0.85rem;
 }
 
 .contact-card p {
-  margin: 0 0 var(--space-md);
-  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
-  .work-features__grid {
+  .features {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .work-contact {
+  .contact-card {
     position: static;
   }
 }
 
 @media (max-width: 768px) {
-  .work-features__grid {
+  .features {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-sm);
-    border: none;
+    border: 0;
     background: transparent;
     box-shadow: none;
   }
 
-  .work-feature {
+  .feature {
     padding: var(--space-md);
-    border: 1px solid var(--section-border);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
   }
 
-  .job-card {
+  .job-card,
+  .contact-card {
     padding: var(--space-md);
   }
 
   .job-card__footer {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.75rem;
   }
 
-  .job-card__action {
-    display: inline-block;
-    margin-top: var(--space-xs);
-  }
-
-  .step-list::before {
+  .steps::before {
     left: 18px;
   }
 
-  .step-number {
+  .step__number {
     width: 38px;
     height: 38px;
-  }
-
-  .contact-card {
-    padding: 1.75rem;
   }
 }

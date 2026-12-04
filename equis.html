@@ -6,17 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>EQUIS Accreditation | AUB Suliman S. Olayan School of Business</title>
     <meta name="description" content="In 2026, the Suliman S. Olayan School of Business became the first business school in Lebanon, and AUB Mediterraneo the first in Cyprus, to earn EQUIS accreditation." />
+    <meta name="theme-color" content="#840132" />
     <link rel="icon" href="images/logos/favicon.ico" type="image/x-icon" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" />
 
-    <!-- Styles: shared, then this page -->
+    <!-- Styles: shared first, then this page only -->
     <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/menu.css" />
     <link rel="stylesheet" href="css/equis.css" />
+
+    <!-- Lets CSS hide scroll-reveal content only when JavaScript can reveal it -->
+    <script>document.documentElement.classList.add("js");</script>
 
     <!-- Scripts -->
     <script defer src="js/main.js"></script>
@@ -25,45 +29,42 @@
 <body class="page-equis">
     <a class="skip-link" href="#main">Skip to main content</a>
 
-    <!-- ===== HEADER ===== -->
+    <!-- ===== HEADER (identical on every page; js/main.js marks the active link) ===== -->
     <header class="nav-main-header">
         <div class="nav-main-container">
             <div class="nav-logo">
                 <a href="https://www.aub.edu.lb/osb/Pages/default.aspx">
-                    <img src="images/logos/AUB+OSB-Merged-Logo-white.png" alt="AUB OSB Logo" />
+                    <img src="images/logos/AUB+OSB-Merged-Logo-white.png" alt="AUB Suliman S. Olayan School of Business" />
                 </a>
             </div>
 
             <nav class="nav-osb-links" aria-label="Main navigation">
                 <ul class="osb-nav">
-                    <li class="osb-nav-item"><a href="about-osb.html" id="about-osb-link">Overview</a></li>
+                    <li class="osb-nav-item"><a href="about-osb.html">Overview</a></li>
                     <li class="osb-nav-item has-submenu">
-                        <a href="governance.html" id="governance-link" aria-haspopup="true"
-                            aria-expanded="false">Leadership &amp; Governance</a>
+                        <a href="governance.html" aria-haspopup="true" aria-expanded="false">Leadership &amp; Governance</a>
                         <ul class="osb-submenu">
-                            <li><a href="meet-the-dean.html" id="meet-dean-link">Dean's Welcome</a></li>
-                            <li><a href="faculty.html" id="faculty-link">Faculty</a></li>
-                            <li><a href="administration.html" id="administration-link">Administration</a></li>
+                            <li><a href="meet-the-dean.html">Dean's Welcome</a></li>
+                            <li><a href="faculty.html">Faculty</a></li>
+                            <li><a href="administration.html">Administration</a></li>
                         </ul>
                     </li>
                     <li class="osb-nav-item has-submenu">
-                        <a href="history.html" id="history-link" aria-haspopup="true" aria-expanded="false">Our
-                            History</a>
+                        <a href="history.html" aria-haspopup="true" aria-expanded="false">Our History</a>
                         <ul class="osb-submenu">
-                            <li><a href="olayan-legacy.html" id="olayan-link">Suliman S. Olayan</a></li>
+                            <li><a href="olayan-legacy.html">Suliman S. Olayan</a></li>
                         </ul>
                     </li>
                     <li class="osb-nav-item has-submenu">
-                        <a href="global-recognitions.html" id="history-link" aria-haspopup="true" aria-expanded="false">
-                            Accreditations                            &amp; Rankings
-                        </a>
+                        <a href="global-recognitions.html" aria-haspopup="true" aria-expanded="false">Accreditations &amp; Rankings</a>
                         <ul class="osb-submenu">
-                            <li><a href="rankings.html" id="olayan-link">Programs Rankings</a></li>
+                            <li><a href="aacsb.html">AACSB Accreditation</a></li>
+                            <li><a href="equis.html">EQUIS Accreditation</a></li>
+                            <li><a href="rankings.html">Program Rankings</a></li>
                         </ul>
                     </li>
-                    <li class="osb-nav-item"><a href="strategic-plan.html" id="strategic-planning-link">Strategic
-                            Plan</a></li>
-                    <li class="osb-nav-item"><a href="work-at-osb.html" id="work-link">Work at OSB</a></li>
+                    <li class="osb-nav-item"><a href="strategic-plan.html">Strategic Plan</a></li>
+                    <li class="osb-nav-item"><a href="work-at-osb.html">Work at OSB</a></li>
                 </ul>
             </nav>
 
@@ -92,66 +93,43 @@
             </button>
             <nav aria-label="Mobile navigation">
                 <ul class="mobile-nav">
-                    <li><a class="mobile-nav-link" href="about-osb.html" id="mobile-about-osb-link">Overview</a></li>
+                    <li><a class="mobile-nav-link" href="about-osb.html">Overview</a></li>
                     <li class="has-submenu">
                         <div class="mobile-nav-row">
-                            <a class="mobile-nav-link" href="governance.html" id="mobile-governance-link">Leadership
-                                &amp; Governance</a>
-                            <button class="submenu-arrow" type="button"
-                                aria-label="Toggle Leadership &amp; Governance submenu" aria-expanded="false"
-                                aria-controls="mobile-governance-submenu">
-                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                                    aria-hidden="true">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </button>
+                            <a class="mobile-nav-link" href="governance.html">Leadership &amp; Governance</a>
+                            <button class="submenu-arrow" type="button" aria-label="Toggle Leadership &amp; Governance submenu"
+                                aria-expanded="false" aria-controls="mobile-sub-governance"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         </div>
-                        <ul class="mobile-submenu" id="mobile-governance-submenu">
-                            <li><a class="mobile-nav-link" href="meet-the-dean.html" id="mobile-meet-dean-link">Dean's
-                                    Welcome</a></li>
-                            <li><a class="mobile-nav-link" href="faculty.html" id="mobile-faculty-link">Faculty</a></li>
-                            <li><a class="mobile-nav-link" href="administration.html"
-                                    id="mobile-administration-link">Administration</a></li>
+                        <ul class="mobile-submenu" id="mobile-sub-governance">
+                            <li><a class="mobile-nav-link" href="meet-the-dean.html">Dean's Welcome</a></li>
+                            <li><a class="mobile-nav-link" href="faculty.html">Faculty</a></li>
+                            <li><a class="mobile-nav-link" href="administration.html">Administration</a></li>
                         </ul>
                     </li>
                     <li class="has-submenu">
                         <div class="mobile-nav-row">
-                            <a class="mobile-nav-link" href="history.html" id="mobile-history-link">Our History</a>
+                            <a class="mobile-nav-link" href="history.html">Our History</a>
                             <button class="submenu-arrow" type="button" aria-label="Toggle Our History submenu"
-                                aria-expanded="false" aria-controls="mobile-history-submenu">
-                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                                    aria-hidden="true">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </button>
+                                aria-expanded="false" aria-controls="mobile-sub-history"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         </div>
-                        <ul class="mobile-submenu" id="mobile-history-submenu">
-                            <li><a class="mobile-nav-link" href="olayan-legacy.html" id="mobile-olayan-link">Suliman S.
-                                    Olayan</a></li>
+                        <ul class="mobile-submenu" id="mobile-sub-history">
+                            <li><a class="mobile-nav-link" href="olayan-legacy.html">Suliman S. Olayan</a></li>
                         </ul>
                     </li>
                     <li class="has-submenu">
                         <div class="mobile-nav-row">
-                            <a class="mobile-nav-link" href="global-recognitions.html" id="mobile-recognitions-link">
-                                Accreditations &amp; Rankings
-                            </a>
+                            <a class="mobile-nav-link" href="global-recognitions.html">Accreditations &amp; Rankings</a>
                             <button class="submenu-arrow" type="button" aria-label="Toggle Accreditations &amp; Rankings submenu"
-                                aria-expanded="false" aria-controls="mobile-recognitions-submenu">
-                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                                    aria-hidden="true">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </button>
+                                aria-expanded="false" aria-controls="mobile-sub-global-recognitions"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         </div>
-                        <ul class="mobile-submenu" id="mobile-recognitions-submenu">
-                            <li><a class="mobile-nav-link" href="rankings.html" id="mobile-rankings-link">
-                                Programs Rankings
-                            </a></li>
+                        <ul class="mobile-submenu" id="mobile-sub-global-recognitions">
+                            <li><a class="mobile-nav-link" href="aacsb.html">AACSB Accreditation</a></li>
+                            <li><a class="mobile-nav-link" href="equis.html">EQUIS Accreditation</a></li>
+                            <li><a class="mobile-nav-link" href="rankings.html">Program Rankings</a></li>
                         </ul>
                     </li>
-                    <li><a class="mobile-nav-link" href="strategic-plan.html"
-                            id="mobile-strategic-planning-link">Strategic Plan</a></li>
-                    <li><a class="mobile-nav-link" href="work-at-osb.html" id="mobile-work-link">Work at OSB</a></li>
+                    <li><a class="mobile-nav-link" href="strategic-plan.html">Strategic Plan</a></li>
+                    <li><a class="mobile-nav-link" href="work-at-osb.html">Work at OSB</a></li>
                 </ul>
             </nav>
         </div>
@@ -167,21 +145,25 @@
 
             <div class="container inner-hero__container">
                 <div>
-                    <nav aria-label="Breadcrumb" class="inner-breadcrumb">
+                    <nav class="inner-breadcrumb" aria-label="Breadcrumb">
+                        <a href="about-osb.html">About OSB</a>
+                        <span aria-hidden="true">/</span>
                         <a href="global-recognitions.html">Accreditations &amp; Rankings</a>
-                        <span aria-hidden="true">›</span>
+                        <span aria-hidden="true">/</span>
                         <span aria-current="page">EQUIS</span>
                     </nav>
                     <div class="inner-hero__content">
                         <h1>First in Lebanon. First in Cyprus.</h1>
+                        <p>In 2026, business education at AUB became the first in Lebanon, and AUB Mediterraneo
+                            the first in Cyprus, to earn EQUIS accreditation.</p>
                     </div>
                 </div>
 
-                <aside class="inner-hero__logo-panel" aria-label="Accreditation held">
-                    <ul class="inner-hero__badges">
+                <aside class="hero-logos" aria-label="Accreditation held">
+                    <ul class="hero-logos__list">
                         <li>
-                            <img class="logo-ph" src="images/logos/external/logo-equis-white.png"
-                                alt="EQUIS Accredited" width="240" height="120" loading="lazy" />
+                            <img class="logo-img" src="images/logos/external/logo-equis-white.png"
+                                alt="EQUIS Accredited" width="240" height="120" />
                         </li>
                     </ul>
                 </aside>
@@ -189,13 +171,13 @@
         </section>
 
         <!-- EQUIS ACCREDITATION -->
-        <section class="eq-intro" id="equis-accreditation">
+        <section id="equis-accreditation">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">EQUIS Accreditation · Awarded 2026</span>
                     <h2>A Landmark for AUB Business Education</h2>
                 </div>
-                <div class="eq-intro__body reveal reveal-delay-1">
+                <div class="lead reveal reveal-delay-1">
                     <p>A landmark for AUB business education: independent international recognition of academic
                         quality, global outlook, engagement with practice and societal contribution across Beirut and
                         Paphos.</p>
@@ -204,14 +186,14 @@
         </section>
 
         <!-- WHAT EQUIS IS + AT A GLANCE -->
-        <section class="eq-explained section--muted" id="equis-explained">
-            <div class="container eq-explained__layout">
+        <section class="section--muted" id="equis-explained">
+            <div class="container split split--wide-left">
                 <div class="reveal">
                     <div class="section-header">
                         <span class="eyebrow">What EQUIS Is</span>
                         <h2>What EQUIS Accreditation Means</h2>
                     </div>
-                    <div class="eq-explained__body">
+                    <div class="prose">
                         <p>EQUIS accreditation is an international, independent assessment of the quality of a business
                             school as a whole. It considers academic programmes, faculty, research, international
                             reach, engagement with organizations, and the school’s responsibilities to society.</p>
@@ -220,13 +202,12 @@
                             sustainability. Its peer-review process supports an ongoing commitment to improvement.</p>
                     </div>
                     <a class="btn btn-primary"
-                        href="https://www.efmdglobal.org/accreditations/business-schools/equis/"
-                        target="_blank" >Explore more ↗</a>
+                        href="https://www.efmdglobal.org/accreditations/business-schools/equis/" target="_blank" rel="noopener noreferrer">Explore EQUIS at EFMD ↗</a>
                 </div>
 
-                <aside class="eq-glance reveal reveal-delay-1" aria-labelledby="glance-title">
-                    <h3 class="eq-glance__title" id="glance-title">At a Glance</h3>
-                    <dl class="eq-glance__list">
+                <aside class="glance reveal reveal-delay-1" aria-labelledby="glance-title">
+                    <h3 class="glance__title" id="glance-title">At a Glance</h3>
+                    <dl class="glance__list">
                         <div><dt>First earned</dt><dd>2026</dd></div>
                         <div><dt>Most recent peer review visit</dt><dd>February 2026</dd></div>
                         <div><dt>Scope</dt><dd>Beirut and Paphos</dd></div>
@@ -236,7 +217,7 @@
         </section>
 
         <!-- WHAT EQUIS EVALUATES -->
-        <section class="eq-standards-section" id="what-equis-evaluates">
+        <section id="what-equis-evaluates">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">The global benchmark</span>
@@ -245,53 +226,53 @@
                         contain ten chapters, presented here as a readable list.</p>
                 </div>
                 
-                <div class="eq-list reveal">
-                    <div class="eq-list__item">
-                        <span class="eq-list__num">01</span>
-                        <span class="eq-list__title">Context, Governance and Strategy</span>
+                <div class="criteria reveal">
+                    <div class="criteria__item">
+                        <span class="criteria__num">01</span>
+                        <span class="criteria__title">Context, Governance and Strategy</span>
                     </div>
-                    <div class="eq-list__item">
-                        <span class="eq-list__num">02</span>
-                        <span class="eq-list__title">Programmes</span>
+                    <div class="criteria__item">
+                        <span class="criteria__num">02</span>
+                        <span class="criteria__title">Programmes</span>
                     </div>
-                    <div class="eq-list__item">
-                        <span class="eq-list__num">03</span>
-                        <span class="eq-list__title">Students</span>
+                    <div class="criteria__item">
+                        <span class="criteria__num">03</span>
+                        <span class="criteria__title">Students</span>
                     </div>
-                    <div class="eq-list__item">
-                        <span class="eq-list__num">04</span>
-                        <span class="eq-list__title">Faculty</span>
+                    <div class="criteria__item">
+                        <span class="criteria__num">04</span>
+                        <span class="criteria__title">Faculty</span>
                     </div>
-                    <div class="eq-list__item">
-                        <span class="eq-list__num">05</span>
-                        <span class="eq-list__title">Research</span>
+                    <div class="criteria__item">
+                        <span class="criteria__num">05</span>
+                        <span class="criteria__title">Research</span>
                     </div>
-                    <div class="eq-list__item">
-                        <span class="eq-list__num">06</span>
-                        <span class="eq-list__title">Executive Education</span>
+                    <div class="criteria__item">
+                        <span class="criteria__num">06</span>
+                        <span class="criteria__title">Executive Education</span>
                     </div>
-                    <div class="eq-list__item">
-                        <span class="eq-list__num">07</span>
-                        <span class="eq-list__title">Resources and Administration</span>
+                    <div class="criteria__item">
+                        <span class="criteria__num">07</span>
+                        <span class="criteria__title">Resources and Administration</span>
                     </div>
-                    <div class="eq-list__item">
-                        <span class="eq-list__num">08</span>
-                        <span class="eq-list__title">Internationalisation</span>
+                    <div class="criteria__item">
+                        <span class="criteria__num">08</span>
+                        <span class="criteria__title">Internationalisation</span>
                     </div>
-                    <div class="eq-list__item">
-                        <span class="eq-list__num">09</span>
-                        <span class="eq-list__title">Ethics, Responsibility and Sustainability</span>
+                    <div class="criteria__item">
+                        <span class="criteria__num">09</span>
+                        <span class="criteria__title">Ethics, Responsibility and Sustainability</span>
                     </div>
-                    <div class="eq-list__item">
-                        <span class="eq-list__num">10</span>
-                        <span class="eq-list__title">Connections with Practice</span>
+                    <div class="criteria__item">
+                        <span class="criteria__num">10</span>
+                        <span class="criteria__title">Connections with Practice</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- EQUIS AT AUB -->
-        <section class="eq-impact section--muted" id="equis-at-aub">
+        <section class="section--muted" id="equis-at-aub">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">EQUIS at AUB</span>
@@ -300,55 +281,49 @@
                         external engagement and institutional commitments through which AUB connects business education
                         with organizations and communities.</p>
                 </div>
-                <div class="eq-impact__grid">
-                    <article class="eq-impact-card reveal reveal-delay-1">
-                        <h3 class="eq-impact-card__title">Research that informs decisions</h3>
-                        <p class="eq-impact-card__text">OSB faculty produce scholarship across finance, management,
+                <div class="grid grid--3">
+                    <article class="card card--hover reveal reveal-delay-1">
+                        <h3 class="card__title">Research that informs decisions</h3>
+                        <p class="card__text">OSB faculty produce scholarship across finance, management,
                             strategy, entrepreneurship and other fields, advancing knowledge relevant to regional and
                             international challenges.</p>
-                        <div class="eq-impact-card__links">
-                            <a class="text-link" href="https://www.aub.edu.lb/osb/facultyresearch/Pages/default.aspx" target="_blank"
-                                >Explore OSB research ↗</a>
+                        <div class="card__links">
+                            <a class="text-link" href="https://www.aub.edu.lb/osb/facultyresearch/Pages/default.aspx" target="_blank" rel="noopener noreferrer">Explore OSB research ↗</a>
                         </div>
                     </article>
-                    <article class="eq-impact-card reveal reveal-delay-2">
-                        <h3 class="eq-impact-card__title">Learning connected to practice</h3>
-                        <p class="eq-impact-card__text">Executive Education combines academic expertise with industry
+                    <article class="card card--hover reveal reveal-delay-2">
+                        <h3 class="card__title">Learning connected to practice</h3>
+                        <p class="card__text">Executive Education combines academic expertise with industry
                             needs through open-enrollment offerings and programs designed with organizations.</p>
-                        <div class="eq-impact-card__links">
-                            <a class="text-link" href="https://www.aub.edu.lb/osb/executiveeducation/Site/index.html" target="_blank"
-                                >Explore Executive Education ↗</a>
+                        <div class="card__links">
+                            <a class="text-link" href="https://www.aub.edu.lb/osb/executiveeducation/Site/index.html" target="_blank" rel="noopener noreferrer">Explore Executive Education ↗</a>
                         </div>
                     </article>
-                    <article class="eq-impact-card reveal reveal-delay-3">
-                        <h3 class="eq-impact-card__title">Entrepreneurship and regional engagement</h3>
-                        <p class="eq-impact-card__text">Entrepreneurship initiatives and industry partnerships connect
+                    <article class="card card--hover reveal reveal-delay-3">
+                        <h3 class="card__title">Entrepreneurship and regional engagement</h3>
+                        <p class="card__text">Entrepreneurship initiatives and industry partnerships connect
                             students, researchers, founders and practitioners to real business challenges.</p>
-                        <div class="eq-impact-card__links">
-                            <a class="text-link" href="https://www.aub.edu.lb/osb/research/Darwazah/Pages/default.aspx" target="_blank"
-                                >Explore entrepreneurship ↗</a>
+                        <div class="card__links">
+                            <a class="text-link" href="https://www.aub.edu.lb/osb/research/Darwazah/Pages/default.aspx" target="_blank" rel="noopener noreferrer">Explore entrepreneurship ↗</a>
                         </div>
                     </article>
-                    <article class="eq-impact-card reveal reveal-delay-1">
-                        <h3 class="eq-impact-card__title">Ethics, sustainability and social contribution</h3>
-                        <p class="eq-impact-card__text">OSB integrates responsible management and sustainability into
+                    <article class="card card--hover reveal reveal-delay-1">
+                        <h3 class="card__title">Ethics, sustainability and social contribution</h3>
+                        <p class="card__text">OSB integrates responsible management and sustainability into
                             the wider school mission and makes relevant contributions visible through its SDG
                             reporting.</p>
-                        <div class="eq-impact-card__links">
-                            <a class="text-link" href="https://www.aub.edu.lb/osb/Pages/sdgdashboard.aspx" target="_blank"
-                                >Explore SDG contributions ↗</a>
+                        <div class="card__links">
+                            <a class="text-link" href="https://www.aub.edu.lb/osb/Pages/sdgdashboard.aspx" target="_blank" rel="noopener noreferrer">Explore SDG contributions ↗</a>
                         </div>
                     </article>
-                    <article class="eq-impact-card reveal reveal-delay-2">
-                        <h3 class="eq-impact-card__title">International perspectives</h3>
-                        <p class="eq-impact-card__text">Academic delivery in Beirut and Paphos brings a shared tradition
+                    <article class="card card--hover reveal reveal-delay-2">
+                        <h3 class="card__title">International perspectives</h3>
+                        <p class="card__text">Academic delivery in Beirut and Paphos brings a shared tradition
                             of business education into different local contexts, while strengthening cross-border
                             learning and collaboration.</p>
-                        <div class="eq-impact-card__links">
-                            <a class="text-link" href="https://aubmed.ac.cy/" target="_blank"
-                                >AUB Mediterraneo ↗</a>
-                            <a class="text-link" href="https://dubaihub.aub.edu.lb/" target="_blank"
-                                >Dubai Academic &amp; Executive Hub ↗</a>
+                        <div class="card__links">
+                            <a class="text-link" href="https://aubmed.ac.cy/" target="_blank" rel="noopener noreferrer">AUB Mediterraneo ↗</a>
+                            <a class="text-link" href="https://dubaihub.aub.edu.lb/" target="_blank" rel="noopener noreferrer">Dubai Academic &amp; Executive Hub ↗</a>
                         </div>
                     </article>
                 </div>
@@ -356,7 +331,7 @@
         </section>
 
         <!-- WHAT IT TAKES TO EARN EQUIS -->
-        <section class="eq-held theme-dark" id="behind-the-recognition">
+        <section class="band-brand theme-dark" id="behind-the-recognition">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">Behind the recognition</span>
@@ -364,39 +339,38 @@
                     <p>The 2026 milestone followed a substantial process involving colleagues and stakeholders across
                         Beirut and Paphos.</p>
                 </div>
-                <div class="eq-process-grid">
-                    <article class="eq-process-card reveal reveal-delay-1">
-                        <span class="eq-process-card__num">01</span>
-                        <h3 class="eq-process-card__title">Self-assessment</h3>
+                <div class="grid grid--4">
+                    <article class="card card--glass reveal reveal-delay-1">
+                        <span class="card__num">01</span>
+                        <h3 class="card__title">Self-assessment</h3>
                         <p>Reviewing performance, academic priorities, operations and opportunities for improvement.
                         </p>
                     </article>
-                    <article class="eq-process-card reveal reveal-delay-2">
-                        <span class="eq-process-card__num">02</span>
-                        <h3 class="eq-process-card__title">Evidence</h3>
+                    <article class="card card--glass reveal reveal-delay-2">
+                        <span class="card__num">02</span>
+                        <h3 class="card__title">Evidence</h3>
                         <p>Bringing together documentation and examples of teaching, research, engagement and
                             outcomes.</p>
                     </article>
-                    <article class="eq-process-card reveal reveal-delay-3">
-                        <span class="eq-process-card__num">03</span>
-                        <h3 class="eq-process-card__title">Peer review</h3>
+                    <article class="card card--glass reveal reveal-delay-3">
+                        <span class="card__num">03</span>
+                        <h3 class="card__title">Peer review</h3>
                         <p>Engaging external reviewers through evidence, discussion and stakeholder perspectives.</p>
                     </article>
-                    <article class="eq-process-card reveal reveal-delay-1">
-                        <span class="eq-process-card__num">04</span>
-                        <h3 class="eq-process-card__title">Continuing improvement</h3>
+                    <article class="card card--glass reveal reveal-delay-1">
+                        <span class="card__num">04</span>
+                        <h3 class="card__title">Continuing improvement</h3>
                         <p>Using the findings to inform actions beyond the accreditation decision itself.</p>
                     </article>
                 </div>
-                <div class="eq-process__cta reveal">
-                    <a class="btn btn-outline" href="https://www.aub.edu.lb/communications/media/Documents/June-26/EQUIS-EN.pdf" target="_blank"
-                        >Read AUB's official announcement ↗</a>
+                <div class="section-actions section-actions--center reveal">
+                    <a class="btn btn-outline" href="https://www.aub.edu.lb/communications/media/Documents/June-26/EQUIS-EN.pdf" target="_blank" rel="noopener noreferrer">Read AUB's official announcement ↗</a>
                 </div>
             </div>
         </section>
 
         <!-- SCOPE OF ACCREDITATION -->
-        <section class="eq-scope" id="campus-scope">
+        <section id="campus-scope">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">A shared academic vision</span>
@@ -404,23 +378,23 @@
                     <p>Accreditation covers business education at AUB in Beirut, Lebanon, and at AUB Mediterraneo in
                         Paphos, Cyprus.</p>
                 </div>
-                <div class="eq-scope__grid">
-                    <article class="eq-scope-card reveal reveal-delay-1">
-                        <div class="eq-scope-card__image">
+                <div class="grid grid--2">
+                    <article class="image-card image-card--brand reveal reveal-delay-1">
+                        <div class="image-card__media">
                             <img src="images/AUB-OSB-Beirut-Campus.jpg" alt="AUB OSB Beirut Campus" loading="lazy" />
                         </div>
-                        <div class="eq-scope-card__content">
-                            <h3 class="eq-scope-card__title">Suliman S. Olayan School of Business</h3>
-                            <span class="eq-scope-card__tag">Beirut, Lebanon</span>
+                        <div class="image-card__body">
+                            <h3>Suliman S. Olayan School of Business</h3>
+                            <span class="label">Beirut, Lebanon</span>
                         </div>
                     </article>
-                    <article class="eq-scope-card reveal reveal-delay-2">
-                        <div class="eq-scope-card__image">
+                    <article class="image-card image-card--brand reveal reveal-delay-2">
+                        <div class="image-card__media">
                             <img src="images/AUB-OSB-Mediterraneo-Campus.jpg" alt="AUB Mediterraneo Campus" loading="lazy" />
                         </div>
-                        <div class="eq-scope-card__content">
-                            <h3 class="eq-scope-card__title">Faculty of Business · AUB Mediterraneo</h3>
-                            <span class="eq-scope-card__tag">Paphos, Cyprus</span>
+                        <div class="image-card__body">
+                            <h3>Faculty of Business · AUB Mediterraneo</h3>
+                            <span class="label">Paphos, Cyprus</span>
                         </div>
                     </article>
                 </div>
@@ -428,44 +402,45 @@
         </section>
 
         <!-- WHY IT MATTERS -->
-        <section class="eq-audience section--muted" id="why-it-matters">
+        <section class="section--muted" id="why-it-matters">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">Why it matters</span>
                     <h2>What EQUIS Means for Our Community</h2>
+                    <p>An international mark of quality that matters to everyone connected to the school.</p>
                 </div>
-                <div class="eq-audience__grid">
-                    <article class="eq-audience-card reveal">
-                        <span class="eq-audience-card__num" aria-hidden="true">01</span>
+                <div class="grid grid--3">
+                    <article class="card card--accent reveal">
+                        <span class="card__num" aria-hidden="true">01</span>
                         <h3>For Students</h3>
                         <p>Independent international scrutiny of the school’s learning environment, programs and
                             support.</p>
                     </article>
-                    <article class="eq-audience-card reveal reveal-delay-1">
-                        <span class="eq-audience-card__num" aria-hidden="true">02</span>
+                    <article class="card card--accent reveal reveal-delay-1">
+                        <span class="card__num" aria-hidden="true">02</span>
                         <h3>For Alumni</h3>
                         <p>Greater international visibility for the business education community whose degrees they
                             hold.</p>
                     </article>
-                    <article class="eq-audience-card reveal reveal-delay-2">
-                        <span class="eq-audience-card__num" aria-hidden="true">03</span>
+                    <article class="card card--accent reveal reveal-delay-2">
+                        <span class="card__num" aria-hidden="true">03</span>
                         <h3>For Employers and Partners</h3>
                         <p>Confidence in the school’s attention to academic quality, collaboration and professional
                             relevance.</p>
                     </article>
-                    <article class="eq-audience-card reveal reveal-delay-3">
-                        <span class="eq-audience-card__num" aria-hidden="true">04</span>
+                    <article class="card card--accent reveal reveal-delay-3">
+                        <span class="card__num" aria-hidden="true">04</span>
                         <h3>For Faculty and Staff</h3>
                         <p>Recognition of sustained work in research, teaching, service and improvement.</p>
                     </article>
-                    <article class="eq-audience-card reveal">
-                        <span class="eq-audience-card__num" aria-hidden="true">05</span>
+                    <article class="card card--accent reveal">
+                        <span class="card__num" aria-hidden="true">05</span>
                         <h3>For the Region</h3>
                         <p>A milestone for business education in Lebanon and Cyprus that connects local purpose with
                             global standards.</p>
                     </article>
-                    <article class="eq-audience-card reveal reveal-delay-1">
-                        <span class="eq-audience-card__num" aria-hidden="true">06</span>
+                    <article class="card card--accent reveal reveal-delay-1">
+                        <span class="card__num" aria-hidden="true">06</span>
                         <h3>For the Future</h3>
                         <p>A basis for continuing evaluation and improvement, rather than a finished achievement.</p>
                     </article>
@@ -474,23 +449,24 @@
         </section>
 
         <!-- VOICES -->
-        <section class="eq-voices" id="voices">
+        <section id="voices">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="eyebrow">Official voices</span>
-                    <h2>Voices</h2>
+                    <span class="eyebrow">Official Voices</span>
+                    <h2>In Their Words</h2>
+                    <p>University and school leaders on what the accreditation means.</p>
                 </div>
-                <div class="eq-voices__grid">
+                <div class="grid grid--3">
 
                     <!-- Dr. Zaher Dawy (Full Width) -->
-                    <article class="eq-voice eq-voice--full reveal">
-                        <div class="eq-voice__portrait">
+                    <article class="card voice voice--full reveal">
+                        <div class="voice__portrait">
                             <img src="images/AUB-OSB-Zaher-Dawy.jpg" alt="Portrait of Dr. Zaher Dawy" loading="lazy" />
                         </div>
-                        <div class="eq-voice__body">
-                            <h3 class="eq-voice__name">Dr. Zaher Dawy</h3>
-                            <p class="eq-voice__role">Provost</p>
-                            <p class="eq-voice__quote">“EQUIS accreditation is a seal of excellence for business
+                        <div class="voice__body">
+                            <h3 class="card__title">Dr. Zaher Dawy</h3>
+                            <p class="voice__role">Provost</p>
+                            <p class="voice__quote">“EQUIS accreditation is a seal of excellence for business
                                 education at AUB. Achieving it alongside our AACSB accreditation places us among a
                                 select group of business schools worldwide that hold the 'Double Crown' distinction,
                                 providing our students with a world-class learning experience, enhanced global
@@ -499,15 +475,15 @@
                     </article>
 
                     <!-- Dean Sidani -->
-                    <article class="eq-voice reveal reveal-delay-1">
-                        <div class="eq-voice__portrait">
+                    <article class="card voice reveal reveal-delay-1">
+                        <div class="voice__portrait">
                             <img src="images/AUB-OSB-Yusuf-Sidani.jpg" alt="Portrait of Prof. Yusuf Sidani"
                                 loading="lazy" />
                         </div>
-                        <div class="eq-voice__body">
-                            <h3 class="eq-voice__name">Prof. Yusuf Sidani</h3>
-                            <p class="eq-voice__role">Dean, Suliman S. Olayan School of Business (Beirut)</p>
-                            <p class="eq-voice__quote">“EQUIS accreditation is a significant recognition of the quality,
+                        <div class="voice__body">
+                            <h3 class="card__title">Prof. Yusuf Sidani</h3>
+                            <p class="voice__role">Dean, Suliman S. Olayan School of Business (Beirut)</p>
+                            <p class="voice__quote">“EQUIS accreditation is a significant recognition of the quality,
                                 relevance, and international standing of AUB's business programs. It reflects the
                                 collective efforts of our faculty, staff, students, alumni, advisory board members, and
                                 partners, and affirms our commitment to developing responsible leaders who can
@@ -516,15 +492,15 @@
                     </article>
 
                     <!-- Dr. Alain Daou -->
-                    <article class="eq-voice reveal reveal-delay-2">
-                        <div class="eq-voice__portrait">
+                    <article class="card voice reveal reveal-delay-2">
+                        <div class="voice__portrait">
                             <img src="images/AUB-OSB-Alain-Daou.jpg" alt="Portrait of Dr. Alain Daou"
                                 loading="lazy" />
                         </div>
-                        <div class="eq-voice__body">
-                            <h3 class="eq-voice__name">Dr. Alain Daou</h3>
-                            <p class="eq-voice__role">Dean, Faculty of Business – AUB Mediterraneo (Paphos)</p>
-                            <p class="eq-voice__quote">“EQUIS accreditation marks a defining milestone for the Faculty
+                        <div class="voice__body">
+                            <h3 class="card__title">Dr. Alain Daou</h3>
+                            <p class="voice__role">Dean, Faculty of Business – AUB Mediterraneo (Paphos)</p>
+                            <p class="voice__quote">“EQUIS accreditation marks a defining milestone for the Faculty
                                 of Business at AUB Mediterraneo. It affirms that the faculty we are building in Paphos
                                 is grounded in AUB's tradition of academic excellence. For our students and community,
                                 it is a confirmation that our journey begins with a strong foundation and is already
@@ -533,14 +509,14 @@
                     </article>
 
                     <!-- Abir Sinno -->
-                    <article class="eq-voice reveal reveal-delay-3">
-                        <div class="eq-voice__portrait">
+                    <article class="card voice reveal reveal-delay-3">
+                        <div class="voice__portrait">
                             <img src="images/AUB-OSB-Abir-Sinno.jpg" alt="Portrait of Abir Sinno" loading="lazy" />
                         </div>
-                        <div class="eq-voice__body">
-                            <h3 class="eq-voice__name">Abir Sinno</h3>
-                            <p class="eq-voice__role">Director, Strategic Initiatives &amp; Continuous Improvement</p>
-                            <p class="eq-voice__quote">“Accreditation has value when it strengthens how an institution
+                        <div class="voice__body">
+                            <h3 class="card__title">Abir Sinno</h3>
+                            <p class="voice__role">Director, Strategic Initiatives &amp; Continuous Improvement</p>
+                            <p class="voice__quote">“Accreditation has value when it strengthens how an institution
                                 thinks, learns, and improves. The EQUIS process gave us the opportunity to reflect
                                 honestly on our programs, processes, stakeholder engagement, and quality systems, and to
                                 show how evidence informs our work across Beirut and Paphos. Its real value will be seen
@@ -553,41 +529,43 @@
         </section>
 
         <!-- OUR OTHER ACCREDITATION -->
-        <section class="eq-other section--muted" id="other-accreditation">
+        <section class="section--muted" id="other-accreditation">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">Our Other Accreditation</span>
                     <h2>EQUIS Is One of Two Crowns</h2>
+                    <p>Together with AACSB, EQUIS makes OSB one of fewer than 2% of business schools worldwide to
+                        hold both.</p>
                 </div>
 
-                <div class="eq-other__layout">
+                <div class="split split--feature">
                     <!-- LEFT: AACSB card -->
-                    <article class="eq-aacsb reveal">
-                        <div class="eq-aacsb__logo">
-                            <img src="images/logos/external/logo-aacsb.png" alt="AACSB Accredited" class="logo-ph"
+                    <article class="logo-card reveal">
+                        <div class="logo-card__logo">
+                            <img src="images/logos/external/logo-aacsb.png" alt="AACSB Accredited" class="logo-img"
                                 loading="lazy" />
                         </div>
-                        <div class="eq-aacsb__content">
-                            <span class="eq-aacsb__tag">AACSB · Since 2009</span>
-                            <h3 class="eq-aacsb__title">AACSB Accreditation</h3>
-                            <p class="eq-aacsb__text">OSB became the first business school in Lebanon to earn AACSB
+                        <div class="logo-card__body">
+                            <span class="label">AACSB · Since 2009</span>
+                            <h3 class="card__title">AACSB Accreditation</h3>
+                            <p class="card__text">OSB became the first business school in Lebanon to earn AACSB
                                 accreditation in 2009. It was reaffirmed in 2014, 2019 and 2025, and extends to AUB
                                 Mediterraneo in Paphos.</p>
-                            <a class="btn btn-primary" href="AACSB.html">Explore AACSB at OSB →</a>
+                            <a class="btn btn-primary" href="aacsb.html">Explore AACSB at OSB →</a>
                         </div>
                     </article>
 
                     <!-- RIGHT: stacked onward links -->
-                    <ul class="eq-next__grid">
-                        <li><a class="eq-next reveal reveal-delay-1" href="global-recognitions.html">
-                                <span class="eq-next__title">All Accreditations &amp; Labels →</span>
-                                <span class="eq-next__sub">AACSB, EQUIS, BSIS and programme recognition</span></a></li>
-                        <li><a class="eq-next reveal reveal-delay-2" href="rankings.html">
-                                <span class="eq-next__title">Program Rankings →</span>
-                                <span class="eq-next__sub">QS, Eduniversal and CEO Magazine</span></a></li>
-                        <li><a class="eq-next reveal reveal-delay-3" href="strategic-plan.html">
-                                <span class="eq-next__title">OSB Strategic Plan 2029 →</span>
-                                <span class="eq-next__sub">Our priorities for continued improvement and impact</span></a></li>
+                    <ul class="next-links">
+                        <li><a class="next-link reveal reveal-delay-1" href="global-recognitions.html">
+                                <span class="next-link__title">All Accreditations &amp; Labels →</span>
+                                <span class="next-link__sub">AACSB, EQUIS, BSIS and programme recognition</span></a></li>
+                        <li><a class="next-link reveal reveal-delay-2" href="rankings.html">
+                                <span class="next-link__title">Program Rankings →</span>
+                                <span class="next-link__sub">QS, Eduniversal and CEO Magazine</span></a></li>
+                        <li><a class="next-link reveal reveal-delay-3" href="strategic-plan.html">
+                                <span class="next-link__title">OSB Strategic Plan 2029 →</span>
+                                <span class="next-link__sub">Our priorities for continued improvement and impact</span></a></li>
                     </ul>
                 </div>
             </div>
@@ -596,8 +574,8 @@
 
     <!-- ===== STICKY ACTION BUTTONS ===== -->
     <div class="sticky-cta">
-        <a class="sticky-cta__btn" href="https://www.aub.edu.lb/osb/about/Documents/OSB-General-Web.pdf"
-            download="OSB-General-Web.pdf" aria-label="Download Brochure" target="_blank">
+        <a class="sticky-cta__btn" href="https://www.aub.edu.lb/osb/about/Documents/OSB-General-Web.pdf" target="_blank"
+            rel="noopener noreferrer" aria-label="Download brochure (PDF)">
             <svg class="sticky-cta__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path
                     d="M7 5.222V0h2v5.193l1.107-1.107L11.52 5.5 7.986 9.036 4.45 5.5l1.414-1.414L7 5.222zM16 11v5H0v-5h2v3h12v-3h2z">
@@ -605,9 +583,10 @@
             </svg>
             <span class="sticky-cta__label">Download Brochure</span>
         </a>
-        <a class="sticky-cta__btn" href="#" aria-label="Contact Us" data-link-status="todo">
+        <!-- CONFIRM: general contact address (taken from the "Partner With Us" button) -->
+        <a class="sticky-cta__btn" href="mailto:osb@aub.edu.lb" aria-label="Contact us by email">
             <svg class="sticky-cta__icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <g fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="2.8">
+                <g fill="none" stroke="currentColor" stroke-width="2.8">
                     <rect height="16" width="22" x="1" y="4"></rect>
                     <polyline points="1 4 12 13 23 4"></polyline>
                 </g>
@@ -616,23 +595,23 @@
         </a>
     </div>
 
-    <!-- ===== SUBFOOTER ===== -->
+    <!-- ===== CLOSING CTA BAND ===== -->
     <section class="cta-band cta-band--brand theme-dark">
         <div class="container cta-band__inner">
             <div>
-                <h2 class="cta-band__title">Study, Partner, Hire — with Confidence</h2>
+                <h2 class="cta-band__title">Study, Partner, Hire with Confidence</h2>
+                <p class="cta-band__copy">Choosing a program, building a partnership or recruiting talent: OSB's
+                    accreditations are your assurance of quality.</p>
             </div>
             <div class="cta-band__actions">
-                <a class="btn btn-primary" href="https://www.aub.edu.lb/osb">Apply to OSB</a>
-                <a class="btn btn-outline" href="mailto:osb@aub.edu.lb?subject=Partnership%20Inquiry">Partner With
-                    Us</a>
-                <a class="btn btn-outline" href="https://www.aub.edu.lb/osb/CMS/Pages/default.aspx">Hire Our
-                    Graduates</a>
+                <a class="btn btn-primary" href="https://www.aub.edu.lb/osb/Pages/default.aspx" target="_blank" rel="noopener noreferrer">Apply to OSB ↗</a>
+                <a class="btn btn-outline" href="mailto:osb@aub.edu.lb?subject=Partnership%20Inquiry">Partner With Us</a>
+                <a class="btn btn-outline" href="https://www.aub.edu.lb/osb/CMS/Pages/default.aspx" target="_blank" rel="noopener noreferrer">Hire Our Graduates ↗</a>
             </div>
         </div>
     </section>
 
-    <!-- ===== FOOTER ===== -->
+    <!-- ===== FOOTER (shared component, loaded from GitHub Pages) ===== -->
     <div id="footer-placeholder"></div>
     <script src="https://liiwaa-osb.github.io/AUB-OSB-shared-components/footer-load-V.js"></script>
 </body>

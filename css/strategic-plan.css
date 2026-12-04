@@ -1,63 +1,33 @@
 /* ==========================================================
-   Strategic Plan (strategic-plan.html)
-   Flip-card tap behaviour for touch screens lives in js/main.js.
+   Strategic Plan (strategic-plan.html) — page-only styles.
+   Tap-to-flip on touch screens lives in js/main.js.
    ========================================================== */
 
-.sp-purpose,
-.sp-imperatives,
-.sp-sdgs,
-.sp-themes {
-  padding-block: var(--space-2xl);
-}
-
-/* ---------- Mission and vision ---------- */
-.sp-statement + .sp-statement {
-  margin-top: var(--space-xl);
-}
-
-.sp-statement .section-header {
-  margin-bottom: var(--space-sm);
-}
-
-.sp-statement__text {
-  max-width: var(--measure-xl);
-  padding-left: var(--space-md);
-  color: var(--color-ink);
-  border-left: 4px solid var(--color-primary);
-}
-
-/* ---------- Hero Download Button ---------- */
-.sp-hero__actions {
-  margin-top: var(--space-md);
-}
-
-/* ---------- Strategic imperatives: flip cards ---------- */
-/* 3 cards on top, the last 2 centred below, all the same size */
-.sp-grid {
+/* ---------- 3 + 2 grid: three on top, two centred below ---------- */
+.grid--3-2 {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-md);
 }
 
-.sp-card {
-  display: flex;
+.grid--3-2 > * {
   grid-column: span 2;
+}
+
+.grid--3-2 > :nth-child(4) { grid-column: 2 / span 2; }
+.grid--3-2 > :nth-child(5) { grid-column: 4 / span 2; }
+
+/* ---------- Strategic imperatives: flip cards ---------- */
+.flip-card {
+  display: flex;
   perspective: 1400px;
 }
 
-.sp-card:nth-child(4) {
-  grid-column: 2 / span 2;
-}
-
-.sp-card:nth-child(5) {
-  grid-column: 4 / span 2;
-}
-
-.sp-card:focus {
+.flip-card:focus {
   outline: none;
 }
 
-.sp-card__inner {
+.flip-card__inner {
   position: relative;
   display: grid;
   width: 100%;
@@ -66,25 +36,26 @@
 }
 
 /* Flip on keyboard focus, on hover (mouse) and on tap (.is-flipped) */
-.sp-card:focus-visible .sp-card__inner,
-.sp-card.is-flipped .sp-card__inner {
+.flip-card:focus-visible .flip-card__inner,
+.flip-card.is-flipped .flip-card__inner {
   transform: rotateY(180deg);
 }
 
 @media (hover: hover) {
-  .sp-card:hover .sp-card__inner {
+  .flip-card:hover .flip-card__inner {
     transform: rotateY(180deg);
   }
 }
 
-/* Both faces share one grid cell, so the card is as tall as the taller face */
-.sp-card__face {
+/* Both faces share one grid cell: the card is as tall as the taller face */
+.flip-card__face {
   position: relative;
   display: flex;
+  min-height: 300px;
   flex-direction: column;
   grid-area: 1 / 1;
   overflow: hidden;
-  padding: 1.75rem;
+  padding: var(--space-ml);
   color: var(--color-white);
   border-radius: var(--radius-lg);
   background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
@@ -93,20 +64,20 @@
   backface-visibility: hidden;
 }
 
-.sp-card:focus-visible .sp-card__face {
+.flip-card:focus-visible .flip-card__face {
   outline: 3px solid var(--color-primary);
   outline-offset: 4px;
 }
 
-.sp-card__front {
+.flip-card__front {
   justify-content: flex-end;
 }
 
-.sp-card__back {
+.flip-card__back {
   transform: rotateY(180deg);
 }
 
-.sp-card__image {
+.flip-card__image {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -114,63 +85,48 @@
   object-fit: cover;
 }
 
-.sp-card__front::after {
+.flip-card__front::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top,
-      rgba(15, 15, 20, 0.88),
-      rgba(95, 1, 38, 0.3) 55%,
-      rgba(0, 0, 0, 0.05));
+  background: linear-gradient(to top, rgba(15, 15, 20, 0.88), rgba(95, 1, 38, 0.3) 55%, rgba(0, 0, 0, 0.05));
   content: "";
 }
 
-.sp-card__title {
+.flip-card__front h3 {
   position: relative;
   z-index: 1;
-  margin: 0 0 var(--space-ms);
-  font-size: clamp(1.4rem, 2vw, 1.65rem);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.01em;
+  color: var(--color-white);
 }
 
-.sp-card__lead {
-  margin: 0 0 var(--space-ms);
-  color: rgba(255, 255, 255, 0.84);
-  font-size: var(--fs-lg);
+.flip-card__back p {
+  margin-bottom: var(--space-ms);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-snug);
 }
 
-.sp-card__list {
-  list-style: none;
+.flip-card__list {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0;
-  margin: 0;
-}
-
-.sp-card__list li {
-  padding: 0;
-  border-top: none;
-  font-size: var(--fs-xs);
+  gap: var(--space-xs);
+  font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
 }
 
-.sp-card__list li:not(:last-child)::after {
+.flip-card__list li:not(:last-child)::after {
+  margin-left: var(--space-xs);
   content: "•";
-  margin-left: 0.5rem;
   opacity: 0.6;
 }
 
 /* ---------- Sustainable Development Goals ---------- */
-.sp-sdg-grid {
+.sdg-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-xl);
-  list-style: none;
 }
 
-.sp-sdg {
+.sdg {
   overflow: hidden;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
@@ -179,197 +135,84 @@
     box-shadow var(--transition-base) var(--ease-out);
 }
 
-.sp-sdg:hover {
+.sdg:hover {
   transform: translateY(var(--lift));
   box-shadow: var(--shadow-hover);
 }
 
-.sp-sdg__image {
-  display: block;
+.sdg img {
   width: 100%;
   height: auto;
 }
 
-/* ---------- Strategic Themes ---------- */
-.sp-themes__grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--space-md);
-  margin-bottom: var(--space-xl);
-}
-
-.sp-theme-card {
-  display: flex;
-  flex-direction: column;
-  grid-column: span 2;
-  padding: var(--space-lg) var(--space-md);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--color-white);
-  box-shadow: var(--shadow-md);
-  transition:
-    transform var(--transition-base) var(--ease-out),
-    box-shadow var(--transition-base) var(--ease-out);
-}
-
-.sp-theme-card:hover {
-  transform: translateY(var(--lift));
-  box-shadow: var(--shadow-hover);
-}
-
-.sp-theme-card:nth-child(4) {
-  grid-column: 2 / span 2;
-}
-
-.sp-theme-card:nth-child(5) {
-  grid-column: 4 / span 2;
-}
-
-.sp-theme-card__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: var(--space-md);
-  color: var(--color-primary);
-  border-radius: 50%;
-  background: var(--color-surface-muted);
-}
-
-.sp-theme-card__icon svg {
-  width: 28px;
-  height: 28px;
-}
-
-.sp-theme-card h3 {
-  margin: 0;
-  color: var(--color-ink);
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
-  line-height: var(--lh-snug);
-}
-
-/* Outro block */
-.sp-themes__outro {
-  max-width: var(--measure-md);
-  margin: 0 auto;
-  text-align: center;
-  padding: var(--space-xl) 0;
-}
-
-.sp-themes__outro-title {
-  margin-bottom: var(--space-sm);
-  color: var(--color-primary);
-  font-size: var(--fs-h2);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.01em;
-}
-
-.sp-themes__outro-text {
-  margin-bottom: var(--space-lg);
-  color: var(--color-text-muted);
-  font-size: var(--fs-lg);
-  line-height: var(--lh-relaxed);
-}
-
-/* ==========================================================
-   Responsive
-   ========================================================== */
-
+/* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
-  /* Imperatives: 2 columns, the last card centred on its own row */
-  .sp-grid {
+  /* 2 columns, the last card centred on its own row */
+  .grid--3-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .sp-card,
-  .sp-card:nth-child(4),
-  .sp-card:nth-child(5) {
+  .grid--3-2 > *,
+  .grid--3-2 > :nth-child(4),
+  .grid--3-2 > :nth-child(5) {
     grid-column: auto;
   }
 
-  .sp-card:last-child {
+  .grid--3-2 > :last-child {
     grid-column: 1 / -1;
     justify-self: center;
     width: calc((100% - var(--space-md)) / 2);
   }
 
-  /* SDGs: 3 + 2 (centred) */
-  .sp-sdg-grid {
+  /* SDGs: 3 + 2 */
+  .sdg-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .sp-sdg {
+  .sdg {
     grid-column: span 2;
   }
 
-  .sp-sdg:nth-child(4) {
+  .sdg:nth-child(4) {
     grid-column: 2 / span 2;
-  }
-
-  /* Strategic Themes: 2 columns, last card centred */
-  .sp-themes__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .sp-theme-card,
-  .sp-theme-card:nth-child(4),
-  .sp-theme-card:nth-child(5) {
-    grid-column: auto;
-  }
-
-  .sp-theme-card:last-child {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: calc((100% - var(--space-md)) / 2);
   }
 }
 
 @media (max-width: 768px) {
-  .sp-purpose,
-  .sp-imperatives,
-  .sp-sdgs,
-  .sp-themes {
-    padding-block: var(--space-xl);
-  }
-
-  .sp-grid,
-  .sp-themes__grid {
+  .grid--3-2 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .sp-card:last-child,
-  .sp-theme-card:last-child {
+  .grid--3-2 > :last-child {
     grid-column: auto;
     width: 100%;
   }
 
-  .sp-card__face {
+  .flip-card__face {
     padding: var(--space-md);
   }
 }
 
-/* One per row under 600px, still reading L-E-A-D-E-R-S top to bottom */
 @media (max-width: 599px) {
-  .sp-sdg-grid {
+  .sdg-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
   }
 
-  .sp-sdg,
-  .sp-sdg:nth-child(4) {
+  .sdg,
+  .sdg:nth-child(4) {
     grid-column: auto;
   }
 
-  .sp-sdg:last-child {
+  .sdg:last-child {
     grid-column: 1 / -1;
     justify-self: center;
-    width: calc((100% - var(--space-sm)) / 2);
+    width: calc((100% - var(--space-md)) / 2);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sp-card__inner {
+  .flip-card__inner {
     transition: none;
   }
 }

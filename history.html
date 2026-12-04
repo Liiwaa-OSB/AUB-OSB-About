@@ -5,8 +5,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Our History | AUB Suliman S. Olayan School of Business</title>
-    <meta name="description"
-        content="More than a century of business education at the American University of Beirut. See how OSB grew from a department into a dual-accredited, research-driven school." />
+    <meta name="description" content="More than a century of business education at AUB, from a department in 1900 to a dual-accredited school." />
+    <meta name="theme-color" content="#840132" />
     <link rel="icon" href="images/logos/favicon.ico" type="image/x-icon" />
 
     <!-- Fonts -->
@@ -15,11 +15,12 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" />
 
-    <!-- Styles: shared, then this page -->
+    <!-- Styles: shared first, then this page only -->
     <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/menu.css" />
     <link rel="stylesheet" href="css/history.css" />
-    <link rel="stylesheet" href="css/governance.css" />
+
+    <!-- Lets CSS hide scroll-reveal content only when JavaScript can reveal it -->
+    <script>document.documentElement.classList.add("js");</script>
 
     <!-- Scripts -->
     <script defer src="js/main.js"></script>
@@ -28,45 +29,42 @@
 <body class="page-history">
     <a class="skip-link" href="#main">Skip to main content</a>
 
-    <!-- ===== HEADER (identical on every page; active link is set by js/main.js) ===== -->
+    <!-- ===== HEADER (identical on every page; js/main.js marks the active link) ===== -->
     <header class="nav-main-header">
         <div class="nav-main-container">
             <div class="nav-logo">
                 <a href="https://www.aub.edu.lb/osb/Pages/default.aspx">
-                    <img src="images/logos/AUB+OSB-Merged-Logo-white.png" alt="AUB OSB Logo" />
+                    <img src="images/logos/AUB+OSB-Merged-Logo-white.png" alt="AUB Suliman S. Olayan School of Business" />
                 </a>
             </div>
 
             <nav class="nav-osb-links" aria-label="Main navigation">
                 <ul class="osb-nav">
-                    <li class="osb-nav-item"><a href="about-osb.html" id="about-osb-link">Overview</a></li>
+                    <li class="osb-nav-item"><a href="about-osb.html">Overview</a></li>
                     <li class="osb-nav-item has-submenu">
-                        <a href="governance.html" id="governance-link" aria-haspopup="true"
-                            aria-expanded="false">Leadership &amp; Governance</a>
+                        <a href="governance.html" aria-haspopup="true" aria-expanded="false">Leadership &amp; Governance</a>
                         <ul class="osb-submenu">
-                            <li><a href="meet-the-dean.html" id="meet-dean-link">Dean's Welcome</a></li>
-                            <li><a href="faculty.html" id="faculty-link">Faculty</a></li>
-                            <li><a href="administration.html" id="administration-link">Administration</a></li>
+                            <li><a href="meet-the-dean.html">Dean's Welcome</a></li>
+                            <li><a href="faculty.html">Faculty</a></li>
+                            <li><a href="administration.html">Administration</a></li>
                         </ul>
                     </li>
                     <li class="osb-nav-item has-submenu">
-                        <a href="history.html" id="history-link" aria-haspopup="true" aria-expanded="false">Our
-                            History</a>
+                        <a href="history.html" aria-haspopup="true" aria-expanded="false">Our History</a>
                         <ul class="osb-submenu">
-                            <li><a href="olayan-legacy.html" id="olayan-link">Suliman S. Olayan</a></li>
+                            <li><a href="olayan-legacy.html">Suliman S. Olayan</a></li>
                         </ul>
                     </li>
                     <li class="osb-nav-item has-submenu">
-                        <a href="global-recognitions.html" id="history-link" aria-haspopup="true" aria-expanded="false">
-                            Accreditations                            &amp; Rankings
-                        </a>
+                        <a href="global-recognitions.html" aria-haspopup="true" aria-expanded="false">Accreditations &amp; Rankings</a>
                         <ul class="osb-submenu">
-                            <li><a href="rankings.html" id="olayan-link">Programs Rankings</a></li>
+                            <li><a href="aacsb.html">AACSB Accreditation</a></li>
+                            <li><a href="equis.html">EQUIS Accreditation</a></li>
+                            <li><a href="rankings.html">Program Rankings</a></li>
                         </ul>
                     </li>
-                    <li class="osb-nav-item"><a href="strategic-plan.html" id="strategic-planning-link">Strategic
-                            Plan</a></li>
-                    <li class="osb-nav-item"><a href="work-at-osb.html" id="work-link">Work at OSB</a></li>
+                    <li class="osb-nav-item"><a href="strategic-plan.html">Strategic Plan</a></li>
+                    <li class="osb-nav-item"><a href="work-at-osb.html">Work at OSB</a></li>
                 </ul>
             </nav>
 
@@ -95,141 +93,103 @@
             </button>
             <nav aria-label="Mobile navigation">
                 <ul class="mobile-nav">
-                    <li><a class="mobile-nav-link" href="about-osb.html" id="mobile-about-osb-link">Overview</a></li>
+                    <li><a class="mobile-nav-link" href="about-osb.html">Overview</a></li>
                     <li class="has-submenu">
                         <div class="mobile-nav-row">
-                            <a class="mobile-nav-link" href="governance.html" id="mobile-governance-link">Leadership
-                                &amp; Governance</a>
-                            <button class="submenu-arrow" type="button"
-                                aria-label="Toggle Leadership &amp; Governance submenu" aria-expanded="false"
-                                aria-controls="mobile-governance-submenu">
-                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                                    aria-hidden="true">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </button>
+                            <a class="mobile-nav-link" href="governance.html">Leadership &amp; Governance</a>
+                            <button class="submenu-arrow" type="button" aria-label="Toggle Leadership &amp; Governance submenu"
+                                aria-expanded="false" aria-controls="mobile-sub-governance"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         </div>
-                        <ul class="mobile-submenu" id="mobile-governance-submenu">
-                            <li><a class="mobile-nav-link" href="meet-the-dean.html" id="mobile-meet-dean-link">Dean's
-                                    Welcome</a></li>
-                            <li><a class="mobile-nav-link" href="faculty.html" id="mobile-faculty-link">Faculty</a></li>
-                            <li><a class="mobile-nav-link" href="administration.html"
-                                    id="mobile-administration-link">Administration</a></li>
+                        <ul class="mobile-submenu" id="mobile-sub-governance">
+                            <li><a class="mobile-nav-link" href="meet-the-dean.html">Dean's Welcome</a></li>
+                            <li><a class="mobile-nav-link" href="faculty.html">Faculty</a></li>
+                            <li><a class="mobile-nav-link" href="administration.html">Administration</a></li>
                         </ul>
                     </li>
                     <li class="has-submenu">
                         <div class="mobile-nav-row">
-                            <a class="mobile-nav-link" href="history.html" id="mobile-history-link">Our History</a>
+                            <a class="mobile-nav-link" href="history.html">Our History</a>
                             <button class="submenu-arrow" type="button" aria-label="Toggle Our History submenu"
-                                aria-expanded="false" aria-controls="mobile-history-submenu">
-                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                                    aria-hidden="true">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </button>
+                                aria-expanded="false" aria-controls="mobile-sub-history"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         </div>
-                        <ul class="mobile-submenu" id="mobile-history-submenu">
-                            <li><a class="mobile-nav-link" href="olayan-legacy.html" id="mobile-olayan-link">Suliman S.
-                                    Olayan</a></li>
+                        <ul class="mobile-submenu" id="mobile-sub-history">
+                            <li><a class="mobile-nav-link" href="olayan-legacy.html">Suliman S. Olayan</a></li>
                         </ul>
                     </li>
                     <li class="has-submenu">
                         <div class="mobile-nav-row">
-                            <a class="mobile-nav-link" href="global-recognitions.html" id="mobile-recognitions-link">
-                                Accreditations &amp; Rankings
-                            </a>
-                            <button class="submenu-arrow" type="button" aria-label="Toggle Our History submenu"
-                                aria-expanded="false" aria-controls="mobile-history-submenu">
-                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                                    aria-hidden="true">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </button>
+                            <a class="mobile-nav-link" href="global-recognitions.html">Accreditations &amp; Rankings</a>
+                            <button class="submenu-arrow" type="button" aria-label="Toggle Accreditations &amp; Rankings submenu"
+                                aria-expanded="false" aria-controls="mobile-sub-global-recognitions"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         </div>
-                        <ul class="mobile-submenu" id="mobile-history-submenu">
-                            <li><a class="mobile-nav-link" href="rankings.html" id="mobile-olayan-link">
-                                Programs Rankings
-                            </a></li>
+                        <ul class="mobile-submenu" id="mobile-sub-global-recognitions">
+                            <li><a class="mobile-nav-link" href="aacsb.html">AACSB Accreditation</a></li>
+                            <li><a class="mobile-nav-link" href="equis.html">EQUIS Accreditation</a></li>
+                            <li><a class="mobile-nav-link" href="rankings.html">Program Rankings</a></li>
                         </ul>
                     </li>
-                    <li><a class="mobile-nav-link" href="strategic-plan.html"
-                            id="mobile-strategic-planning-link">Strategic Plan</a></li>
-                    <li><a class="mobile-nav-link" href="work-at-osb.html" id="mobile-work-link">Work at OSB</a></li>
+                    <li><a class="mobile-nav-link" href="strategic-plan.html">Strategic Plan</a></li>
+                    <li><a class="mobile-nav-link" href="work-at-osb.html">Work at OSB</a></li>
                 </ul>
             </nav>
         </div>
     </div>
 
     <main id="main">
-        <!-- HERO -->
+        <!-- ===== HERO ===== -->
         <section class="inner-hero theme-dark">
             <div class="inner-hero__background" aria-hidden="true">
-                <img class="inner-hero__image" src="images/AUB-OSB-Inner-View-banner.jpg" alt=""
-                    onerror="this.remove()" />
+                <img class="inner-hero__image" src="images/AUB-OSB-Inner-View-banner.jpg" alt="" onerror="this.remove()" />
             </div>
             <div class="container inner-hero__container">
-                <nav aria-label="Breadcrumb" class="inner-breadcrumb">
-                    <span>About</span>
+                <nav class="inner-breadcrumb" aria-label="Breadcrumb">
+                    <a href="about-osb.html">About OSB</a>
                     <span aria-hidden="true">/</span>
                     <span aria-current="page">Our History</span>
                 </nav>
                 <div class="inner-hero__content">
                     <h1>More Than a Century of Business Education</h1>
+                    <p>From the first business courses at AUB in 1900 to a dual-accredited school on two shores of the
+                        Mediterranean.</p>
                 </div>
             </div>
         </section>
 
-        <!-- OLAYAN LEGACY SPOTLIGHT / CTA -->
-<section class="dean-spotlight section--muted">
-    <div class="container">
-        <div class="dean-spotlight__inner">
-
-            <div class="dean-spotlight__media reveal">
-                <div class="dean-spotlight__portrait">
-                    <img src="images/AUB-OSB-Sulaiman-Olayan.jpg"
-                        alt="Suliman Saleh Olayan"
-                        loading="lazy" />
+        <!-- ===== OUR NAMESAKE ===== -->
+        <section class="section--muted" id="namesake">
+            <div class="container media-split">
+                <div class="media-split__media reveal">
+                    <div class="media-split__portrait">
+                        <img src="images/AUB-OSB-Sulaiman-Olayan.jpg" alt="Suliman Saleh Olayan" loading="lazy" />
+                    </div>
+                </div>
+                <div class="media-split__body reveal reveal-delay-1">
+                    <div class="section-header">
+                        <span class="eyebrow">Our Namesake</span>
+                        <h2>A Legacy of Business Education</h2>
+                    </div>
+                    <div class="prose">
+                        <p>Suliman Saleh Olayan (1918–2002) was a pioneering entrepreneur and philanthropist whose
+                            vision helped shape the development of the private sector in Saudi Arabia and connect the
+                            region with the wider world.</p>
+                        <p>His commitment to education, entrepreneurship, and giving back continues to inspire the
+                            Suliman S. Olayan School of Business. Named in his honor in 2003, the school carries forward
+                            his legacy through academic excellence, innovation, and a commitment to creating meaningful
+                            impact.</p>
+                    </div>
+                    <a class="btn btn-primary" href="olayan-legacy.html">Discover His Legacy <span aria-hidden="true">→</span></a>
                 </div>
             </div>
+        </section>
 
-            <div class="dean-spotlight__text reveal reveal-delay-1">
-                <div class="section-header reveal">
-                    <span class="eyebrow">Our History</span>
-                    <h2>A Legacy of Business Education</h2>
-                </div>
-
-                <p class="gov-dean__text">
-                    Suliman Saleh Olayan (1918–2002) was a pioneering entrepreneur
-                    and philanthropist whose vision helped shape the development
-                    of the private sector in Saudi Arabia and connect the region
-                    with the wider world.
-                </p>
-
-                <p class="gov-dean__text">
-                    His commitment to education, entrepreneurship, and giving back
-                    continues to inspire the Suliman S. Olayan School of Business.
-                    Named in his honor in 2003, the school carries forward his
-                    legacy through academic excellence, innovation, and a
-                    commitment to creating meaningful impact.
-                </p>
-
-                <a href="olayan-legacy.html" class="btn btn-primary">
-                    Discover His Legacy <span aria-hidden="true">→</span>
-                </a>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-        <!-- HISTORY TIMELINE -->
-        <section class="history-timeline-section" id="history">
+        <!-- ===== TIMELINE (photo background) ===== -->
+        <section class="history-band theme-dark" id="milestones">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="eyebrow">Our History</span>
-                    <h2>From a department to an independent school</h2>
+                    <span class="eyebrow">Milestones</span>
+                    <h2>From a Department to an Independent School</h2>
+                    <p>Key moments in more than 125 years of business education at AUB.</p>
                 </div>
-
                 <ol class="timeline">
                     <!-- 1900 -->
                     <li class="timeline__item reveal">
@@ -344,8 +304,8 @@
 
     <!-- ===== STICKY ACTION BUTTONS ===== -->
     <div class="sticky-cta">
-        <a class="sticky-cta__btn" href="https://www.aub.edu.lb/osb/about/Documents/OSB-General-Web.pdf"
-            download="OSB-General-Web.pdf" aria-label="Download Brochure" target="_blank">
+        <a class="sticky-cta__btn" href="https://www.aub.edu.lb/osb/about/Documents/OSB-General-Web.pdf" target="_blank"
+            rel="noopener noreferrer" aria-label="Download brochure (PDF)">
             <svg class="sticky-cta__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path
                     d="M7 5.222V0h2v5.193l1.107-1.107L11.52 5.5 7.986 9.036 4.45 5.5l1.414-1.414L7 5.222zM16 11v5H0v-5h2v3h12v-3h2z">
@@ -353,10 +313,10 @@
             </svg>
             <span class="sticky-cta__label">Download Brochure</span>
         </a>
-        <!-- TODO LINK: contact page or mailto -->
-        <a class="sticky-cta__btn" href="#" aria-label="Contact Us" data-link-status="todo">
+        <!-- CONFIRM: general contact address (taken from the "Partner With Us" button) -->
+        <a class="sticky-cta__btn" href="mailto:osb@aub.edu.lb" aria-label="Contact us by email">
             <svg class="sticky-cta__icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <g fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="2.8">
+                <g fill="none" stroke="currentColor" stroke-width="2.8">
                     <rect height="16" width="22" x="1" y="4"></rect>
                     <polyline points="1 4 12 13 23 4"></polyline>
                 </g>
@@ -365,20 +325,20 @@
         </a>
     </div>
 
-    <!-- ===== READY TO JOIN CTA ===== -->
-    <section class="cta-band cta-band--brand">
+    <!-- ===== CLOSING CTA BAND ===== -->
+    <section class="cta-band cta-band--brand theme-dark">
         <div class="container cta-band__inner">
             <div>
-                <h2 class="cta-band__title">Ready to join OSB?</h2>
+                <h2 class="cta-band__title">Ready to Join OSB?</h2>
                 <p class="cta-band__copy">Explore our programs or talk to admissions.</p>
             </div>
             <div class="cta-band__actions">
-                <a class="btn btn-outline" href="https://www.aub.edu.lb/osb/Pages/default.aspx">Explore programs</a>
+                <a class="btn btn-outline" href="https://www.aub.edu.lb/osb/Pages/default.aspx" target="_blank" rel="noopener noreferrer">Explore Programs ↗</a>
             </div>
         </div>
     </section>
 
-    <!-- ===== FOOTER (shared component, loaded remotely) ===== -->
+    <!-- ===== FOOTER (shared component, loaded from GitHub Pages) ===== -->
     <div id="footer-placeholder"></div>
     <script src="https://liiwaa-osb.github.io/AUB-OSB-shared-components/footer-load-V.js"></script>
 </body>

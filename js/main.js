@@ -7,7 +7,9 @@
    5. Scroll reveal
    6. Placeholder links + ?todo-links review mode
    7. Tabs ([data-tabs])
-   8. Flip cards on touch screens (.sp-card)
+   8. Flip cards on touch screens (.flip-card)
+   9. Values tabs + previous/next ([data-values])
+  10. Accordions: one open per [data-accordion-group]
    ========================================================== */
 (function () {
   "use strict";
@@ -291,9 +293,63 @@
 
   /* ---------- 8. Flip cards: tap to flip on touch screens ---------- */
   const touch = window.matchMedia("(hover: none)");
-  document.querySelectorAll(".sp-card").forEach((card) => {
+  document.querySelectorAll(".flip-card").forEach((card) => {
     card.addEventListener("click", () => {
       if (touch.matches) card.classList.toggle("is-flipped");
+    });
+  });
+
+  /* ---------- 9. Values (L.E.A.D.E.R.S): tabs + previous/next ---------- */
+  document.querySelectorAll("[data-values]").forEach((valuesRoot) => {
+    const tabs = Array.from(valuesRoot.querySelectorAll('[role="tab"]'));
+    if (!tabs.length) return;
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+    let current = 0;
+
+    const select = (index, focus) => {
+      current = (index + tabs.length) % tabs.length;
+      tabs.forEach((tab, n) => {
+        const on = n === current;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (panels[n]) panels[n].hidden = !on;
+      });
+      if (focus) tabs[current].focus();
+    };
+
+    const keys = {
+      ArrowRight: (i) => i + 1,
+      ArrowLeft: (i) => i - 1,
+      Home: () => 0,
+      End: () => tabs.length - 1,
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(i));
+      tab.addEventListener("keydown", (e) => {
+        if (!keys[e.key]) return;
+        e.preventDefault();
+        select(keys[e.key](i), true);
+      });
+    });
+
+    valuesRoot.querySelector("[data-values-prev]")?.addEventListener("click", () => select(current - 1));
+    valuesRoot.querySelector("[data-values-next]")?.addEventListener("click", () => select(current + 1));
+
+    valuesRoot.classList.add("is-ready");
+    select(0);
+  });
+
+  /* ---------- 10. Accordions: opening one closes its siblings ---------- */
+  document.querySelectorAll("[data-accordion-group]").forEach((group) => {
+    const items = group.querySelectorAll("details");
+    items.forEach((item) => {
+      item.addEventListener("toggle", () => {
+        if (!item.open) return;
+        items.forEach((other) => {
+          if (other !== item) other.open = false;
+        });
+      });
     });
   });
 })();

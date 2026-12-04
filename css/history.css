@@ -1,81 +1,47 @@
 /* ==========================================================
-   Our History (history.html)
+   Our History (history.html) — page-only styles.
    ========================================================== */
 
-/* ---------- OSB today ---------- */
-.history-today .section-header {
-  margin-bottom: var(--space-md);
-}
-
-.history-today__text {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: var(--fs-lg);
-}
-
-/* ---------- Timeline section (photo background) ---------- */
-.history-timeline-section {
+/* ---------- Timeline band (photo background) ---------- */
+.history-band {
   position: relative;
-  padding-block: var(--space-2xl);
   overflow: hidden;
-  color: var(--color-white);
 }
 
-.history-timeline-section::before,
-.history-timeline-section::after {
+.history-band::before,
+.history-band::after {
   position: absolute;
   inset: 0;
   content: "";
 }
 
-.history-timeline-section::before {
-  z-index: 0;
-  background: url("../images/AUB-OSB-Independent-School-banner.png") center 85% / cover;
+.history-band::before {
+  background: var(--color-ink) url("../images/AUB-OSB-Independent-School-banner.png") center 85% / cover;
 }
 
-.history-timeline-section::after {
-  z-index: 1;
-  background: rgba(0, 0, 0, 0.25);
+.history-band::after {
+  background: rgba(0, 0, 0, 0.35);
 }
 
-.history-timeline-section > .container {
+.history-band > .container {
   position: relative;
-  z-index: 2;
+  z-index: 1;
 }
 
-.history-timeline-section .section-header {
-  margin-bottom: var(--space-xl);
-}
-
-.history-timeline-section .section-header h2 {
-  color: var(--color-white);
-}
-
-.history-timeline-section .section-header .eyebrow {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-/* ---------- Timeline ---------- */
+/* ---------- Vertical timeline with a central spine ---------- */
 .timeline {
   position: relative;
   display: grid;
   gap: var(--space-md);
-  margin-inline: auto;
-  list-style: none;
 }
 
-/* Central spine */
 .timeline::before {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
   width: 1.5px;
-  background: linear-gradient(to bottom,
-      transparent,
-      rgba(255, 255, 255, 0.55) 6%,
-      rgba(255, 255, 255, 0.55) 94%,
-      transparent);
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.55) 6%, rgba(255, 255, 255, 0.55) 94%, transparent);
   content: "";
   transform: translateX(-50%);
 }
@@ -99,13 +65,14 @@
   font-size: clamp(1.4rem, 2.5vw, 1.8rem);
   font-weight: var(--fw-black);
   letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
 .timeline__year span {
   display: block;
   margin-top: 0.3rem;
   color: rgba(255, 255, 255, 0.78);
-  font-size: var(--fs-3xs);
+  font-size: var(--fs-xs);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
@@ -131,21 +98,19 @@
   grid-column: 3;
   grid-row: 1;
   padding: var(--space-ms) var(--space-md);
-  color: var(--color-ink);
   border-radius: var(--radius-md);
   background: var(--color-white);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
 }
 
 .timeline__card h3 {
-  margin: 0 0 0.4rem;
+  margin-bottom: 0.4rem;
   color: var(--color-ink);
-  font-weight: var(--fw-bold);
+  font-size: var(--fs-h4);
 }
 
 .timeline__card p {
-  margin: 0;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   font-size: var(--fs-md);
 }
 
@@ -173,16 +138,8 @@
   transform: scale(1.15);
 }
 
-/* ---------- Responsive: spine moves to the left ---------- */
+/* ---------- Phones: spine moves to the left ---------- */
 @media (max-width: 768px) {
-  .history-timeline-section {
-    padding-block: var(--space-xl);
-  }
-
-  .history-today__text {
-    font-size: var(--fs-body);
-  }
-
   .timeline::before {
     left: 13px;
     transform: none;
@@ -211,6 +168,5 @@
   .timeline__item:nth-child(even) .timeline__card {
     grid-column: 2;
     grid-row: 2;
-    padding: 1.15rem;
   }
 }

@@ -2,6 +2,9 @@
    People directories — renders js/people-data.js into
    #admin-container (administration.html) or
    #faculty-container (faculty.html). Styles: css/people.css
+
+   Heading levels: the page's section title is the <h2>, so
+   groups are <h3>, sub-groups <h4> and person names <h4>.
    ========================================================== */
 
 const ADMIN_GROUP_ORDER = [
@@ -14,7 +17,7 @@ const ADMIN_GROUP_ORDER = [
   "Undergraduate Program"
 ];
 
-// Person to always pin first within their admin group (matched by email)
+// Person always pinned first within their admin group (matched by email)
 const FEATURED_ADMIN_EMAIL = "ys01@aub.edu.lb"; // Dean Yusuf Sidani
 
 const FACULTY_DEPTS = [
@@ -25,227 +28,173 @@ const FACULTY_DEPTS = [
 
 const DEFAULT_PROFILE_IMAGE = "images/profile.png";
 
-function adminGroupsOf(p) {
-  if (!p.admin) return [];
-  return Array.isArray(p.admin.group) ? p.admin.group : [p.admin.group];
-}
+/* ---------- Helpers ---------- */
+const escapeHTML = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-/* ==========================================
-   HELPER: Resolve image src with fallback
-   ========================================== */
-function resolveImage(p) {
-  return p.image && p.image.trim() ? p.image : DEFAULT_PROFILE_IMAGE;
-}
+const adminGroupsOf = (p) => (!p.admin ? [] : Array.isArray(p.admin.group) ? p.admin.group : [p.admin.group]);
 
-/* ==========================================
-   HELPER: Build Filter UI (Desktop + Mobile)
-   ========================================== */
-function buildFilterUI(options, onFilterChange) {
+const imageOf = (p) => (p.image && p.image.trim() ? p.image : DEFAULT_PROFILE_IMAGE);
+
+const hasProfile = (p) => !!(p.profileUrl && p.profileUrl.trim());
+
+const featuredFirst = (members) =>
+  [...members].sort((a, b) => (b.email === FEATURED_ADMIN_EMAIL) - (a.email === FEATURED_ADMIN_EMAIL));
+
+/* ---------- Filter UI: pills on desktop, a native select on phones ---------- */
+function buildFilterUI(options, onChange) {
   const wrapper = document.createElement("div");
-  wrapper.className = "people-filter-wrapper";
+  wrapper.className = "people-filter";
 
   const label = document.createElement("span");
-  label.className = "people-filter-label";
+  label.className = "people-filter__label";
+  label.id = "people-filter-label";
   label.textContent = "Explore by:";
-  wrapper.appendChild(label);
 
-  // --- DESKTOP: Pill Buttons ---
-  const desktopNav = document.createElement("div");
-  desktopNav.className = "people-filter-desktop";
+  const pills = document.createElement("div");
+  pills.className = "people-filter__pills";
+  pills.setAttribute("role", "group");
+  pills.setAttribute("aria-labelledby", label.id);
 
-  // --- MOBILE: Native Select ---
-  const mobileSelect = document.createElement("select");
-  mobileSelect.className = "people-filter-select";
-  mobileSelect.setAttribute("aria-label", "Filter by category");
+  const select = document.createElement("select");
+  select.className = "people-filter__select";
+  select.setAttribute("aria-labelledby", label.id);
+
+  const setActive = (value) => {
+    pills.querySelectorAll(".pill").forEach((b) => {
+      const on = b.dataset.value === value;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    select.value = value;
+    onChange(value);
+  };
 
   options.forEach((opt, index) => {
-    // Add to Desktop
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `filter-btn ${index === 0 ? "is-active" : ""}`;
+    btn.className = "pill" + (index === 0 ? " is-active" : "");
     btn.textContent = opt.label;
     btn.dataset.value = opt.value;
-    btn.addEventListener("click", (e) => {
-      desktopNav.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("is-active"));
-      e.currentTarget.classList.add("is-active");
-      onFilterChange(opt.value);
-    });
-    desktopNav.appendChild(btn);
+    btn.setAttribute("aria-pressed", String(index === 0));
+    btn.addEventListener("click", () => setActive(opt.value));
+    pills.appendChild(btn);
 
-    // Add to Mobile
     const option = document.createElement("option");
     option.value = opt.value;
     option.textContent = opt.label;
-    mobileSelect.appendChild(option);
+    select.appendChild(option);
   });
 
-  mobileSelect.addEventListener("change", (e) => {
-    onFilterChange(e.target.value);
-  });
+  select.addEventListener("change", (e) => setActive(e.target.value));
 
-  wrapper.appendChild(desktopNav);
-  wrapper.appendChild(mobileSelect);
-
+  wrapper.append(label, pills, select);
   return wrapper;
 }
 
-/* ==========================================
-   HELPER: sorts names including exceptions
-   ========================================== */
-function sortFeaturedFirst(members) {
-  return [...members].sort((a, b) => {
-    const aFeatured = a.email === FEATURED_ADMIN_EMAIL ? 1 : 0;
-    const bFeatured = b.email === FEATURED_ADMIN_EMAIL ? 1 : 0;
-    return bFeatured - aFeatured; // featured (1) before others (0)
-  });
+/* ---------- One person card ----------
+   Admin and faculty cards share one markup. The name and photo link to
+   the profile when there is one; the email stays a separate link (no
+   links nested inside links). */
+function personCard(p, title) {
+  const card = document.createElement("article");
+  const clickable = hasProfile(p);
+  card.className = "person-card " + (clickable ? "person-card--clickable" : "person-card--static");
+
+  const identity = `
+    <img src="${escapeHTML(imageOf(p))}" alt="" loading="lazy"
+      onerror="this.onerror=null;this.src='${DEFAULT_PROFILE_IMAGE}'">
+    <h4>${escapeHTML(p.displayName)}</h4>`;
+
+  card.innerHTML = `
+    ${clickable
+      ? `<a class="person-card__link" href="${escapeHTML(p.profileUrl)}" target="_blank" rel="noopener noreferrer"
+           aria-label="${escapeHTML(p.displayName)}, profile (opens in a new tab)">${identity}</a>`
+      : `<div class="person-card__link">${identity}</div>`}
+    <p class="person-card__title">${escapeHTML(title)}</p>
+    ${p.research ? `<p class="person-card__research">${escapeHTML(p.research)}</p>` : ""}
+    ${p.email ? `<a class="person-card__email" href="mailto:${escapeHTML(p.email)}">${escapeHTML(p.email)}</a>` : ""}`;
+  return card;
 }
 
-/* ==========================================
-   ADMIN PAGE
-   ========================================== */
+function grid(members, titleOf) {
+  const el = document.createElement("div");
+  el.className = "people-grid";
+  members.forEach((p) => el.appendChild(personCard(p, titleOf(p))));
+  return el;
+}
+
+function group(title) {
+  const el = document.createElement("div");
+  el.className = "people-group";
+  const h = document.createElement("h3");
+  h.textContent = title;
+  el.appendChild(h);
+  return el;
+}
+
+/* ---------- Administration page ---------- */
 function renderAdminPage(container) {
-  const list = people.filter(p => p.pages.includes("admin"));
+  const list = people.filter((p) => p.pages.includes("admin"));
+  const groups = ADMIN_GROUP_ORDER.filter((g) => list.some((p) => adminGroupsOf(p).includes(g)));
 
-  // 1. Build Options
-  const filterOptions = [{ label: "All", value: "all" }];
-  ADMIN_GROUP_ORDER.forEach(group => {
-    if (list.some(p => adminGroupsOf(p).includes(group))) {
-      filterOptions.push({ label: group, value: group });
-    }
-  });
+  const content = document.createElement("div");
+  content.setAttribute("aria-live", "polite");
 
-  // 2. Build UI
-  const contentContainer = document.createElement("div");
-  contentContainer.className = "people-content-container";
-
-  function drawContent(activeFilter) {
-    contentContainer.innerHTML = "";
-    ADMIN_GROUP_ORDER.forEach(group => {
-      if (activeFilter !== "all" && activeFilter !== group) return;
-      const members = sortFeaturedFirst(
-        list.filter(p => adminGroupsOf(p).includes(group))
-      );
-      if (!members.length) return;
-
-      const section = document.createElement("section");
-      section.className = "people-group-section";
-      section.innerHTML = `<h2>${group}</h2>`;
-
-      const grid = document.createElement("div");
-      grid.className = "people-grid";
-
-      members.forEach(p => {
-        const isClickable = !!(p.profileUrl && p.profileUrl.trim());
-        const card = document.createElement(isClickable ? "a" : "div");
-        card.className = "person-card " + (isClickable ? "person-card--clickable" : "person-card--static");
-
-        if (isClickable) {
-          card.href = p.profileUrl;
-          card.target = "_blank";
-          card.rel = "noopener noreferrer";
-        }
-
-        card.innerHTML = `
-          <img src="${resolveImage(p)}" alt="${p.displayName}" onerror="this.onerror=null;this.src='${DEFAULT_PROFILE_IMAGE}'">
-          <h3>${p.displayName}</h3>
-          <p class="title">${p.admin.title}</p>
-          ${p.email ? `<a href="mailto:${p.email}" class="person-email">${p.email}</a>` : ""}
-        `;
-        grid.appendChild(card);
-      });
-
-      section.appendChild(grid);
-      contentContainer.appendChild(section);
+  function draw(active) {
+    content.innerHTML = "";
+    groups.forEach((name) => {
+      if (active !== "all" && active !== name) return;
+      const members = featuredFirst(list.filter((p) => adminGroupsOf(p).includes(name)));
+      const g = group(name);
+      g.appendChild(grid(members, (p) => p.admin.title));
+      content.appendChild(g);
     });
   }
 
-  const filterUI = buildFilterUI(filterOptions, drawContent);
-  container.appendChild(filterUI);
-  container.appendChild(contentContainer);
-  drawContent("all");
+  const options = [{ label: "All", value: "all" }, ...groups.map((g) => ({ label: g, value: g }))];
+  container.replaceChildren(buildFilterUI(options, draw), content);
+  draw("all");
 }
 
-/* ==========================================
-   FACULTY PAGE
-   ========================================== */
+/* ---------- Faculty page ---------- */
 function renderFacultyPage(container) {
-  const list = people.filter(p => p.pages.includes("faculty"));
+  const list = people.filter((p) => p.pages.includes("faculty"));
 
-  // 1. Build Options
-  const filterOptions = [{ label: "All Faculty", value: "all" }];
-  FACULTY_DEPTS.forEach(dept => {
-    filterOptions.push({ label: dept, value: dept });
-  });
+  const content = document.createElement("div");
+  content.setAttribute("aria-live", "polite");
 
-  // 2. Build UI
-  const contentContainer = document.createElement("div");
-  contentContainer.className = "people-content-container";
+  function draw(active) {
+    content.innerHTML = "";
+    FACULTY_DEPTS.forEach((dept) => {
+      if (active !== "all" && active !== dept) return;
 
-  function drawContent(activeFilter) {
-    contentContainer.innerHTML = "";
-    FACULTY_DEPTS.forEach(dept => {
-      if (activeFilter !== "all" && activeFilter !== dept) return;
-
-      ["full-time", "part-time"].forEach(type => {
-        const members = list.filter(
-          p => p.faculty.department === dept && p.faculty.type === type
-        );
+      // One heading per track, then full-time / part-time sub-groups
+      const g = group(dept);
+      ["full-time", "part-time"].forEach((type) => {
+        const members = list.filter((p) => p.faculty.department === dept && p.faculty.type === type);
         if (!members.length) return;
 
-        const section = document.createElement("section");
-        section.className = "people-group-section";
-
-        if (activeFilter === "all") {
-          section.innerHTML = `<h2>${dept}</h2>`;
-        }
-
         const sub = document.createElement("div");
-        sub.className = "faculty-subgroup";
-        sub.innerHTML = `<h3>${type === "full-time" ? "Full-Time" : "Part-Time"}</h3>`;
-
-        const grid = document.createElement("div");
-        grid.className = "people-grid";
-
-        members.forEach(p => {
-          const isClickable = !!(p.profileUrl && p.profileUrl.trim());
-          const card = document.createElement("div");
-          card.className = "person-card " + (isClickable ? "person-card--clickable" : "person-card--static");
-
-          const inner = `
-            <img src="${resolveImage(p)}" alt="${p.displayName}" onerror="this.onerror=null;this.src='${DEFAULT_PROFILE_IMAGE}'">
-            <h3>${p.displayName}</h3>
-          `;
-
-          card.innerHTML = `
-            ${isClickable
-              ? `<a href="${p.profileUrl}" class="person-card__link">${inner}</a>`
-              : `<div class="person-card__link person-card__link--static">${inner}</div>`
-            }
-            <p class="title">${p.faculty.title}</p>
-            ${p.research ? `<p class="research">${p.research}</p>` : ""}
-            ${p.email ? `<a href="mailto:${p.email}" class="person-email">${p.email}</a>` : ""}
-          `;
-          grid.appendChild(card);
-        });
-
-        sub.appendChild(grid);
-        section.appendChild(sub);
-        contentContainer.appendChild(section);
+        sub.className = "people-subgroup";
+        const h = document.createElement("h4");
+        h.textContent = type === "full-time" ? "Full-Time" : "Part-Time";
+        sub.append(h, grid(members, (p) => p.faculty.title));
+        g.appendChild(sub);
       });
+      if (g.children.length > 1) content.appendChild(g);
     });
   }
 
-  const filterUI = buildFilterUI(filterOptions, drawContent);
-  container.appendChild(filterUI);
-  container.appendChild(contentContainer);
-  drawContent("all");
+  const options = [{ label: "All Tracks", value: "all" }, ...FACULTY_DEPTS.map((d) => ({ label: d, value: d }))];
+  container.replaceChildren(buildFilterUI(options, draw), content);
+  draw("all");
 }
 
-/* ==========================================
-   INIT — scripts load with `defer`, so the DOM
-   is ready and people-data.js has already run.
-   ========================================== */
+/* ---------- Init (scripts load with `defer`: DOM and people-data.js are ready) ---------- */
 (function initPeopleDirectory() {
+  if (typeof people === "undefined") return;
+
   const adminContainer = document.getElementById("admin-container");
   if (adminContainer) renderAdminPage(adminContainer);
 

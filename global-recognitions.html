@@ -4,9 +4,9 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Global Recognition &amp; Partnerships | AUB Suliman S. Olayan School of Business</title>
-    <meta name="description"
-        content="OSB holds both AACSB and EQUIS accreditation — the Double Crown — plus the EFMD BSIS impact label, program-level recognition and global memberships." />
+    <title>Accreditations &amp; Rankings | AUB Suliman S. Olayan School of Business</title>
+    <meta name="description" content="OSB holds both AACSB and EQUIS accreditation, a distinction shared by fewer than 2% of business schools worldwide." />
+    <meta name="theme-color" content="#840132" />
     <link rel="icon" href="images/logos/favicon.ico" type="image/x-icon" />
 
     <!-- Fonts -->
@@ -15,10 +15,12 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" />
 
-    <!-- Styles: shared, then this page -->
+    <!-- Styles: shared first, then this page only -->
     <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/menu.css" />
     <link rel="stylesheet" href="css/global-recognitions.css" />
+
+    <!-- Lets CSS hide scroll-reveal content only when JavaScript can reveal it -->
+    <script>document.documentElement.classList.add("js");</script>
 
     <!-- Scripts -->
     <script defer src="js/main.js"></script>
@@ -27,47 +29,42 @@
 <body class="page-recognitions">
     <a class="skip-link" href="#main">Skip to main content</a>
 
-    <!-- ===== HEADER (identical on every page; active link is set by js/main.js) ===== -->
+    <!-- ===== HEADER (identical on every page; js/main.js marks the active link) ===== -->
     <header class="nav-main-header">
         <div class="nav-main-container">
             <div class="nav-logo">
                 <a href="https://www.aub.edu.lb/osb/Pages/default.aspx">
-                    <img src="images/logos/AUB+OSB-Merged-Logo-white.png" alt="AUB OSB Logo" />
+                    <img src="images/logos/AUB+OSB-Merged-Logo-white.png" alt="AUB Suliman S. Olayan School of Business" />
                 </a>
             </div>
 
             <nav class="nav-osb-links" aria-label="Main navigation">
                 <ul class="osb-nav">
-                    <li class="osb-nav-item"><a href="about-osb.html" id="about-osb-link">Overview</a></li>
+                    <li class="osb-nav-item"><a href="about-osb.html">Overview</a></li>
                     <li class="osb-nav-item has-submenu">
-                        <a href="governance.html" id="governance-link" aria-haspopup="true"
-                            aria-expanded="false">Leadership &amp; Governance</a>
+                        <a href="governance.html" aria-haspopup="true" aria-expanded="false">Leadership &amp; Governance</a>
                         <ul class="osb-submenu">
-                            <li><a href="meet-the-dean.html" id="meet-dean-link">Dean's Welcome</a></li>
-                            <li><a href="faculty.html" id="faculty-link">Faculty</a></li>
-                            <li><a href="administration.html" id="administration-link">Administration</a></li>
+                            <li><a href="meet-the-dean.html">Dean's Welcome</a></li>
+                            <li><a href="faculty.html">Faculty</a></li>
+                            <li><a href="administration.html">Administration</a></li>
                         </ul>
                     </li>
                     <li class="osb-nav-item has-submenu">
-                        <a href="history.html" id="history-link" aria-haspopup="true" aria-expanded="false">Our
-                            History</a>
+                        <a href="history.html" aria-haspopup="true" aria-expanded="false">Our History</a>
                         <ul class="osb-submenu">
-                            <li><a href="olayan-legacy.html" id="olayan-link">Suliman S. Olayan</a></li>
+                            <li><a href="olayan-legacy.html">Suliman S. Olayan</a></li>
                         </ul>
                     </li>
                     <li class="osb-nav-item has-submenu">
-                        <a href="global-recognitions.html" id="history-link" aria-haspopup="true" aria-expanded="false">
-                            Accreditations &amp; Rankings
-                        </a>
+                        <a href="global-recognitions.html" aria-haspopup="true" aria-expanded="false">Accreditations &amp; Rankings</a>
                         <ul class="osb-submenu">
-                            <li><a href="rankings.html" id="olayan-link">Programs Rankings</a></li>
-                            <li><a href="AACSB.html" id="olayan-link">AACSB</a></li>
-                            <li><a href="Equis.html" id="olayan-link">Equis</a></li>
+                            <li><a href="aacsb.html">AACSB Accreditation</a></li>
+                            <li><a href="equis.html">EQUIS Accreditation</a></li>
+                            <li><a href="rankings.html">Program Rankings</a></li>
                         </ul>
                     </li>
-                    <li class="osb-nav-item"><a href="strategic-plan.html" id="strategic-planning-link">Strategic
-                            Plan</a></li>
-                    <li class="osb-nav-item"><a href="work-at-osb.html" id="work-link">Work at OSB</a></li>
+                    <li class="osb-nav-item"><a href="strategic-plan.html">Strategic Plan</a></li>
+                    <li class="osb-nav-item"><a href="work-at-osb.html">Work at OSB</a></li>
                 </ul>
             </nav>
 
@@ -96,80 +93,50 @@
             </button>
             <nav aria-label="Mobile navigation">
                 <ul class="mobile-nav">
-                    <li><a class="mobile-nav-link" href="about-osb.html" id="mobile-about-osb-link">Overview</a></li>
+                    <li><a class="mobile-nav-link" href="about-osb.html">Overview</a></li>
                     <li class="has-submenu">
                         <div class="mobile-nav-row">
-                            <a class="mobile-nav-link" href="governance.html" id="mobile-governance-link">Leadership
-                                &amp; Governance</a>
-                            <button class="submenu-arrow" type="button"
-                                aria-label="Toggle Leadership &amp; Governance submenu" aria-expanded="false"
-                                aria-controls="mobile-governance-submenu">
-                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                                    aria-hidden="true">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </button>
+                            <a class="mobile-nav-link" href="governance.html">Leadership &amp; Governance</a>
+                            <button class="submenu-arrow" type="button" aria-label="Toggle Leadership &amp; Governance submenu"
+                                aria-expanded="false" aria-controls="mobile-sub-governance"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         </div>
-                        <ul class="mobile-submenu" id="mobile-governance-submenu">
-                            <li><a class="mobile-nav-link" href="meet-the-dean.html" id="mobile-meet-dean-link">Dean's
-                                    Welcome</a></li>
-                            <li><a class="mobile-nav-link" href="faculty.html" id="mobile-faculty-link">Faculty</a></li>
-                            <li><a class="mobile-nav-link" href="administration.html"
-                                    id="mobile-administration-link">Administration</a></li>
+                        <ul class="mobile-submenu" id="mobile-sub-governance">
+                            <li><a class="mobile-nav-link" href="meet-the-dean.html">Dean's Welcome</a></li>
+                            <li><a class="mobile-nav-link" href="faculty.html">Faculty</a></li>
+                            <li><a class="mobile-nav-link" href="administration.html">Administration</a></li>
                         </ul>
                     </li>
                     <li class="has-submenu">
                         <div class="mobile-nav-row">
-                            <a class="mobile-nav-link" href="history.html" id="mobile-history-link">Our History</a>
+                            <a class="mobile-nav-link" href="history.html">Our History</a>
                             <button class="submenu-arrow" type="button" aria-label="Toggle Our History submenu"
-                                aria-expanded="false" aria-controls="mobile-history-submenu">
-                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                                    aria-hidden="true">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </button>
+                                aria-expanded="false" aria-controls="mobile-sub-history"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         </div>
-                        <ul class="mobile-submenu" id="mobile-history-submenu">
-                            <li><a class="mobile-nav-link" href="olayan-legacy.html" id="mobile-olayan-link">Suliman S.
-                                    Olayan</a></li>
+                        <ul class="mobile-submenu" id="mobile-sub-history">
+                            <li><a class="mobile-nav-link" href="olayan-legacy.html">Suliman S. Olayan</a></li>
                         </ul>
                     </li>
                     <li class="has-submenu">
                         <div class="mobile-nav-row">
-                            <a class="mobile-nav-link" href="global-recognitions.html" id="mobile-recognitions-link">
-                                Accreditations &amp; Rankings
-                            </a>
-                            <button class="submenu-arrow" type="button" aria-label="Toggle Our History submenu"
-                                aria-expanded="false" aria-controls="mobile-history-submenu">
-                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                                    aria-hidden="true">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </button>
+                            <a class="mobile-nav-link" href="global-recognitions.html">Accreditations &amp; Rankings</a>
+                            <button class="submenu-arrow" type="button" aria-label="Toggle Accreditations &amp; Rankings submenu"
+                                aria-expanded="false" aria-controls="mobile-sub-global-recognitions"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
                         </div>
-                        <ul class="mobile-submenu" id="mobile-history-submenu">
-                            <li><a class="mobile-nav-link" href="rankings.html" id="program-ranking-link">
-                                    Programs Rankings
-                                </a></li>
-                            <li><a class="mobile-nav-link" href="AACSB.html" id="AACSB-link">
-                                    AACSB
-                                </a></li>
-                            <li><a class="mobile-nav-link" href="Equis.html" id="Equis-link">
-                                    Equis
-                                </a></li>
+                        <ul class="mobile-submenu" id="mobile-sub-global-recognitions">
+                            <li><a class="mobile-nav-link" href="aacsb.html">AACSB Accreditation</a></li>
+                            <li><a class="mobile-nav-link" href="equis.html">EQUIS Accreditation</a></li>
+                            <li><a class="mobile-nav-link" href="rankings.html">Program Rankings</a></li>
                         </ul>
                     </li>
-                    <li><a class="mobile-nav-link" href="strategic-plan.html"
-                            id="mobile-strategic-planning-link">Strategic Plan</a></li>
-                    <li><a class="mobile-nav-link" href="work-at-osb.html" id="mobile-work-link">Work at OSB</a></li>
+                    <li><a class="mobile-nav-link" href="strategic-plan.html">Strategic Plan</a></li>
+                    <li><a class="mobile-nav-link" href="work-at-osb.html">Work at OSB</a></li>
                 </ul>
             </nav>
         </div>
     </div>
 
     <main id="main">
-        <!-- HERO -->
-        <!-- HERO: inner-page style + accreditation logos panel -->
+                <!-- HERO: inner-page style + accreditation logos panel -->
         <section class="inner-hero inner-hero--with-logos theme-dark">
             <div class="inner-hero__background" aria-hidden="true">
                 <img class="inner-hero__image" src="images/AUB-OSB-Inner-View-banner.jpg" alt=""
@@ -179,26 +146,28 @@
             <div class="container inner-hero__container">
                 <!-- LEFT: breadcrumb + title -->
                 <div>
-                    <nav aria-label="Breadcrumb" class="inner-breadcrumb">
+                    <nav class="inner-breadcrumb" aria-label="Breadcrumb">
                         <a href="about-osb.html">About OSB</a>
                         <span aria-hidden="true">/</span>
                         <span aria-current="page">Accreditations &amp; Rankings</span>
                     </nav>
                     <div class="inner-hero__content">
                         <h1>Two Crowns. One Standard of Excellence.</h1>
+                        <p>The accreditations, labels, memberships and rankings that hold OSB to an international
+                            standard.</p>
                     </div>
                 </div>
 
                 <!-- RIGHT: accreditation logos panel -->
-                <aside class="inner-hero__logo-panel" aria-label="Accreditations held">
-                    <ul class="inner-hero__badges">
+                <aside class="hero-logos" aria-label="Accreditations held">
+                    <ul class="hero-logos__list">
                         <li>
-                            <img class="logo-ph" src="images/logos/external/logo-aacsb-white.png" alt="AACSB Accredited"
-                                width="240" height="120" loading="lazy" />
+                            <img class="logo-img" src="images/logos/external/logo-aacsb-white.png" alt="AACSB Accredited"
+                                width="240" height="120" />
                         </li>
                         <li>
-                            <img class="logo-ph" src="images/logos/external/logo-equis-white.png" alt="EQUIS Accredited"
-                                width="240" height="120" loading="lazy" />
+                            <img class="logo-img" src="images/logos/external/logo-equis-white.png" alt="EQUIS Accredited"
+                                width="240" height="120" />
                         </li>
                     </ul>
                 </aside>
@@ -206,13 +175,13 @@
         </section>
 
         <!-- GLOBAL RECOGNITION & PARTNERSHIPS — standalone intro below hero -->
-        <section class="gr-intro" id="global-recognition">
+        <section id="global-recognition">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">Global Recognition &amp; Partnerships</span>
                     <h2>A Distinction Shared by Fewer Than 2% of Business Schools</h2>
                 </div>
-                <div class="gr-intro__body reveal reveal-delay-1">
+                <div class="lead reveal reveal-delay-1">
                     <p>The Suliman S. Olayan School of Business holds both AACSB and EQUIS accreditation — the “Double
                         Crown” — a distinction shared by fewer than 2% of business schools worldwide.</p>
                 </div>
@@ -220,25 +189,25 @@
         </section>
 
         <!-- AT A GLANCE -->
-        <section class="gr-highlights" aria-labelledby="highlights-title">
+        <section class="highlights" aria-labelledby="highlights-title">
             <div class="container">
-                <h2 class="gr-highlights__title" id="highlights-title">OSB at a glance</h2>
-                <ul class="gr-highlights__list reveal">
-                    <li class="gr-highlight">
-                        <span class="gr-highlight__value">&lt;2%</span>
-                        <div class="gr-highlight__text">
+                <h2 class="sr-only" id="highlights-title">OSB at a glance</h2>
+                <ul class="highlights__list reveal">
+                    <li class="highlight">
+                        <span class="highlight__value">&lt;2%</span>
+                        <div class="highlight__text">
                             <strong>of business schools worldwide hold both AACSB and EQUIS</strong>
                         </div>
                     </li>
-                    <li class="gr-highlight">
-                        <span class="gr-highlight__value">1st</span>
-                        <div class="gr-highlight__text">
+                    <li class="highlight">
+                        <span class="highlight__value">1st</span>
+                        <div class="highlight__text">
                             <strong>business school in Lebanon to earn AACSB (2009) and EQUIS (2026)</strong>
                         </div>
                     </li>
-                    <li class="gr-highlight">
-                        <span class="gr-highlight__value">17 yrs</span>
-                        <div class="gr-highlight__text">
+                    <li class="highlight">
+                        <span class="highlight__value">17 yrs</span>
+                        <div class="highlight__text">
                             <strong>of continuous AACSB accreditation, through three reaffirmations</strong>
                         </div>
                     </li>
@@ -247,7 +216,7 @@
         </section>
 
         <!-- SCHOOL ACCREDITATIONS -->
-        <section class="gr-school-accreditations section--muted" id="accreditations">
+        <section class="section--muted" id="accreditations">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">School Accreditations</span>
@@ -257,17 +226,17 @@
                         most respected marks in business education.</p>
                 </div>
 
-                <div class="gr-acc-stack">
+                <div class="stack">
                     <!-- AACSB -->
-                    <article class="gr-acc-row reveal">
-                        <div class="gr-acc-row__logo">
-                            <img src="images/logos/external/logo-aacsb.png" alt="AACSB Accredited" class="logo-ph"
+                    <article class="logo-card logo-card--row reveal">
+                        <div class="logo-card__logo">
+                            <img src="images/logos/external/logo-aacsb.png" alt="AACSB Accredited" class="logo-img"
                                 loading="lazy" />
                         </div>
-                        <div class="gr-acc-row__content">
-                            <span class="gr-acc-row__tag">Since 2009 · First in Lebanon</span>
-                            <h3 class="gr-acc-row__title">AACSB International</h3>
-                            <p class="gr-acc-row__text">
+                        <div class="logo-card__body">
+                            <span class="label">Since 2009 · First in Lebanon</span>
+                            <h3 class="card__title">AACSB International</h3>
+                            <p class="card__text">
                                 Founded in 1916, the Association to Advance Collegiate Schools of Business is the
                                 world’s longest-standing business school accreditor, held by fewer than 6% of business
                                 schools worldwide. In 2009, OSB became the first business school in Lebanon — and the
@@ -275,7 +244,7 @@
                                 through three reaffirmations, including 2019, as Lebanon entered its deepest economic
                                 crisis. The standard did not change.
                             </p>
-                            <dl class="gr-acc-row__facts">
+                            <dl class="facts">
                                 <div>
                                     <dt>First earned</dt>
                                     <dd>2009</dd>
@@ -289,28 +258,28 @@
                                     <dd>Beirut &amp; Paphos campuses</dd>
                                 </div>
                             </dl>
-                            <a class="btn btn-primary" href="AACSB.html">
+                            <a class="btn btn-primary" href="aacsb.html">
                                 Explore AACSB at OSB →</a>
                         </div>
                     </article>
 
                     <!-- EQUIS -->
-                    <article class="gr-acc-row reveal reveal-delay-1">
-                        <div class="gr-acc-row__logo">
-                            <img src="images/logos/external/logo-equis.png" alt="EFMD EQUIS Accredited" class="logo-ph"
+                    <article class="logo-card logo-card--row reveal reveal-delay-1">
+                        <div class="logo-card__logo">
+                            <img src="images/logos/external/logo-equis.png" alt="EFMD EQUIS Accredited" class="logo-img"
                                 loading="lazy" />
                         </div>
-                        <div class="gr-acc-row__content">
-                            <span class="gr-acc-row__tag">Since 2026 · First in Lebanon &amp; Cyprus</span>
-                            <h3 class="gr-acc-row__title">EQUIS · EFMD</h3>
-                            <p class="gr-acc-row__text">
+                        <div class="logo-card__body">
+                            <span class="label">Since 2026 · First in Lebanon &amp; Cyprus</span>
+                            <h3 class="card__title">EQUIS · EFMD</h3>
+                            <p class="card__text">
                                 The EFMD Quality Improvement System is Europe’s leading mark of excellence for business
                                 schools, assessing strategy and governance, programs, faculty and research,
                                 internationalization, corporate connections, ethics and sustainability, resources, and
                                 impact. In 2026, business education at AUB became the first in Lebanon — and the first
                                 in Cyprus, through AUB Mediterraneo — to earn it.
                             </p>
-                            <dl class="gr-acc-row__facts">
+                            <dl class="facts">
                                 <div>
                                     <dt>First earned</dt>
                                     <dd>2026</dd>
@@ -329,86 +298,89 @@
         </section>
 
         <!-- THE JOURNEY -->
-        <section class="gr-journey" id="journey">
+        <section id="journey">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">The Journey</span>
                     <h2>Seventeen Years. One Continuous Commitment.</h2>
+                    <p>Every accreditation, reaffirmation and label since 2009.</p>
                 </div>
 
-                <ol class="gr-timeline reveal">
-                    <li class="gr-timeline__item gr-timeline__item--earned">
-                        <span class="gr-timeline__year">2009</span>
-                        <span class="gr-timeline__marker" aria-hidden="true"><span
-                                class="gr-timeline__dot"></span></span>
-                        <p class="gr-timeline__text">AACSB earned — first in Lebanon, 100th outside the US</p>
+                <ol class="milestones reveal">
+                    <li class="milestones__item milestones__item--earned">
+                        <span class="milestones__year">2009</span>
+                        <span class="milestones__marker" aria-hidden="true"><span
+                                class="milestones__dot"></span></span>
+                        <p class="milestones__text">AACSB earned — first in Lebanon, 100th outside the US</p>
                     </li>
-                    <li class="gr-timeline__item gr-timeline__item--renewed">
-                        <span class="gr-timeline__year">2014</span>
-                        <span class="gr-timeline__marker" aria-hidden="true"><span
-                                class="gr-timeline__dot"></span></span>
-                        <p class="gr-timeline__text">AACSB reaffirmed</p>
+                    <li class="milestones__item">
+                        <span class="milestones__year">2014</span>
+                        <span class="milestones__marker" aria-hidden="true"><span
+                                class="milestones__dot"></span></span>
+                        <p class="milestones__text">AACSB reaffirmed</p>
                     </li>
-                    <li class="gr-timeline__item gr-timeline__item--renewed">
-                        <span class="gr-timeline__year">2019</span>
-                        <span class="gr-timeline__marker" aria-hidden="true"><span
-                                class="gr-timeline__dot"></span></span>
-                        <p class="gr-timeline__text">AACSB reaffirmed through the economic crisis</p>
+                    <li class="milestones__item">
+                        <span class="milestones__year">2019</span>
+                        <span class="milestones__marker" aria-hidden="true"><span
+                                class="milestones__dot"></span></span>
+                        <p class="milestones__text">AACSB reaffirmed through the economic crisis</p>
                     </li>
-                    <li class="gr-timeline__item gr-timeline__item--renewed">
-                        <span class="gr-timeline__year">2024</span>
-                        <span class="gr-timeline__marker" aria-hidden="true"><span
-                                class="gr-timeline__dot"></span></span>
-                        <p class="gr-timeline__text">EFMD BSIS impact label earned</p>
+                    <li class="milestones__item">
+                        <span class="milestones__year">2024</span>
+                        <span class="milestones__marker" aria-hidden="true"><span
+                                class="milestones__dot"></span></span>
+                        <p class="milestones__text">EFMD BSIS impact label earned</p>
                     </li>
-                    <li class="gr-timeline__item gr-timeline__item--renewed">
-                        <span class="gr-timeline__year">2025</span>
-                        <span class="gr-timeline__marker" aria-hidden="true"><span
-                                class="gr-timeline__dot"></span></span>
-                        <p class="gr-timeline__text">AACSB reaffirmed &amp; extended to Paphos</p>
+                    <li class="milestones__item">
+                        <span class="milestones__year">2025</span>
+                        <span class="milestones__marker" aria-hidden="true"><span
+                                class="milestones__dot"></span></span>
+                        <p class="milestones__text">AACSB reaffirmed &amp; extended to Paphos</p>
                     </li>
-                    <li class="gr-timeline__item gr-timeline__item--earned">
-                        <span class="gr-timeline__year">2026</span>
-                        <span class="gr-timeline__marker" aria-hidden="true"><span
-                                class="gr-timeline__dot"></span></span>
-                        <p class="gr-timeline__text">EQUIS earned — the Double Crown</p>
+                    <li class="milestones__item milestones__item--earned">
+                        <span class="milestones__year">2026</span>
+                        <span class="milestones__marker" aria-hidden="true"><span
+                                class="milestones__dot"></span></span>
+                        <p class="milestones__text">EQUIS earned — the Double Crown</p>
                     </li>
-                    <li class="gr-timeline__item gr-timeline__item--future">
-                        <span class="gr-timeline__year">Beyond 2026</span>
-                        <span class="gr-timeline__marker" aria-hidden="true"><span
-                                class="gr-timeline__dot"></span></span>
-                        <p class="gr-timeline__text">Continued improvement, renewed peer review, and progress toward
+                    <li class="milestones__item milestones__item--future">
+                        <span class="milestones__year">Beyond 2026</span>
+                        <span class="milestones__marker" aria-hidden="true"><span
+                                class="milestones__dot"></span></span>
+                        <p class="milestones__text">Continued improvement, renewed peer review, and progress toward
                             future milestones</p>
                     </li>
                 </ol>
 
-                <ul class="gr-timeline__key" aria-label="Key">
-                    <li><span class="gr-timeline__swatch gr-timeline__swatch--earned"
+                <ul class="milestones__key" aria-label="Key">
+                    <li><span class="milestones__swatch milestones__swatch--earned"
                             aria-hidden="true"></span>Accreditation earned</li>
-                    <li><span class="gr-timeline__swatch gr-timeline__swatch--renewed"
+                    <li><span class="milestones__swatch"
                             aria-hidden="true"></span>Reaffirmation or label</li>
                 </ul>
             </div>
         </section>
 
         <!-- EXCELLENCE LABELS -->
-        <section class="gr-excellence section--muted" id="impact-label">
+        <section class="section--muted" id="impact-label">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">Excellence Labels</span>
                     <h2>Measured Impact</h2>
+                    <p>Beyond accreditation, EFMD's impact label measures what the school contributes to its
+                        economy and society.</p>
                 </div>
 
                 <!-- BSIS -->
-                <article class="gr-label-card gr-label-card--wide reveal">
-                    <div class="gr-label-card__logo">
-                        <img src="images/logos/external/logo-bsis.png" alt="EFMD BSIS label" class="logo-ph"
+                <article class="logo-card logo-card--row reveal">
+                    <div class="logo-card__logo">
+                        <img src="images/logos/external/logo-bsis.png" alt="EFMD BSIS label" class="logo-img"
                             loading="lazy" />
                     </div>
-                    <div class="gr-label-card__body">
-                        <span class="gr-label-card__tag">EFMD Impact Label · 2024 · First in Lebanon</span>
-                        <h3 class="gr-label-card__title">BSIS</h3>
-                        <p class="gr-label-card__text">
+                    <div class="logo-card__body">
+                        <span class="label">EFMD Impact Label · 2024 · First in Lebanon</span>
+                        <h3 class="card__title">BSIS</h3>
+                        <p class="card__text">
                             The Business School Impact System assesses more than 130 indicators across seven dimensions
                             of impact. OSB’s review recognized its contributions to finance, education, business
                             development, intellectual output, regional integration, societal impact, and reputation —
@@ -418,15 +390,14 @@
                             to receive the label, and AUB Mediterraneo’s Faculty of Business the first in Cyprus.
                         </p>
                         <a class="btn btn-primary"
-                            href="https://www.aub.edu.lb/osb/news/Pages/OSB-Receives-BSIS-Label.aspx" target="_blank"
-                            rel="noopener noreferrer">Read the BSIS story →</a>
+                            href="https://www.aub.edu.lb/osb/news/Pages/OSB-Receives-BSIS-Label.aspx" target="_blank" rel="noopener noreferrer">Read the BSIS story ↗</a>
                     </div>
                 </article>
             </div>
         </section>
 
         <!-- PROGRAM ACCREDITATIONS & ALIGNMENTS -->
-        <section class="gr-program-labels" id="program-recognition">
+        <section id="program-recognition">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">Program Accreditations &amp; Alignments</span>
@@ -436,73 +407,72 @@
                     </p>
                 </div>
 
-                <div class="gr-label-grid">
+                <div class="grid grid--2">
                     <!-- ACCA -->
-                    <article class="gr-label-card reveal">
-                        <div class="gr-label-card__logo">
+                    <article class="card card--hover reveal">
+                        <div class="card__logo">
                             <img src="images/logos/external/logo-acca.png" alt="ACCA Accredited Programme"
-                                class="logo-ph" loading="lazy" />
+                                class="logo-img" loading="lazy" />
                         </div>
-                        <span class="gr-label-card__tag">Accounting · Full Accreditation</span>
-                        <h3 class="gr-label-card__title">ACCA</h3>
-                        <p class="gr-label-card__text">
+                        <span class="tag">Accounting · Full Accreditation</span>
+                        <h3 class="card__title">ACCA</h3>
+                        <p class="card__text">
                             The Association of Chartered Certified Accountants has fully accredited AUB’s accounting
                             program, strengthening the pathway from OSB classrooms into the global finance profession.
                         </p>
-                        <a class="btn btn-primary" href="https://www.accaglobal.com/" target="_blank"
-                            rel="noopener noreferrer">Learn more →</a>
+                        <a class="btn btn-primary" href="https://www.accaglobal.com/" target="_blank" rel="noopener noreferrer">Learn more ↗</a>
                     </article>
 
                     <!-- SHRM -->
-                    <article class="gr-label-card reveal reveal-delay-1">
-                        <div class="gr-label-card__logo">
+                    <article class="card card--hover reveal reveal-delay-1">
+                        <div class="card__logo">
                             <img src="images/logos/external/logo-shrm.png" alt="SHRM Academically Aligned"
-                                class="logo-ph" loading="lazy" />
+                                class="logo-img" loading="lazy" />
                         </div>
-                        <span class="gr-label-card__tag">Master’s in HR Management · Aligned through 2028</span>
-                        <h3 class="gr-label-card__title">SHRM</h3>
-                        <p class="gr-label-card__text">
+                        <span class="tag">Master’s in HR Management · Aligned through 2028</span>
+                        <h3 class="card__title">SHRM</h3>
+                        <p class="card__text">
                             The Society for Human Resource Management recognizes that the MHRM program fully aligns
                             with SHRM’s HR Curriculum Guidebook and Templates — the benchmark for HR education
                             worldwide.
                         </p>
-                        <a class="btn btn-primary" href="https://www.shrm.org/" target="_blank"
-                            rel="noopener noreferrer">Learn more →</a>
+                        <a class="btn btn-primary" href="https://www.shrm.org/" target="_blank" rel="noopener noreferrer">Learn more ↗</a>
                     </article>
                 </div>
             </div>
         </section>
 
         <!-- WHY IT MATTERS -->
-        <section class="gr-audience section--muted" id="why-it-matters">
+        <section class="section--muted" id="why-it-matters">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">Why It Matters</span>
                     <h2>What Accreditation Means for You</h2>
+                    <p>Independent quality assurance, whichever way you are connected to OSB.</p>
                 </div>
-                <div class="gr-audience__grid">
-                    <article class="gr-audience-card reveal">
-                        <span class="gr-audience-card__num" aria-hidden="true">01</span>
+                <div class="grid grid--4">
+                    <article class="card card--accent reveal">
+                        <span class="card__num" aria-hidden="true">01</span>
                         <h3>Students &amp; Parents</h3>
                         <p>Your degree comes from a school independently reviewed against the standards of the leading
                             schools in Europe and North America — its curriculum, faculty, and learning outcomes checked
                             by international peers.</p>
                     </article>
-                    <article class="gr-audience-card reveal reveal-delay-1">
-                        <span class="gr-audience-card__num" aria-hidden="true">02</span>
+                    <article class="card card--accent reveal reveal-delay-1">
+                        <span class="card__num" aria-hidden="true">02</span>
                         <h3>Faculty &amp; Researchers</h3>
                         <p>Double Crown accreditation independently recognizes the environment in which you teach and
                             research — and strengthens international collaborations, funding applications, and the reach
                             of your scholarship.</p>
                     </article>
-                    <article class="gr-audience-card reveal reveal-delay-2">
-                        <span class="gr-audience-card__num" aria-hidden="true">03</span>
+                    <article class="card card--accent reveal reveal-delay-2">
+                        <span class="card__num" aria-hidden="true">03</span>
                         <h3>Employers &amp; Partners</h3>
                         <p>Graduates arrive from a school held to the same bar as the world’s leading institutions. Hire
                             and partner with confidence.</p>
                     </article>
-                    <article class="gr-audience-card reveal reveal-delay-3">
-                        <span class="gr-audience-card__num" aria-hidden="true">04</span>
+                    <article class="card card--accent reveal reveal-delay-3">
+                        <span class="card__num" aria-hidden="true">04</span>
                         <h3>Alumni</h3>
                         <p>Every recognition the school earns strengthens the name on your degree — wherever in the
                             world you carry it.</p>
@@ -512,20 +482,24 @@
         </section>
 
         <!-- NOT A FINISH LINE -->
-        <section class="gr-commitment theme-dark">
-            <div class="container gr-commitment__inner reveal">
-                <span class="eyebrow gr-commitment__eyebrow">The Standard We Hold Ourselves To</span>
-                <h2 class="gr-commitment__title">Accreditation Is Not a Finish Line</h2>
-                <p class="gr-commitment__text">Accreditation is a continuing commitment—not a one-time achievement.
+        <section class="band-brand theme-dark">
+            <div class="container">
+                <div class="section-header section-header--center reveal">
+                    <span class="eyebrow">The Standard We Hold Ourselves To</span>
+                    <h2>Accreditation Is Not a Finish Line</h2>
+                    <p>Accreditation is a continuing commitment—not a one-time achievement.
                     Through ongoing self-assessment, external peer review, and evidence-based improvement, OSB
                     strengthens its teaching, research, engagement, and impact. The school’s strategic plan guides what
                     comes next.</p>
-                <a class="btn btn-primary" href="strategic-plan.html">Explore the OSB Strategic Plan 2029 →</a>
+                </div>
+                <div class="section-actions section-actions--center reveal">
+                    <a class="btn btn-primary" href="strategic-plan.html">Explore the OSB Strategic Plan 2029 →</a>
+                </div>
             </div>
         </section>
 
         <!-- PARTNERSHIPS & MEMBERSHIPS -->
-        <section class="gr-network section--muted" id="memberships">
+        <section class="section--muted" id="memberships">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">Partnerships &amp; Memberships</span>
@@ -533,139 +507,140 @@
                     <p>OSB participates in the networks that shape business education worldwide — and was the first in
                         Lebanon or the region to join several of them.</p>
                 </div>
-                <ul class="gr-network__grid">
-                    <li class="gr-network-card reveal reveal-delay-1">
-                        <div class="gr-logo-panel"><img class="logo-ph" src="images/logos/external/logo-aacsb.png"
+                <ul class="grid grid--3">
+                    <li class="network-card reveal reveal-delay-1">
+                        <div class="network-card__logo"><img class="logo-img" src="images/logos/external/logo-aacsb.png"
                                 alt="AACSB International logo" width="240" height="120" loading="lazy" /></div>
-                        <div class="gr-network-card__body">
-                            <h3 class="gr-network-card__title">AACSB International</h3>
-                            <p class="gr-network-card__sub">Accredited member since 2009</p>
+                        <div>
+                            <h3>AACSB International</h3>
+                            <p>Accredited member since 2009</p>
                         </div>
                     </li>
-                    <li class="gr-network-card reveal reveal-delay-2">
-                        <div class="gr-logo-panel"><img class="logo-ph" src="images/logos/external/logo-efmd.png"
+                    <li class="network-card reveal reveal-delay-2">
+                        <div class="network-card__logo"><img class="logo-img" src="images/logos/external/logo-efmd.png"
                                 alt="EFMD logo" width="240" height="120" loading="lazy" /></div>
-                        <div class="gr-network-card__body">
-                            <h3 class="gr-network-card__title">EFMD</h3>
-                            <p class="gr-network-card__sub">Global network behind EQUIS &amp; BSIS</p>
+                        <div>
+                            <h3>EFMD</h3>
+                            <p>Global network behind EQUIS &amp; BSIS</p>
                         </div>
                     </li>
-                    <li class="gr-network-card reveal reveal-delay-3">
-                        <div class="gr-logo-panel"><img class="logo-ph" src="images/logos/external/logo-rrbm.png"
+                    <li class="network-card reveal reveal-delay-3">
+                        <div class="network-card__logo"><img class="logo-img" src="images/logos/external/logo-rrbm.png"
                                 alt="RRBM — Responsible Research in Business and Management" width="240" height="120"
                                 loading="lazy" /></div>
-                        <div class="gr-network-card__body">
-                            <h3 class="gr-network-card__title">RRBM</h3>
-                            <p class="gr-network-card__sub">Partner School — 2nd in MENA</p>
+                        <div>
+                            <h3>RRBM</h3>
+                            <p>Partner School — 2nd in MENA</p>
                         </div>
                     </li>
-                    <li class="gr-network-card reveal reveal-delay-1">
-                        <div class="gr-logo-panel"><img class="logo-ph" src="images/logos/external/logo-gmac.png"
+                    <li class="network-card reveal reveal-delay-1">
+                        <div class="network-card__logo"><img class="logo-img" src="images/logos/external/logo-gmac.png"
                                 alt="GMAC logo" width="240" height="120" loading="lazy" /></div>
-                        <div class="gr-network-card__body">
-                            <h3 class="gr-network-card__title">GMAC</h3>
-                            <p class="gr-network-card__sub">Graduate Management Admission Council</p>
+                        <div>
+                            <h3>GMAC</h3>
+                            <p>Graduate Management Admission Council</p>
                         </div>
                     </li>
-                    <li class="gr-network-card reveal reveal-delay-2">
-                        <div class="gr-logo-panel"><img class="logo-ph" src="images/logos/external/logo-prme.png"
+                    <li class="network-card reveal reveal-delay-2">
+                        <div class="network-card__logo"><img class="logo-img" src="images/logos/external/logo-prme.png"
                                 alt="PRME logo" width="240" height="120" loading="lazy" /></div>
-                        <div class="gr-network-card__body">
-                            <h3 class="gr-network-card__title">PRME</h3>
-                            <p class="gr-network-card__sub">UN Principles for Responsible Management Education</p>
+                        <div>
+                            <h3>PRME</h3>
+                            <p>UN Principles for Responsible Management Education</p>
                         </div>
                     </li>
-                    <li class="gr-network-card reveal reveal-delay-3">
-                        <div class="gr-logo-panel"><img class="logo-ph" src="images/logos/external/logo-cfa.png"
+                    <li class="network-card reveal reveal-delay-3">
+                        <div class="network-card__logo"><img class="logo-img" src="images/logos/external/logo-cfa.png"
                                 alt="CFA Institute logo" width="240" height="120" loading="lazy" /></div>
-                        <div class="gr-network-card__body">
-                            <h3 class="gr-network-card__title">CFA Institute</h3>
-                            <p class="gr-network-card__sub">First CFA Institute partner in the region</p>
+                        <div>
+                            <h3>CFA Institute</h3>
+                            <p>First CFA Institute partner in the region</p>
                         </div>
                     </li>
-                    <li class="gr-network-card reveal reveal-delay-1">
-                        <div class="gr-logo-panel"><img class="logo-ph" src="images/logos/external/logo-gbsn.png"
+                    <li class="network-card reveal reveal-delay-1">
+                        <div class="network-card__logo"><img class="logo-img" src="images/logos/external/logo-gbsn.png"
                                 alt="GBSN logo" width="240" height="120" loading="lazy" /></div>
-                        <div class="gr-network-card__body">
-                            <h3 class="gr-network-card__title">GBSN</h3>
-                            <p class="gr-network-card__sub">First member in Lebanon</p>
+                        <div>
+                            <h3>GBSN</h3>
+                            <p>First member in Lebanon</p>
                         </div>
                     </li>
-                    <li class="gr-network-card reveal reveal-delay-2">
-                        <div class="gr-logo-panel"><img class="logo-ph" src="images/logos/external/logo-bga.png"
+                    <li class="network-card reveal reveal-delay-2">
+                        <div class="network-card__logo"><img class="logo-img" src="images/logos/external/logo-bga.png"
                                 alt="Official Business Graduates Association (BGA) logo" width="240" height="120"
                                 loading="lazy" /></div>
-                        <div class="gr-network-card__body">
-                            <h3 class="gr-network-card__title">Business Graduates Association</h3>
-                            <p class="gr-network-card__sub">Quality &amp; responsible management network</p>
+                        <div>
+                            <h3>Business Graduates Association</h3>
+                            <p>Quality &amp; responsible management network</p>
                         </div>
                     </li>
-                    <li class="gr-network-card reveal reveal-delay-3">
-                        <div class="gr-logo-panel"><img class="logo-ph" src="images/logos/external/logo-mebas.png"
+                    <li class="network-card reveal reveal-delay-3">
+                        <div class="network-card__logo"><img class="logo-img" src="images/logos/external/logo-mebas.png"
                                 alt="MEBAS — MENA Business Schools Alliance for Sustainability logo" width="240"
                                 height="120" loading="lazy" /></div>
-                        <div class="gr-network-card__body">
-                            <h3 class="gr-network-card__title">MEBAS</h3>
-                            <p class="gr-network-card__sub">Co-founder · MENA Business Schools Alliance for
+                        <div>
+                            <h3>MEBAS</h3>
+                            <p>Co-founder · MENA Business Schools Alliance for
                                 Sustainability</p>
                         </div>
                     </li>
                 </ul>
-                <div class="gr-network__more reveal">
-                    <a class="btn btn-primary" target="_blank"
-                        href="https://www.aub.edu.lb/osb/about/Pages/OSB-PartMem.aspx">
-                        All partnerships &amp; memberships →</a>
+                <div class="section-actions reveal">
+                    <a class="btn btn-primary"
+                        href="https://www.aub.edu.lb/osb/about/Pages/OSB-PartMem.aspx" target="_blank" rel="noopener noreferrer">
+                        All Partnerships &amp; Memberships ↗</a>
                 </div>
             </div>
         </section>
 
         <!-- RECOGNITIONS -->
-        <section class="gr-recognitions" id="recognitions">
+        <section id="recognitions">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="eyebrow">Recognitions</span>
                     <h2>Recognized for Innovation and Impact</h2>
+                    <p>OSB people and projects featured in AACSB's global member spotlights.</p>
                 </div>
-                <div class="gr-recognition__grid">
-                    <article class="gr-recognition-card reveal">
-                        <span class="gr-recognition-card__year">2024</span>
-                        <span class="gr-recognition-card__org">AACSB</span>
-                        <h3 class="gr-recognition-card__title">Innovations That Inspire</h3>
-                        <p class="gr-recognition-card__text">“The Researcher,” the television show created and hosted by
+                <div class="grid grid--2">
+                    <article class="card card--hover reveal">
+                        <span class="card__num">2024</span>
+                        <span class="label">AACSB</span>
+                        <h3 class="card__title">Innovations That Inspire</h3>
+                        <p class="card__text">“The Researcher,” the television show created and hosted by
                             Associate Professor Imad Bou-Hamad, recognized for bringing academic research to the broader
                             public across health, business, AI, and economics.</p>
-                        <a class="text-link" href="https://www.aacsb.edu/about-us/advocacy/member-spotlight/innovations-that-inspire/2024/american-university-of-beirut">Read AACSB recognition →</a>
+                        <a class="text-link" href="https://www.aacsb.edu/about-us/advocacy/member-spotlight/innovations-that-inspire/2024/american-university-of-beirut" target="_blank" rel="noopener noreferrer">Read the AACSB feature ↗</a>
                     </article>
-                    <article class="gr-recognition-card reveal reveal-delay-1">
-                        <span class="gr-recognition-card__year">2021</span>
-                        <span class="gr-recognition-card__org">AACSB</span>
-                        <h3 class="gr-recognition-card__title">Innovations That Inspire</h3>
-                        <p class="gr-recognition-card__text">The Khaddit Beirut SME Impact Initiative, named among 24
+                    <article class="card card--hover reveal reveal-delay-1">
+                        <span class="card__num">2021</span>
+                        <span class="label">AACSB</span>
+                        <h3 class="card__title">Innovations That Inspire</h3>
+                        <p class="card__text">The Khaddit Beirut SME Impact Initiative, named among 24
                             highlighted innovations across AACSB’s global network.</p>
-                        <a class="text-link" href="https://www.aacsb.edu/about-us/advocacy/member-spotlight/innovations-that-inspire/2021/american-university-of-beirut">Read AACSB recognition →</a>
+                        <a class="text-link" href="https://www.aacsb.edu/about-us/advocacy/member-spotlight/innovations-that-inspire/2021/american-university-of-beirut" target="_blank" rel="noopener noreferrer">Read the AACSB feature ↗</a>
                     </article>
-                    <article class="gr-recognition-card reveal reveal-delay-2">
-                        <span class="gr-recognition-card__year">2020</span>
-                        <span class="gr-recognition-card__org">AACSB</span>
-                        <h3 class="gr-recognition-card__title">Innovations That Inspire</h3>
-                        <p class="gr-recognition-card__text">The Business in Conflict Areas Research Group (BICAR),
+                    <article class="card card--hover reveal reveal-delay-2">
+                        <span class="card__num">2020</span>
+                        <span class="label">AACSB</span>
+                        <h3 class="card__title">Innovations That Inspire</h3>
+                        <p class="card__text">The Business in Conflict Areas Research Group (BICAR),
                             recognized for its work in poverty reduction, peacebuilding, and humanitarian efforts.</p>
-                        <a class="text-link" href="https://www.aacsb.edu/about-us/advocacy/member-spotlight/innovations-that-inspire/2020/american-university-of-beirut">Read AACSB recognition →</a>
+                        <a class="text-link" href="https://www.aacsb.edu/about-us/advocacy/member-spotlight/innovations-that-inspire/2020/american-university-of-beirut" target="_blank" rel="noopener noreferrer">Read the AACSB feature ↗</a>
                     </article>
-                    <article class="gr-recognition-card reveal reveal-delay-3">
-                        <span class="gr-recognition-card__year">2019</span>
-                        <span class="gr-recognition-card__org">AACSB</span>
-                        <h3 class="gr-recognition-card__title">Influential Leaders</h3>
-                        <p class="gr-recognition-card__text">OSB graduate Karim Baalbaki, recognized for lasting impact
+                    <article class="card card--hover reveal reveal-delay-3">
+                        <span class="card__num">2019</span>
+                        <span class="label">AACSB</span>
+                        <h3 class="card__title">Influential Leaders</h3>
+                        <p class="card__text">OSB graduate Karim Baalbaki, recognized for lasting impact
                             in his community, his industry, and around the world.</p>
-                        <a class="text-link" href="https://www.aacsb.edu/about-us/advocacy/member-spotlight/influential-leaders/2019/karim-baalbaki">Read AACSB recognition →</a>
+                        <a class="text-link" href="https://www.aacsb.edu/about-us/advocacy/member-spotlight/influential-leaders/2019/karim-baalbaki" target="_blank" rel="noopener noreferrer">Read the AACSB feature ↗</a>
                     </article>
                 </div>
             </div>
         </section>
 
         <!-- RANKINGS CTA -->
-        <section class="cta-band cta-band--muted">
+        <section class="cta-band cta-band--muted" id="rankings">
             <div class="container cta-band__inner">
                 <div>
                     <span class="eyebrow">Rankings</span>
@@ -685,8 +660,8 @@
 
     <!-- ===== STICKY ACTION BUTTONS ===== -->
     <div class="sticky-cta">
-        <a class="sticky-cta__btn" href="https://www.aub.edu.lb/osb/about/Documents/OSB-General-Web.pdf"
-            download="OSB-General-Web.pdf" aria-label="Download Brochure" target="_blank">
+        <a class="sticky-cta__btn" href="https://www.aub.edu.lb/osb/about/Documents/OSB-General-Web.pdf" target="_blank"
+            rel="noopener noreferrer" aria-label="Download brochure (PDF)">
             <svg class="sticky-cta__icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path
                     d="M7 5.222V0h2v5.193l1.107-1.107L11.52 5.5 7.986 9.036 4.45 5.5l1.414-1.414L7 5.222zM16 11v5H0v-5h2v3h12v-3h2z">
@@ -694,10 +669,10 @@
             </svg>
             <span class="sticky-cta__label">Download Brochure</span>
         </a>
-        <!-- TODO LINK: contact page or mailto -->
-        <a class="sticky-cta__btn" href="#" aria-label="Contact Us" data-link-status="todo">
+        <!-- CONFIRM: general contact address (taken from the "Partner With Us" button) -->
+        <a class="sticky-cta__btn" href="mailto:osb@aub.edu.lb" aria-label="Contact us by email">
             <svg class="sticky-cta__icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <g fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="2.8">
+                <g fill="none" stroke="currentColor" stroke-width="2.8">
                     <rect height="16" width="22" x="1" y="4"></rect>
                     <polyline points="1 4 12 13 23 4"></polyline>
                 </g>
@@ -706,23 +681,23 @@
         </a>
     </div>
 
-    <!-- ===== SUBFOOTER ===== -->
+    <!-- ===== CLOSING CTA BAND ===== -->
     <section class="cta-band cta-band--brand theme-dark">
         <div class="container cta-band__inner">
             <div>
-                <h2 class="cta-band__title">Study, Partner, Hire — with Confidence</h2>
+                <h2 class="cta-band__title">Study, Partner, Hire with Confidence</h2>
+                <p class="cta-band__copy">Choosing a program, building a partnership or recruiting talent: OSB's
+                    accreditations are your assurance of quality.</p>
             </div>
             <div class="cta-band__actions">
-                <a class="btn btn-primary" href="https://www.aub.edu.lb/osb">Apply to OSB</a>
-                <a class="btn btn-outline" href="mailto:osb@aub.edu.lb?subject=Partnership%20Inquiry">Partner With
-                    Us</a>
-                <a class="btn btn-outline" href="https://www.aub.edu.lb/osb/CMS/Pages/default.aspx">Hire Our
-                    Graduates</a>
+                <a class="btn btn-primary" href="https://www.aub.edu.lb/osb/Pages/default.aspx" target="_blank" rel="noopener noreferrer">Apply to OSB ↗</a>
+                <a class="btn btn-outline" href="mailto:osb@aub.edu.lb?subject=Partnership%20Inquiry">Partner With Us</a>
+                <a class="btn btn-outline" href="https://www.aub.edu.lb/osb/CMS/Pages/default.aspx" target="_blank" rel="noopener noreferrer">Hire Our Graduates ↗</a>
             </div>
         </div>
     </section>
 
-    <!-- ===== FOOTER (shared component, loaded remotely) ===== -->
+    <!-- ===== FOOTER (shared component, loaded from GitHub Pages) ===== -->
     <div id="footer-placeholder"></div>
     <script src="https://liiwaa-osb.github.io/AUB-OSB-shared-components/footer-load-V.js"></script>
 </body>
