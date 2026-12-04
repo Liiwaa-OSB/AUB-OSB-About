@@ -71,7 +71,7 @@ No class in any CSS file is now unused. The one leftover rule (`rk-feature__indi
 
 | Page | Button / link | Was | Now |
 |---|---|---|---|
-| **AACSB** | Whole page | `css/aacsb.css` vs file `AACSB.css`: **page loads unstyled on any Linux host** | File renamed `aacsb.html`, styles in `main.css` |
+| **AACSB** | Whole page | `css/aacsb.css` vs file `AACSB.css`: **page loads unstyled on any Linux host** | File renamed `AACSB.html`, styles in `main.css` |
 | Global Recognitions | Menu → "Equis" | `Equis.html` (file is `equis.html`): **404 on Linux hosts** | `equis.html` |
 | Rankings | 12 × "Explore the … program" | `/programs/mba` etc.: **these pages don't exist (404)** | Real AUB program pages (see "Please confirm") |
 | Rankings | "Explore the … program" links | No CSS (unstyled link on burgundy) | Styled as `.rk-feature__cta` |
@@ -131,7 +131,7 @@ These were **left as they are on purpose**; each is a design decision.
 | 3 | **File name with a space:** `AUB-OSB-Dean-YUSUF SIDANI.png`. | Now referenced as `YUSUF%20SIDANI.png`, which works. Renaming the file to `AUB-OSB-Dean-Yusuf-Sidani.png` is safer. |
 | 4 | **File name with `+`:** `AUB+OSB-Merged-Logo-white.png`. IIS/SharePoint servers block `+` in URLs by default ("double escaping"). | Rename it, e.g. `AUB-OSB-Merged-Logo-white.png`, if you deploy to IIS or SharePoint. |
 | 5 | **The footer comes from a personal GitHub Pages site** (`liiwaa-osb.github.io/…/footer-load-V.js`). If that repo is renamed, made private, or GitHub is unreachable, every page loses its footer. It also runs third-party script with full page access. | Host the footer on an AUB domain, or copy it into the project. |
-| 6 | **Renamed URL:** `AACSB.html` is now `aacsb.html`. | If anything outside this project already links to `AACSB.html`, add a redirect. |
+| 6 | **Renamed URL:** `AACSB.html` is now `AACSB.html`. | If anything outside this project already links to `AACSB.html`, add a redirect. |
 | 7 | **Logo links to the OSB home page.** No `index.html` exists in this folder. | Fine for a sub-section. If this folder is the site root, add an `index.html` or redirect to `about-osb.html`. |
 | 8 | Google Fonts (Roboto) load from Google. | Works. Some regions or privacy policies require self-hosting. |
 | 9 | Pages use relative paths (`css/…`, `images/…`). | Works in any folder or sub-path. |
@@ -222,7 +222,7 @@ https://www.shrm.org/
 ## 8. Project structure
 ```
 about-osb.html  governance.html  meet-the-dean.html  faculty.html  administration.html
-history.html  olayan-legacy.html  global-recognitions.html  aacsb.html  equis.html
+history.html  olayan-legacy.html  global-recognitions.html  AACSB.html  equis.html
 rankings.html  strategic-plan.html  work-at-osb.html
 css/  main.css (shared) + about-osb, strategic-plan, history, people, work-at-osb,
       rankings, global-recognitions, equis (page-only)
