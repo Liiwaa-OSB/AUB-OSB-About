@@ -91,6 +91,15 @@
   font-size: var(--fs-lead);
 }
 
+.voice .text-link {
+  margin-top: var(--space-sm);
+}
+
+/* Half-width voices: smaller quote so the four cards stay balanced */
+.voice:not(.voice--full) .voice__quote {
+  font-size: var(--fs-base);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .criteria {

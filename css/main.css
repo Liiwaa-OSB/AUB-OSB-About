@@ -86,8 +86,6 @@
   --container-max-width: 1280px;
   --container-gutter: 4rem;
   --section-space: 4.5rem;
-  --measure: 760px;      /* readable line length */
-  --measure-wide: 860px;
 
   /* ---- Spacing scale ---- */
   --space-2xs: 0.35rem;
@@ -338,7 +336,6 @@ section {
 
 /* Section header: eyebrow, title, optional subtitle */
 .section-header {
-  max-width: var(--measure-wide);
   margin-bottom: var(--space-lg);
 }
 
@@ -413,7 +410,6 @@ section {
 /* Large intro paragraph(s) */
 .lead,
 .lead p {
-  max-width: var(--measure-wide);
   color: var(--section-muted-text, var(--color-text));
   font-size: var(--fs-lead);
 }
@@ -423,9 +419,6 @@ section {
 }
 
 /* Long-form text */
-.prose {
-  max-width: var(--measure-wide);
-}
 
 .prose p {
   color: var(--section-muted-text, var(--color-text));
@@ -828,9 +821,6 @@ section {
   color: var(--color-white);
 }
 
-.inner-hero__content {
-  max-width: 1080px;
-}
 
 .inner-hero__content h1 {
   margin-bottom: var(--space-ms);
@@ -838,7 +828,6 @@ section {
 }
 
 .inner-hero__content p {
-  max-width: var(--measure);
   color: rgba(255, 255, 255, 0.85);
   font-size: var(--fs-lead);
 }
@@ -897,6 +886,38 @@ section {
 .hero-logos .logo-img {
   height: 88px;
   max-width: 100%;
+}
+
+/* Variant: a document (e.g. the Strategic Plan) instead of logos */
+.hero-doc {
+  display: flex;
+  min-width: 240px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-md) var(--space-ml);
+}
+
+.hero-doc .label {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero-doc__title {
+  margin-top: 0.2rem;
+  color: var(--color-white);
+  font-size: var(--fs-num);
+  font-weight: var(--fw-black);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.hero-doc__meta {
+  margin-top: 0.2rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: var(--fs-sm);
+}
+
+.hero-doc .btn {
+  margin-top: var(--space-md);
 }
 
 /* ==========================================================
@@ -1349,11 +1370,20 @@ section {
 }
 
 .image-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
   padding: var(--space-ml);
 }
 
-.image-card__body h3 {
-  margin-bottom: var(--space-xs);
+.image-card__body > * + * {
+  margin-top: var(--space-xs);
+}
+
+.image-card__body > .btn,
+.image-card__body > .text-link {
+  margin-top: var(--space-ms);
 }
 
 /* Mission / Vision statements: uppercase burgundy title */
@@ -1361,30 +1391,6 @@ section {
   color: var(--color-primary);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-/* Campus cards: burgundy caption bar */
-.image-card--brand {
-  border: 0;
-}
-
-.image-card--brand .image-card__media {
-  height: auto;
-  aspect-ratio: 16 / 9;
-}
-
-.image-card--brand .image-card__body {
-  flex: 1;
-  text-align: center;
-  background: var(--color-primary);
-}
-
-.image-card--brand h3 {
-  color: var(--color-white);
-}
-
-.image-card--brand .label {
-  color: rgba(255, 255, 255, 0.78);
 }
 
 /* ==========================================================
@@ -1411,7 +1417,7 @@ section {
   border: 0;
   background: none;
   cursor: pointer;
-  font-size: clamp(2.25rem, 11vw, 10rem);
+  font-size: clamp(2.25rem, 10vw, 8rem);
   font-weight: var(--fw-black);
   line-height: 1;
   -webkit-text-stroke: 4px var(--values-outline);
@@ -1484,7 +1490,6 @@ section {
 }
 
 .values__text {
-  max-width: 640px;
   color: var(--color-text);
   font-size: var(--fs-lead);
 }
@@ -2034,7 +2039,6 @@ section {
 /* ==========================================================
    10  CTA bands
    .cta-band--brand  burgundy closing band (every page)
-   .cta-band--muted  light grey band inside a page
    ========================================================== */
 .cta-band {
   padding-block: var(--space-xl);
@@ -2053,7 +2057,6 @@ section {
 }
 
 .cta-band__copy {
-  max-width: 640px;
   color: var(--section-muted-text);
 }
 
@@ -2068,10 +2071,6 @@ section {
   background: var(--color-primary);
 }
 
-.cta-band--muted {
-  border-block: 1px solid var(--section-border);
-  background: var(--color-surface-muted);
-}
 
 /* ==========================================================
    11  Sticky action buttons (bottom-right)

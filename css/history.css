@@ -62,7 +62,7 @@
 
 .timeline__year strong {
   display: block;
-  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-size: var(--fs-subtitle); /* same as .milestones__year */
   font-weight: var(--fw-black);
   letter-spacing: -0.03em;
   line-height: 1.1;

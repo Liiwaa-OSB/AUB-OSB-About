@@ -287,6 +287,18 @@
       });
     });
 
+    // Buttons elsewhere in the tabs (e.g. "+3 more rankings" in the summary
+    // table) open a tab by id: data-tab-open="tab-mba"
+    tabsRoot.querySelectorAll("[data-tab-open]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = tabs.findIndex((t) => t.id === btn.dataset.tabOpen);
+        if (i < 0) return;
+        select(i, true);
+        tabs[i].scrollIntoView({ block: "nearest", inline: "center" });
+        tabsRoot.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
     tabsRoot.classList.add("is-ready");
     select(0);
   });

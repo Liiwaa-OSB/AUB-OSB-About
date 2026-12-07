@@ -196,6 +196,116 @@
   margin-top: 8px;
 }
 
+/* ---------- "All" tab: compact summary table ----------
+   Desktop: a table. Below 860px each row becomes a small card. */
+.rk-table-wrap {
+  overflow: hidden;
+  border: 1px solid var(--section-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-md);
+}
+
+.rk-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.rk-table thead th {
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-ink);
+  background: var(--color-surface-warm);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rk-table tbody th,
+.rk-table td {
+  padding: var(--space-ms) var(--space-md);
+  border-bottom: 1px solid var(--section-border);
+  color: var(--color-ink);
+  font-weight: var(--fw-regular);
+  vertical-align: middle;
+}
+
+.rk-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.rk-table tbody tr {
+  transition: background-color var(--transition-fast);
+}
+
+.rk-table tbody tr:hover {
+  background: var(--color-surface-warm);
+}
+
+.rk-table__program {
+  display: block;
+  font-weight: var(--fw-bold);
+}
+
+.rk-table__link {
+  display: inline-block;
+  margin-top: 0.2rem;
+  color: var(--color-primary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.rk-table__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rk-table__value {
+  color: var(--color-primary);
+  font-size: var(--fs-num);
+  font-weight: var(--fw-black);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.rk-table__source {
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+}
+
+.rk-table td:last-child {
+  text-align: right;
+}
+
+.rk-table__more {
+  padding: 0.45rem 0.9rem;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.rk-table__more:hover {
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+/* Without JavaScript every panel is visible, so the button has nothing to switch to */
+.rk-tabs:not(.is-ready) .rk-table__more {
+  display: none;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .rk-panel__layout {
@@ -210,5 +320,68 @@
 @media (max-width: 640px) {
   .rk-row {
     grid-template-columns: 6rem minmax(0, 1fr);
+  }
+}
+
+/* Tablets and phones: table rows become stacked cards */
+@media (max-width: 860px) {
+  .rk-table-wrap {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .rk-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .rk-table,
+  .rk-table tbody,
+  .rk-table tr,
+  .rk-table th,
+  .rk-table td {
+    display: block;
+  }
+
+  .rk-table tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.35rem var(--space-md);
+    align-items: center;
+    padding: var(--space-md);
+    border: 1px solid var(--section-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+  }
+
+  .rk-table tbody tr + tr {
+    margin-top: var(--space-sm);
+  }
+
+  .rk-table tbody th,
+  .rk-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .rk-table tbody th {
+    grid-column: 1 / -1;
+    margin-bottom: var(--space-xs);
+  }
+
+  /* big number on the left, region + source on the right */
+  .rk-table td:nth-of-type(1) {
+    grid-row: span 2;
+  }
+
+  .rk-table td:last-child {
+    grid-column: 1 / -1;
+    margin-top: var(--space-xs);
+    text-align: left;
   }
 }

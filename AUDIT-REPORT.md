@@ -1,5 +1,22 @@
 # OSB About Section: Refactor and Audit Report
 
+## Round 2 updates
+- **Text width:** no max-width on text that spans a full row. Section headers, intro/lead paragraphs, prose, hero subtitles, value descriptions and CTA-band copy now fill their row. The `--measure` tokens are removed.
+- **Program links** (the six official URLs) used on Rankings (cards and table) and on About (Executive MBA tile):
+
+  | Program | URL |
+  |---|---|
+  | MSc in Business Analytics | https://www.aub.edu.lb/osb/MSBA/Pages/default.aspx |
+  | Master's in HR Management | https://www.aub.edu.lb/osb/MHRM/Pages/default.aspx |
+  | Master's in Finance | https://www.aub.edu.lb/osb/MFIN/Pages/default.aspx |
+  | Online MBA | https://www.aub.edu.lb/osb/OMBA/Pages/default.aspx |
+  | MBA | https://www.aub.edu.lb/osb/Masters/MBA/index.html |
+  | Executive MBA | https://www.aub.edu.lb/osb/Pages/embaprograms.aspx |
+
+- **Rankings "All" tab:** now a compact summary table. Each row shows the program with a program-page link, its best listed position, region and ranking, and a "+N more rankings" button that opens that program's tab. Below 860px each row becomes a small card.
+- **AACSB file name:** back to **`AACSB.html`**, your original name, with every link pointing to exactly that. See section 4, row 1 for why lowercase caused trouble.
+- **EQUIS "In Their Words":** the President (Dr. Fadlo Khuri, with "Read the full message ↗") is full width, and the Provost, both Deans and the Director sit in a 2 × 2 grid, so no card stands alone. Quotes are the text you supplied. New portrait expected: `images/AUB-OSB-Fadlo-Khuri.jpg`.
+
 ## 1. What changed
 
 ### CSS: from 15 files / 6,381 lines to 9 files / 3,960 lines
@@ -71,9 +88,9 @@ No class in any CSS file is now unused. The one leftover rule (`rk-feature__indi
 
 | Page | Button / link | Was | Now |
 |---|---|---|---|
-| **AACSB** | Whole page | `css/aacsb.css` vs file `AACSB.css`: **page loads unstyled on any Linux host** | File renamed `AACSB.html`, styles in `main.css` |
+| **AACSB** | Whole page | `css/aacsb.css` vs file `AACSB.css`: **page loads unstyled on any Linux host** | Styles moved to `main.css`; page keeps the name `AACSB.html` and every link matches it exactly |
 | Global Recognitions | Menu → "Equis" | `Equis.html` (file is `equis.html`): **404 on Linux hosts** | `equis.html` |
-| Rankings | 12 × "Explore the … program" | `/programs/mba` etc.: **these pages don't exist (404)** | Real AUB program pages (see "Please confirm") |
+| Rankings | 12 × "Explore the … program" | `/programs/mba` etc.: **these pages don't exist (404)** | The six official program URLs (see Round 2) |
 | Rankings | "Explore the … program" links | No CSS (unstyled link on burgundy) | Styled as `.rk-feature__cta` |
 | About | "Explore Our Values" | `href="#"` | `#values` (scrolls to the section on the same page) |
 | Every page | Sticky "Contact Us" | `href="#"` | `mailto:osb@aub.edu.lb` (see "Please confirm") |
@@ -90,35 +107,32 @@ No class in any CSS file is now unused. The one leftover rule (`rk-feature__indi
 ### Please confirm
 1. **`osb@aub.edu.lb`** is used for the sticky Contact button. It came from the existing "Partner With Us" button.
 2. **`osbdean@aub.edu.lb`** is used for "Office of the Dean". It came from the Work at OSB page.
-3. **Rankings program links:** MSBA, MHRM and Master's in Finance all point to the generic *Specialized Masters* page. Supply dedicated pages if they exist.
-4. **About → "Lifelong Learning Institute"** points to one LLI program (Aviation Certificate), not an LLI home page. This was already marked "once it's ready" in your comments.
-5. **About → "OSB Online Programs"** was marked "once it is ready" in your comments.
-6. **Strategic Plan → "Read the Plan"** points to Issuu ("lii - change link" in your comments).
+3. **About → "Lifelong Learning Institute"** points to one LLI program (Aviation Certificate), not an LLI home page. This was already marked "once it's ready" in your comments.
+4. **About → "OSB Online Programs"** was marked "once it is ready" in your comments.
+5. **Strategic Plan → "Read the Plan"** points to Issuu ("lii - change link" in your comments).
 
 These spots are marked with `<!-- CONFIRM: … -->` comments in the HTML.
 
 ---
 
-## 3. Sections with odd or incoherent design, to discuss
-These were **left as they are on purpose**; each is a design decision.
-
-1. **Three different timeline designs.** History uses white cards on a photo with a centre spine. AACSB and Global Recognitions use horizontal dots. The Work page has numbered steps. Should History match the others, or is it the intended "story" variant?
-2. **"One Accreditation. Two Campuses." looks different on sibling pages.** AACSB uses text cards with an outlined tag; EQUIS uses photo cards with a burgundy caption bar. Same content, two designs.
-3. **"Excellence Labels / Measured Impact" (Global Recognitions) is a whole section with a single card (BSIS).** Consider merging it into "Program Accreditations", or into the institutional accreditation stack.
-4. **Two CTA bands back to back** at the bottom of Global Recognitions: the grey "Where OSB Stands" band, then the burgundy "Study, Partner, Hire" band.
-5. **Three different closing bands.** "Ready to Join OSB?" (About pages), "Study, Partner, Hire" (accreditation pages) and "The Standard Behind the Numbers" (Rankings). Intentional?
-6. **Rankings colours outside the brand.** Indicator-ranking rows use yellow `#F7A70F` and beige `#F4F0E9`. They are the only off-palette colours on the site.
-7. **Rankings "All" tab is very long.** It stacks all six programs; at 1440px it is about 3,500px of near-identical blocks. Consider defaulting to the first program, or a compact summary table for "All".
-8. **The About hero is a different hero** (full-height photo, grain, glass logo panel) from every other page's inner hero. That's fine for a landing page, but the logo glass panel then reappears smaller on AACSB/EQUIS/Global Recognitions.
-9. **Duplicated content.**
-   - Mission & Vision and the L.E.A.D.E.R.S values appear in full on both About and Strategic Plan. They are now one shared block in the code, but visitors still see them twice.
-   - The Dean's bio appears word for word on Governance and on Dean's Welcome.
-10. **Strategic Plan has two identical "Read the Plan" buttons** (hero and end of page). It is also the only inner hero with a button.
-11. **Work at OSB "Why work with us"** is a 4-cell joined grid that exists nowhere else on the site. The other pages would use cards.
-12. **EQUIS "Voices"** has a full-width Provost card followed by three cards, so the grid is visually unbalanced at tablet width.
-13. **AACSB timeline mixes formats:** "Nov 2024" sits among bare years.
-14. **The giant outlined L.E.A.D.E.R.S letters** are very large on desktop (up to 10rem) and quite small on phones.
-15. **Global Recognitions highlights** says "17 yrs" while the Rankings highlights strip uses a logo in the third column. The strips look slightly different between the two pages.
+## 3. Sections with odd or incoherent design: decisions taken
+| # | Point | Decision |
+|---|---|---|
+| 1 | Three timeline designs | **Kept, by role.** Horizontal dots for short milestone lists (AACSB, Global Recognitions); the vertical photo timeline for History's long narrative; numbered steps for the Work application process, which is a process, not a timeline. The History years now use the same type size as the dot timelines. |
+| 2 | Two campuses looked different on AACSB and EQUIS | **Unified.** Both pages now use the same photo card: campus photo, location tag, title, one line of text, and the AUB Mediterraneo link on the Paphos card. |
+| 3 | BSIS alone in its own section | **Merged** into "Institutional Accreditation and Impact" as the third card after AACSB and EQUIS. |
+| 4 | Two bands back to back on Global Recognitions | **Fixed.** "Where OSB Stands" is now a normal section placed after Program Accreditations, with a burgundy facts box (regional #1 positions). The page ends with a single closing band. |
+| 5 | Three different closing bands | **Kept.** A closing CTA that fits the page's topic is good practice, and all three share the same layout (title, one line, actions). |
+| 6 | Rankings colours outside the brand | **Kept** (matches the external ranking logos), as agreed. |
+| 7 | Rankings "All" tab too long | **Replaced** by the summary table (see Round 2). |
+| 8 | About hero differs | **Kept** (intentional landing hero), as agreed. |
+| 9 | Duplicated content (Mission/Values, Dean bio) | **Kept** as agreed. Mission/Values come from one shared block in the code, so they can't drift apart. Worth revisiting if a page feels long. |
+| 10 | Strategic Plan hero button | **Redesigned.** The plan now appears as a document card in the hero's glass panel ("Strategic Plan · 2024–2029 · Read the Plan ↗"), the same right-hand panel AACSB/EQUIS use for their logos. The hero now uses the same layout as the accreditation heroes, and the closing button at the end of the page stays. |
+| 11 | Work "Why work with us" joined grid | **Made coherent.** It now uses the same 4-column accent cards as the "Why it matters" sections. The one-off `.features` CSS is removed. |
+| 12 | EQUIS voices unbalanced | **Fixed:** President full width, then a 2 × 2 grid. |
+| 13 | "Nov 2024" among bare years | **Fixed:** the year reads 2024, and "(November)" moved into the description. |
+| 14 | L.E.A.D.E.R.S letters too big on desktop | **Reduced** (max 8rem instead of 10rem), and they still fit at 320px. |
+| 15 | Highlights strips differ slightly | **Kept.** It's the same component; only the content differs (a figure or a logo). |
 
 ---
 
@@ -126,12 +140,12 @@ These were **left as they are on purpose**; each is a design decision.
 
 | # | Risk | Status |
 |---|---|---|
-| 1 | **Case-sensitive file names.** Linux hosts (GitHub Pages, Netlify, Apache, Nginx) treat `AACSB.css` ≠ `aacsb.css` and `Equis.html` ≠ `equis.html`. | **Fixed.** All files are lowercase now. Keep it that way, and check image names too. |
+| 1 | **Case-sensitive file names.** Linux hosts (GitHub Pages, Netlify, Apache, Nginx) treat `AACSB.css` ≠ `aacsb.css` and `Equis.html` ≠ `equis.html`. Windows and macOS do **not**, which caused the lowercase `aacsb.html` problem: extracting or copying `aacsb.html` over an existing `AACSB.html`, or committing the rename with Git, keeps the old uppercase name on disk/in the repo, while every link pointed to lowercase. The result was a 404 once deployed. | **Fixed.** The page is `AACSB.html` again (the name you already have) and every link matches it exactly. If you ever rename by case only, use `git mv AACSB.html tmp.html && git mv tmp.html aacsb.html`. |
 | 2 | **The zip had no images.** `images/` and its subfolders were empty, so 60+ image references are currently missing, including the favicon, logo, banners, portraits, partner logos and `images/profile.png` (the directory fallback photo). | Upload the full `images/` folder with **exactly** these names; the list is in section 5. |
 | 3 | **File name with a space:** `AUB-OSB-Dean-YUSUF SIDANI.png`. | Now referenced as `YUSUF%20SIDANI.png`, which works. Renaming the file to `AUB-OSB-Dean-Yusuf-Sidani.png` is safer. |
 | 4 | **File name with `+`:** `AUB+OSB-Merged-Logo-white.png`. IIS/SharePoint servers block `+` in URLs by default ("double escaping"). | Rename it, e.g. `AUB-OSB-Merged-Logo-white.png`, if you deploy to IIS or SharePoint. |
 | 5 | **The footer comes from a personal GitHub Pages site** (`liiwaa-osb.github.io/…/footer-load-V.js`). If that repo is renamed, made private, or GitHub is unreachable, every page loses its footer. It also runs third-party script with full page access. | Host the footer on an AUB domain, or copy it into the project. |
-| 6 | **Renamed URL:** `AACSB.html` is now `AACSB.html`. | If anything outside this project already links to `AACSB.html`, add a redirect. |
+| 6 | **No renamed URLs.** All page names are as they were. | Nothing to redirect. |
 | 7 | **Logo links to the OSB home page.** No `index.html` exists in this folder. | Fine for a sub-section. If this folder is the site root, add an `index.html` or redirect to `about-osb.html`. |
 | 8 | Google Fonts (Roboto) load from Google. | Works. Some regions or privacy policies require self-hosting. |
 | 9 | Pages use relative paths (`css/…`, `images/…`). | Works in any folder or sub-path. |
@@ -149,7 +163,7 @@ images/AUB-OSB-Independent-School-banner.png
 images/AUB-OSB-Mission.jpg            images/AUB-OSB-Vision.jpg
 images/AUB-OSB-Dean-YUSUF SIDANI.png  images/AUB-OSB-Sulaiman-Olayan.jpg
 images/AUB-OSB-Beirut-Campus.jpg      images/AUB-OSB-Mediterraneo-Campus.jpg
-images/AUB-OSB-Zaher-Dawy.jpg         images/AUB-OSB-Yusuf-Sidani.jpg
+images/AUB-OSB-Fadlo-Khuri.jpg        images/AUB-OSB-Zaher-Dawy.jpg         images/AUB-OSB-Yusuf-Sidani.jpg
 images/AUB-OSB-Alain-Daou.jpg         images/AUB-OSB-Abir-Sinno.jpg
 images/AUB-OSB-Learning.png  images/AUB-OSB-Global.png  images/AUB-OSB-Research.png
 images/AUB-OSB-Stakeholders.png  images/AUB-OSB-Culture.png
@@ -177,14 +191,19 @@ https://www.aacsb.edu/about-us/advocacy/member-spotlight/innovations-that-inspir
 https://www.aacsb.edu/about-us/advocacy/member-spotlight/innovations-that-inspire/2024/american-university-of-beirut
 https://www.aacsb.edu/educators/aacsb-global-standards
 https://www.accaglobal.com/
+https://www.aub.edu.lb/President/Documents/Messages/2026/EQUIS-2026.pdf
 https://www.aub.edu.lb/communications/media/Documents/June-26/EQUIS-EN.pdf
 https://www.aub.edu.lb/employment/
 https://www.aub.edu.lb/osb/CMS/Pages/default.aspx
+https://www.aub.edu.lb/osb/MFIN/Pages/default.aspx
+https://www.aub.edu.lb/osb/MHRM/Pages/default.aspx
+https://www.aub.edu.lb/osb/MSBA/Pages/default.aspx
 https://www.aub.edu.lb/osb/Masters/MBA/index.html
 https://www.aub.edu.lb/osb/OMBA/Pages/default.aspx
 https://www.aub.edu.lb/osb/Pages/CorporateEngagement.aspx
 https://www.aub.edu.lb/osb/Pages/SpecializedMasters.aspx
 https://www.aub.edu.lb/osb/Pages/default.aspx
+https://www.aub.edu.lb/osb/Pages/embaprograms.aspx
 https://www.aub.edu.lb/osb/Pages/sdgdashboard.aspx
 https://www.aub.edu.lb/osb/about/Documents/BIDS%20Final%20extended.pdf
 https://www.aub.edu.lb/osb/about/Documents/FAME%20FInal%20extended.pdf
@@ -192,7 +211,6 @@ https://www.aub.edu.lb/osb/about/Documents/Job%20description%20-%20Reseach%20Ass
 https://www.aub.edu.lb/osb/about/Documents/MME%20Final%20extended.pdf
 https://www.aub.edu.lb/osb/about/Documents/OSB-General-Web.pdf
 https://www.aub.edu.lb/osb/about/Pages/OSB-PartMem.aspx
-https://www.aub.edu.lb/osb/executive_mba/index.html
 https://www.aub.edu.lb/osb/executiveeducation/Site/index.html
 https://www.aub.edu.lb/osb/facultyresearch/Pages/default.aspx
 https://www.aub.edu.lb/osb/impact/Pages/default.aspx
