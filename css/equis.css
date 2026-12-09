@@ -55,8 +55,7 @@
 .voice--full {
   grid-column: 1 / -1;
   flex-direction: row;
-  gap: var(--space-xl);
-  padding: var(--space-xl);
+  gap: var(--space-lg);
 }
 
 .voice__portrait {
@@ -85,10 +84,6 @@
   color: var(--color-primary);
   font-size: var(--fs-md);
   font-weight: var(--fw-semibold);
-}
-
-.voice__quote {
-  font-size: var(--fs-lead);
 }
 
 .voice .text-link {

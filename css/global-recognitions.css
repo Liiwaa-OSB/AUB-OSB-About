@@ -13,6 +13,7 @@
   border: 1px solid var(--section-border);
   border-radius: var(--radius-md);
   background: var(--color-white);
+  position: relative;
   transition:
     transform var(--transition-base) var(--ease-out),
     box-shadow var(--transition-base) var(--ease-out);
@@ -40,8 +41,46 @@
   font-size: var(--fs-h4);
 }
 
+.network-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Stretched link: the whole card is clickable, design unchanged */
+.network-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.network-card__link:focus-visible {
+  outline: none;
+}
+
+.network-card:has(.network-card__link:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .network-card p {
   margin-top: 0.25rem;
   font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+#recognitions .label {
+  color: var(--color-primary);
+  font-size: var(--fs-subtitle);
+  font-weight: var(--fw-black);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+#recognitions .card__num {
+  color: var(--section-muted-text, var(--color-text));
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-label);
   line-height: var(--lh-snug);
 }

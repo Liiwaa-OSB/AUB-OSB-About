@@ -77,7 +77,7 @@
 
 .about-hero__sub {
   color: rgba(255, 255, 255, 0.9);
-  font-size: var(--fs-lead);
+  font-size: var(--fs-base);
 }
 
 .about-hero .inner-hero__actions {
