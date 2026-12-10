@@ -71,7 +71,16 @@
   padding: var(--space-lg);
   color: var(--color-white);
   border-radius: var(--radius-lg);
-  background: var(--gradient-brand);
+  background: var(--gradient-brand); /* fallback */
+}
+
+/* Background by ranking source */
+.rk-feature[data-source="eduniversal"] {
+  background: #561666;
+}
+
+.rk-feature[data-source="qs"] {
+  background: #F7A70D;
 }
 
 .rk-feature__tag {
