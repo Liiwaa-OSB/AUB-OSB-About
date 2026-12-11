@@ -146,7 +146,7 @@ These spots are marked with `<!-- CONFIRM: … -->` comments in the HTML.
 | 4 | **File name with `+`:** `AUB+OSB-Merged-Logo-white.png`. IIS/SharePoint servers block `+` in URLs by default ("double escaping"). | Rename it, e.g. `AUB-OSB-Merged-Logo-white.png`, if you deploy to IIS or SharePoint. |
 | 5 | **The footer comes from a personal GitHub Pages site** (`liiwaa-osb.github.io/…/footer-load-V.js`). If that repo is renamed, made private, or GitHub is unreachable, every page loses its footer. It also runs third-party script with full page access. | Host the footer on an AUB domain, or copy it into the project. |
 | 6 | **No renamed URLs.** All page names are as they were. | Nothing to redirect. |
-| 7 | **Logo links to the OSB home page.** No `index.html` exists in this folder. | Fine for a sub-section. If this folder is the site root, add an `index.html` or redirect to `about-osb.html`. |
+| 7 | **Logo links to the OSB home page.** No `index.html` exists in this folder. | Fine for a sub-section. If this folder is the site root, add an `index.html` or redirect to `overview.html`. |
 | 8 | Google Fonts (Roboto) load from Google. | Works. Some regions or privacy policies require self-hosting. |
 | 9 | Pages use relative paths (`css/…`, `images/…`). | Works in any folder or sub-path. |
 | 10 | Open Graph / social preview tags are absent. | Optional: add `og:title`, `og:description` and `og:image` before launch. |
@@ -239,7 +239,7 @@ https://www.shrm.org/
 
 ## 8. Project structure
 ```
-about-osb.html  governance.html  meet-the-dean.html  faculty.html  administration.html
+overview.html  governance.html  meet-the-dean.html  faculty.html  administration.html
 history.html  olayan-legacy.html  global-recognitions.html  AACSB.html  equis.html
 rankings.html  strategic-plan.html  work-at-osb.html
 css/  main.css (shared) + about-osb, strategic-plan, history, people, work-at-osb,
