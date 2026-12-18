@@ -498,17 +498,17 @@ const people = [
     admin: { group: "Graduate Programs", title: "MSBA Director" },
     faculty: { department: "Business Information & Decision Systems", title: "Senior Lecturer & MSBA Director", type: "full-time" }
   },
-  {
-    firstName: "Sana", lastName: "El Hajj",
-    displayName: "Sana El Hajj",
-    email: "",
-    image: "https://www.aub.edu.lb/osb/Faculty%20Pictures/Sana%20Hajj%201%20-%20Copy.jpg",
-    profileUrl: "https://www.aub.edu.lb/articleshttps://www.aub.edu.lb/pages/AUB-mourns-Sana-El-Hajj.aspx",
-    research: "",
-    pages: ["faculty"],
-    admin: null,
-    faculty: { department: "Finance, Accounting & Managerial Economics", title: "In Memoriam - Lecturer", type: "full-time" }
-  },
+  // {
+  //   firstName: "Sana", lastName: "El Hajj",
+  //   displayName: "Sana El Hajj",
+  //   email: "",
+  //   image: "https://www.aub.edu.lb/osb/Faculty%20Pictures/Sana%20Hajj%201%20-%20Copy.jpg",
+  //   profileUrl: "https://www.aub.edu.lb/articleshttps://www.aub.edu.lb/pages/AUB-mourns-Sana-El-Hajj.aspx",
+  //   research: "",
+  //   pages: ["faculty"],
+  //   admin: null,
+  //   faculty: { department: "Finance, Accounting & Managerial Economics", title: "In Memoriam - Lecturer", type: "full-time" }
+  // },
   {
     firstName: "Maya", lastName: "El-Helo",
     displayName: "Maya El-Helo",
@@ -542,17 +542,17 @@ const people = [
     admin: null,
     faculty: { department: "Management, Marketing & Entrepreneurship", title: "Assistant Professor", type: "full-time" }
   },
-  {
-    firstName: "Said", lastName: "Elfakhani",
-    displayName: "Said Elfakhani",
-    email: "se01@aub.edu.lb",
-    image: "https://www.aub.edu.lb/osb/Faculty%20Pictures/Fekhani%20-%20Copy.JPG",
-    profileUrl: "https://www.aub.edu.lb/pages/profile.aspx?memberId=se01",
-    research: "Corporate finance, International finance, Investment and derivative securities; Emerging markets, Dividend policy; Islamic finance",
-    pages: ["faculty"],
-    admin: null,
-    faculty: { department: "Finance, Accounting & Managerial Economics", title: "Professor & Interim Director of Executive Education", type: "full-time" }
-  },
+  // {
+  //   firstName: "Said", lastName: "Elfakhani",
+  //   displayName: "Said Elfakhani",
+  //   email: "se01@aub.edu.lb",
+  //   image: "https://www.aub.edu.lb/osb/Faculty%20Pictures/Fekhani%20-%20Copy.JPG",
+  //   profileUrl: "https://www.aub.edu.lb/pages/profile.aspx?memberId=se01",
+  //   research: "Corporate finance, International finance, Investment and derivative securities; Emerging markets, Dividend policy; Islamic finance",
+  //   pages: ["faculty"],
+  //   admin: null,
+  //   faculty: { department: "Finance, Accounting & Managerial Economics", title: "Professor & Interim Director of Executive Education", type: "full-time" }
+  // },
 
   /* ---------- F ---------- */
   {
